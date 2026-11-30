@@ -13,6 +13,7 @@ Three-session series (brand: Noob Dev) on AI in Oracle APEX for senior technical
 
 - **Synthetic data only.** Fictional insurer: Lanka Shield Assurance.
 - **Never commit** API keys, credentials, workspace names, schema names, App IDs, usernames, or the client's original workflow images.
+  - One exception, decided by the presenter on 30 Nov 2026: the screenshots in `build-reference/` (and the PDF built from them) may show the rehearsal workspace name, schema, user and App ID. That workspace is deleted after the series. Everything else, including APEX exports, stays out of git.
 - **No database connection from here.** Every SQL script is pasted by hand into SQL Workshop. So:
     - one idea per script, short;
     - the header says where to paste it (SQL Commands or SQL Scripts), and the expected output;
