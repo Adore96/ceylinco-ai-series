@@ -215,7 +215,8 @@ def main():
     if missing:
         raise SystemExit(f"missing screenshots: {missing}")
     out_html = HERE / "week2-build-reference.html"
-    out_pdf = HERE / "week2-build-reference.pdf"
+    # The PDF is for attendees, so it goes to the Week 2 folder; the HTML stays here (ignored by git).
+    out_pdf = HERE.parent.parent / "03-week2" / "week2-build-reference.pdf"
     out_html.write_text(build_html(), encoding="utf-8")
     subprocess.run([args.edge, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                     "--allow-file-access-from-files", f"--print-to-pdf={out_pdf}", out_html.as_uri()],
