@@ -81,10 +81,10 @@ Sources: `docs/week2-build-guide.md` (the rehearsed 16-step script; the deck fol
 31. Which becomes a claim right away? (`predict`): 2 min, show of hands. 2:45 -> 2:47.
 32. Step 14 · An inbox, then E02 and E03 (`step14`): 7 min, live, PDF p. 46. 2:47 -> 2:54.
 33. 93% sure. One SUM said no. (`shot-e03`): 1 min, screenshot, PDF p. 48. 2:54 -> 2:55.
-34. Meme: E03, as it really happened (`meme-e03`): 1 min. 2:55 -> 2:56.
+34. Meme: based on the E03 test (`meme-e03`): 1 min. 2:55 -> 2:56.
 35. Three estimates, three claims (`shot-claims`): 1 min, screenshot, PDF p. 53. 2:56 -> 2:57.
 36. 12 of 12 as expected (`results`): 2 min. 2:57 -> 2:59.
-37. Meme: a true story from testing E08 (`meme-score`): 1 min. 2:59 -> 3:00.
+37. Meme: based on the E08 test (`meme-score`): 1 min. 2:59 -> 3:00.
 38. Case 1 in three sentences (`anchors`): 2 min. 3:00 -> 3:02.
 39. Before this goes to production (`production`): 3 min. 3:02 -> 3:05.
 
