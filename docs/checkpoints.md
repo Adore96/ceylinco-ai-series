@@ -22,20 +22,22 @@ Folder: `apex/week2/`. File names: `stage-N.sql`.
 | Stage | Export after | Contains | Use it when this step fails | Database needs |
 |---|---|---|---|---|
 | (none) | step 1 | no app | step 1 | `sql/00_schema.sql`, `sql/week2/01_seed_data.sql` |
-| stage-1 | step 3 | wizard pages: Customers (report + form), Policies, Vehicles, Claims, Estimates, Customer 360 drill down | step 3 | step 1 |
+| stage-1 | step 3 | wizard pages: Customers (report + form), Policies, Vehicles, Claims, Estimates, Customer 360 (Side by Side, page 8) | step 3 | step 1 |
 | stage-2 | step 4 | + Vehicles and Claims regions on Customer 360 | step 4 | step 1 |
-| stage-3 | step 6 | + page 10 Upload Estimate (P10_FILE, P10_ESTIMATE_ID, UPLOAD) | step 6 | step 1 |
+| stage-3 | step 6 | + page 20 Upload Estimate (P20_FILE, P20_ESTIMATE_ID, UPLOAD) | step 6 | step 1 |
 | stage-4 | step 7 | + Save estimate, Read check and claim (extract only), Latest estimate region | step 7 or 8 | step 1, `02_extract_estimate.sql` |
 | stage-5 | step 11 | + Read check and claim with check and claim | step 10 or 11 | + `03_check_estimate.sql`, `04_create_claim.sql` |
-| stage-6 | step 14 | + Task Definition Estimate Review (with Task Details page), Send to review, page 20 My Reviews | step 12, 13 or 14 | same as stage-5 |
+| stage-6 | step 14 | + Task Definition Estimate Review (Task Details page 12), Send to review, page 30 My Reviews | step 12, 13 or 14 | same as stage-5 |
 
 stage-6 is the finished Week 2 app. Week 3 can start from it.
 
+All six stages were exported on 30 Nov 2026 during the end-to-end rehearsal (about 290 to 500 KB each). They are on the presenter laptop in `apex/week2/`, not in git.
+
 ## Export a stage (rehearsal)
 
-**Clicks**: App Builder > the app > **Export / Import** > Export.
+**Clicks**: App Builder > the app > **Export / Import** tile > **Export** > Next. On "Export Application": Format **SQL**, Type **Standard Export**. Click **Export** (top right). The browser downloads `f<app id>.sql`; rename it to `stage-N.sql` (rehearsal).
 
-- Export type: **Standard**.
+- Export type: **Standard** ("Full Export" adds workflow and task activity and saved reports; we do not need them).
 - Format: **SQL**. Why not APEXlang: importing an APEXlang file needs ORDS 26.3.0 or later and a REST-enabled schema (docs). UNVERIFIED: the ORDS version on oracleapex.com.
 - Save the file as `apex/week2/stage-N.sql`.
 
@@ -89,11 +91,14 @@ UNVERIFIED: what a Task Details page shows when the estimate row is gone.
 
 An APEX SQL export holds the application ID and workspace details. CLAUDE.md forbids committing those. `.gitignore` excludes `apex/**/*.sql` and `apex/**/*.zip`. Keep the files on the presenter laptop and on a USB stick.
 
-UNVERIFIED: which IDs a 26.2 export embeds. The 26.2 docs do not list them. Check one file with a text search for the application number and the workspace name before you copy it anywhere shared.
+Checked in the 30 Nov exports (rehearsal):
+- The header sets `p_default_workspace_id` and `p_default_application_id`.
+- The files name the schema and the developer user in `p_created_by` / `p_updated_by`.
+- stage-6 also carries the workspace credential "Credentials for claude" and the remote server for the AI service. The credential has **no secret** in the file and is marked `p_prompt_on_install=>true`: an import asks for the API key. UNVERIFIED: what that import prompt looks like when the credential already exists in the same workspace.
 
 ## Rehearsal checklist
 
-- [ ] Export stage-1 to stage-6 while following the guide.
+- [x] Export stage-1 to stage-6 while following the guide (30 Nov).
 - [ ] Round trip: import one stage with Auto Assign New Application ID, run it, upload E01.
 - [ ] Run the data reset once and confirm E01 becomes CLM-26-0011 again.
 - [ ] Copy `apex/week2/` to a USB stick.
