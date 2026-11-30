@@ -1,0 +1,110 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-30T10:00:00Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "AI in Oracle APEX \u00b7 Week 2 \u00b7 Noob Dev for Ceylinco",
+ "order": [
+  "cover",
+  "anchor",
+  "agenda",
+  "recap-components",
+  "recap-case1",
+  "today",
+  "d-data",
+  "step1",
+  "mindmap",
+  "eer",
+  "step2",
+  "d-core",
+  "step3",
+  "step4",
+  "shot-c360",
+  "spare",
+  "break1",
+  "d-extract",
+  "step5",
+  "step6",
+  "step7",
+  "step8",
+  "json-e01",
+  "break2",
+  "d-check",
+  "step9",
+  "step10",
+  "step11",
+  "step12",
+  "step13",
+  "predict",
+  "step14",
+  "shot-e03",
+  "meme-e03",
+  "shot-claims",
+  "results",
+  "meme-score",
+  "anchors",
+  "production",
+  "qa",
+  "challenge",
+  "next-week",
+  "closing"
+ ],
+ "sections": {
+  "s0": {
+   "description": "Opening and recap of Week 1 (10 min).",
+   "start": "cover"
+  },
+  "s1": {
+   "description": "Block 2, Data model (20 min): tables, seed data, mind map, EER, ESTIMATES.",
+   "start": "d-data"
+  },
+  "s2": {
+   "description": "Block 3, Core app (45 min): Create App wizard, Customer 360.",
+   "start": "d-core"
+  },
+  "s3": {
+   "description": "Break (15 min).",
+   "start": "break1"
+  },
+  "s4": {
+   "description": "Block 4, Case 1a (35 min): upload page and AI extraction.",
+   "start": "d-extract"
+  },
+  "s5": {
+   "description": "Break (10 min).",
+   "start": "break2"
+  },
+  "s6": {
+   "description": "Block 5, Case 1b (50 min): SQL checks, approval task, claims.",
+   "start": "d-check"
+  },
+  "s7": {
+   "description": "Block 6, Q&A (25 min) and break-the-AI challenge.",
+   "start": "qa"
+  }
+ },
+ "cover": "cover",
+ "faces": {
+  "syne": {
+   "family": "Syne",
+   "href": "https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap"
+  },
+  "dm-sans": {
+   "family": "DM Sans",
+   "href": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap"
+  },
+  "jetbrains-mono": {
+   "family": "JetBrains Mono",
+   "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

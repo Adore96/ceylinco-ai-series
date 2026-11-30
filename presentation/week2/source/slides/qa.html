@@ -1,0 +1,21 @@
+<section id="qa" class="divider"><p class="eyebrow">Block 6 · 25 minutes</p>
+<h1>Questions</h1>
+<p class="anchor">The AI reads. SQL decides.</p>
+<p class="lead">Then a challenge: try to fool the checks.</p>
+<p class="foot">Noob Dev for Ceylinco · Week 2 · Q&amp;A</p>
+<aside>TIME: 10 min. Checkpoint 3:05 -&gt; 3:15.
+Short answers from docs/apex-faq.md (Week 2 section):
+- Does the image leave the database? Yes. APEX_AI.GENERATE sends the prompt and the image to the provider. Check its data terms.
+- Why not a JSON schema? p_response_json_schema raised ORA-20959 on our Claude service every time (spike S2). We ask in the prompt, check with IS JSON, retry once, then send to review.
+- Why not trust the score? 0.93 to 0.97 on every image, including E08 and E09.
+- Why procedures, not page code? Same code runs from SQL Commands, a page process or a task action. Tested without a screen.
+- Who can approve? Potential Owners in the Task Definition. In production Initiator Can Complete stays off.
+- Audit trail? Each task keeps its state and outcome (APEX_TASKS view, spike S4); the action writes estimates.reviewer. UNVERIFIED: the full list of task history views in 26.2.
+- Task Definition or Workflow? One approval step: Task Definition. Several chained steps: Workflow. UNVERIFIED: read the Workflows chapter before going deeper.
+- Tasks from SQL for a batch? Not from SQL Workshop: APEX_HUMAN_TASK.CREATE_TASK needs an APEX session (spike S4). UNVERIFIED: from an Automation.
+- Why can&#x27;t a claim be created twice? create_claim locks the row and returns the existing claim number.
+- Why MAX + 1? To continue the seeded series for Week 3. Production: a sequence.
+- AI fails mid-submit? Expect the whole submit to roll back. UNVERIFIED: not tested in every case.
+If you do not know: &quot;Good question. I&#x27;ll check the 26.2 docs and answer in Week 3.&quot;
+TRANSITION: &quot;Now, who wants to break it?&quot;</aside>
+</section>

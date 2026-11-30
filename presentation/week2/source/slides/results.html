@@ -1,0 +1,21 @@
+<section id="results" style="gap:24px"><div class="head"><p class="eyebrow">Tested 22 November · 12 images</p><h2>12 of 12 as expected</h2></div>
+<table style="font-size:22px">
+<tr><th style="width:9%">Image</th><th style="width:22%">Kind</th><th style="width:9%;text-align:right">Score</th><th style="width:20%">Status</th><th>Why</th></tr>
+<tr><td>E01, E02</td><td>clean</td><td style="text-align:right">0.97</td><td>AUTO_OK</td><td>Claims 0011, 0012</td></tr>
+<tr style="background:#FCE7DA"><td>E03</td><td>handwritten total</td><td style="text-align:right">0.93</td><td>NEEDS_REVIEW</td><td>145,000 written, lines add up to 118,500</td></tr>
+<tr><td>E04 to E07</td><td>clean</td><td style="text-align:right">0.97</td><td>AUTO_OK</td><td>All checks pass</td></tr>
+<tr style="background:#FCE7DA"><td>E08</td><td>clean</td><td style="text-align:right">0.97</td><td>NEEDS_REVIEW</td><td>Vehicle on a LAPSED policy</td></tr>
+<tr style="background:#FCE7DA"><td>E09</td><td>clean</td><td style="text-align:right">0.97</td><td>NEEDS_REVIEW</td><td>Vehicle not insured with us</td></tr>
+<tr><td>E10</td><td>phone photo, skewed</td><td style="text-align:right">0.95</td><td>AUTO_OK</td><td>Messy is fine</td></tr>
+<tr><td>E11</td><td>rubber stamp over text</td><td style="text-align:right">0.93</td><td>AUTO_OK</td><td>Messy is fine</td></tr>
+<tr style="background:#FCE7DA"><td>E12</td><td>fuel bill</td><td style="text-align:right">0.97</td><td>NEEDS_REVIEW</td><td>document_type OTHER</td></tr>
+</table>
+<p class="body">Garage estimates: 11 of 11 with every field and every line item exact.</p>
+<p class="foot">Noob Dev for Ceylinco · Week 2 · Case 1b · docs/week2-extraction-results.md</p>
+<aside>TIME: 2 min. Checkpoint 2:57 -&gt; 2:59. Build guide step 15 (fallback table).
+- Tested 22 Nov 2026 on the free workspace, APEX 26.2.1, service claude. 2.2 to 3.1 s per image (extract + check). Images 39 to 77 KB JPEG.
+- Read the score column out loud: 0.93 to 0.97 on every row. Including E08 and E09, which must never become claims.
+- E12: the model said OTHER and left garage, town, number and date empty: the right behaviour for a document we do not process.
+- Messy is fine: the skewed photo and the stamped page read perfectly. Production still adds image checks.
+TRANSITION: &quot;Which brings us to the second true story.&quot;</aside>
+</section>

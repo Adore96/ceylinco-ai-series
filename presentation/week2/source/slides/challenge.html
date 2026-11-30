@@ -1,0 +1,27 @@
+<section id="challenge" class="predict"><div class="head"><p class="eyebrow">Break-the-AI challenge</p><h2>Change the estimate. Do the checks catch it?</h2></div>
+<table style="font-size:26px">
+<tr><th style="width:38%">Change in a new estimate, E13</th><th style="width:30%">Check that reacts</th><th>Status</th></tr>
+<tr><td>Reg of a lapsed policy</td><td>active_motor_policy</td><td>NEEDS_REVIEW</td></tr>
+<tr><td>Reg we do not insure</td><td>active_motor_policy</td><td>NEEDS_REVIEW</td></tr>
+<tr><td>Handwritten total 150,000</td><td>items_add_up</td><td>NEEDS_REVIEW</td></tr>
+<tr style="background:#FCE7DA"><td>A higher line price</td><td>None</td><td>AUTO_OK, new claim</td></tr>
+</table>
+<p class="body">Pick one. We render it, upload it, and watch.</p>
+<p class="foot">Noob Dev for Ceylinco · Week 2 · Q&amp;A · Build guide step 16</p>
+<aside>TIME: 10 min. Checkpoint 3:15 -&gt; 3:25. Build guide step 16.
+RULE: add a new estimate E13. Never edit E01 to E12: the renderer overwrites their committed images and truth files. Run only after E01, E02, E03; any claim it makes is CLM-26-0014 or later, which Week 3 does not use.
+CLICKS (presenter laptop, PowerShell):
+1. Open data/spec.py. Copy the E02 dict at the end of ESTIMATES. Change id=&quot;E02&quot; to id=&quot;E13&quot;. Remove claim=&quot;CLM-26-0012&quot;.
+2. The room chooses one change:
+   - reg=&quot;WP CAD-1187&quot; (policy LAPSED, like E08) -&gt; NEEDS_REVIEW
+   - reg=&quot;WP KM-5521&quot; (not insured, like E09) -&gt; NEEDS_REVIEW
+   - kind=&quot;handwritten_total&quot;, written_total=150000 -&gt; items_add_up false, NEEDS_REVIEW
+   - a line price, for example (&quot;Labour&quot;, 1, 99000) -&gt; AUTO_OK, new claim
+3. Render only E13: python data/estimates/render_estimates.py --edge &quot;C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe&quot; --hand-font &quot;&lt;path to Caveat .ttf&gt;&quot; E13
+4. App: Upload Estimate &gt; data/estimates/E13.jpg &gt; Upload and read.
+5. After the session: git checkout data/spec.py; delete data/estimates/E13.jpg and data/estimates/truth/E13.json.
+SAY on the last row (the trap): &quot;Changing a price is not fraud the checks can see. The paper still adds up.&quot; Fraud needs other checks: price lists, history, an assessor.
+FALLBACK: upload E08 (lapsed) or E09 (not insured). They show the same reactions.
+UNVERIFIED: the E13 render on the presenter laptop (Caveat font path, timing). Rehearse it before the session.
+TRANSITION: &quot;Next Wednesday.&quot;</aside>
+</section>

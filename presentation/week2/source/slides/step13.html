@@ -1,0 +1,28 @@
+<section id="step13"><div class="head"><p class="eyebrow">Step 13 · Live · 5 minutes</p><h2>If a check failed, a person gets a task</h2></div>
+<div class="row" style="gap:36px">
+<div class="col" style="flex:1.2">
+<div class="code sm"><p><span class="c">-- Server-side Condition: Rows returned</span><br><span class="k">select</span> 1 <span class="k">from</span> estimates<br>&#160;<span class="k">where</span> estimate_id&#160;&#160;&#160;= :P20_ESTIMATE_ID<br>&#160;&#160;&#160;<span class="k">and</span> review_status = 'NEEDS_REVIEW'</p></div>
+<div class="card dim"><h3>If not</h3><p class="txt">Nothing happens. The claim already exists.</p></div>
+</div>
+<div class="col" style="flex:1">
+<div class="clicks"><h3>Clicks</h3><ol>
+<li>Page 20 › Create Process: Send to review</li>
+<li>Type Human Task - Create › Estimate Review</li>
+<li>Details Primary Key Item P20_ESTIMATE_ID</li>
+<li>When Button Pressed UPLOAD + the query</li>
+</ol></div>
+<div class="expect"><h3>Expect</h3><p>Save estimate › Read, check and claim › Send to review</p></div>
+</div></div>
+<p class="foot">Noob Dev for Ceylinco · Week 2 · Case 1b · Build reference p. 44</p>
+<aside>TIME: 5 min (live). Checkpoint 2:40 -&gt; 2:45. Build guide step 13.
+CLICKS (full):
+1. Page 20 (the Edit Page 20 button at the top right of any builder page) &gt; Processing &gt; right-click Processing &gt; Create Process.
+2. Name Send to review. Type Human Task - Create.
+3. Human Task &gt; Definition Estimate Review. Details Primary Key Item P20_ESTIMATE_ID.
+4. Server-side Condition: When Button Pressed UPLOAD. Type Rows returned. SQL Query on the slide.
+5. Check the order: Save estimate, Read check and claim, Send to review. Save.
+SAY: &quot;If any check failed, a person gets a task. If not, nothing happens: the claim already exists.&quot;
+EXPECT (rehearsal): three processes in that order.
+SOURCE: rehearsal; docs &quot;Creating Tasks from Task Definitions&quot;, APEX 26.2.
+TRANSITION: &quot;Two more estimates. Predict first.&quot;</aside>
+</section>

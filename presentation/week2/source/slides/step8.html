@@ -1,0 +1,29 @@
+<section id="step8"><div class="head"><p class="eyebrow">Step 8 · Live · 4 minutes</p><h2>Upload E01. Click once. Wait.</h2></div>
+<div class="row" style="gap:36px">
+<div class="col" style="flex:1">
+<div class="clicks"><h3>Clicks</h3><ol>
+<li>App tab › Upload Estimate</li>
+<li>Choose data/estimates/E01.jpg</li>
+<li>Upload and read, once. The AI call takes a few seconds.</li>
+<li>SQL Commands: newest row, order by created_on</li>
+</ol></div>
+<p class="pill warn">Never upload E01 twice without the data reset</p>
+</div>
+<div class="col" style="flex:1">
+<div class="expect"><h3>Expect</h3><p>“Estimate N saved.”</p><p>E01.jpg · DULANJANA AUTO WORKS · model score .97 · review status empty</p></div>
+<div class="card dim"><h3>Why created_on, not the ID</h3><p class="txt">On this cloud service, identity values are not in insert order.</p></div>
+</div></div>
+<p class="foot">Noob Dev for Ceylinco · Week 2 · Case 1a · Build reference p. 27</p>
+<aside>TIME: 4 min (live). Checkpoint 1:57 -&gt; 2:01. Build guide step 8.
+CLICKS (full):
+1. App tab: open Upload Estimate from the side menu. (Reload the app tab first if the menu entry is missing.)
+2. Choose data/estimates/E01.jpg. Click Upload and read once, then wait. The page reloads by itself. Do not click again.
+3. Builder tab &gt; SQL Commands:
+   select estimate_id, model_score, json_serialize( extracted_json pretty ) as json from estimates order by created_on desc fetch first 1 row only;
+WHY NEVER TWICE: a second E01 row would take the next claim number and shift every number after it. Week 3 callers quote CLM-26-0011, 0012, 0013 (data/reference-ids.md).
+EXPECT (rehearsal): &quot;Estimate N saved.&quot; Latest estimate: E01.jpg, DULANJANA AUTO WORKS, model score .97, review status empty.
+FALLBACK:
+- The upload fails: run the data reset (docs/checkpoints.md), import stage-4, upload again.
+- The AI service is down: fill the row from data/estimates/truth/E01.json with the update in the build guide (model_score 0.97, garage_name DULANJANA AUTO WORKS), commit, carry on. Say so honestly: &quot;The service is down. Here is what it returned in rehearsal.&quot;
+TRANSITION: &quot;Here is what came back.&quot;</aside>
+</section>

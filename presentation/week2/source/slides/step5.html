@@ -1,0 +1,23 @@
+<section id="step5"><div class="head"><p class="eyebrow">Step 5 · Live · 3.5 minutes · sql/week2/02_extract_estimate.sql</p><h2>The image goes with the prompt</h2></div>
+<div class="row" style="gap:36px">
+<div class="col" style="flex:1.35">
+<div class="code sm"><p>l_reply := <span class="k">apex_ai.generate</span> (<br>&#160;&#160;p_service_static_id =&gt; <span class="k">'claude'</span>,<br>&#160;&#160;p_prompt&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;=&gt; c_prompt,<br>&#160;&#160;p_attachments&#160;&#160;&#160;&#160;&#160;=&gt; apex_ai.t_attachments (<br>&#160;&#160;&#160;&#160;apex_ai.t_attachment (<br>&#160;&#160;&#160;&#160;&#160;&#160;mime_type&#160;&#160;&#160;&#160;=&gt; l_mime,<br>&#160;&#160;&#160;&#160;&#160;&#160;content_blob =&gt; l_image,<br>&#160;&#160;&#160;&#160;&#160;&#160;file_name&#160;&#160;&#160;&#160;=&gt; l_file ) ) );</p></div>
+</div>
+<div class="col" style="flex:1">
+<div class="card"><h3>The prompt says</h3><p class="txt">“Reply with ONLY one JSON object.”</p><p class="txt">“Copy total_lkr exactly as written. Do not add up the lines yourself.”</p></div>
+<div class="expect"><h3>SQL Commands › paste › Run</h3><p>Procedure created.</p></div>
+</div></div>
+<p class="foot">Noob Dev for Ceylinco · Week 2 · Case 1a · Build reference p. 19</p>
+<aside>TIME: 3.5 min (live). Checkpoint 1:30.5 -&gt; 1:34. Build guide step 5.
+CLICKS: SQL Workshop &gt; SQL Commands. Paste sql/week2/02_extract_estimate.sql (with the final /). Click Run.
+SAY:
+- &quot;The AI reads. SQL decides. This procedure is the &#x27;reads&#x27; part.&quot;
+- apex_ai.generate with p_attachments: the image goes with the prompt.
+- &quot;We asked APEX to enforce a JSON schema. On our Claude service that failed every time, so we ask in the prompt and check with IS JSON.&quot; (spike S2: p_response_json_schema raised ORA-20959). If the reply is not JSON, it asks once more; if still not JSON, the estimate goes to review. We never guess.
+- &quot;Copy the total exactly as written. Do not add up the lines yourself.&quot; Then: &quot;Remember this line. It matters in an hour.&quot;
+- Why a procedure: the same code runs from SQL Commands, a page process, or a task action.
+EXPECT: &quot;Procedure created.&quot; (rehearsal 30 Nov).
+FALLBACK: paste again; if the tables are missing, run step 1.
+SOURCE: rehearsal; docs/environment.md S1 (attachment PASS) and S2 (schema mode FAIL). Code excerpt copied from the file (the loop that retries once is left out). APEX_AI.GENERATE Signature 2, APEX 26.2 API Reference (checked 21 Nov per the file header).
+TRANSITION: &quot;Now a page that sends the image to this procedure.&quot;</aside>
+</section>

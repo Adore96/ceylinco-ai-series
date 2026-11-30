@@ -1,0 +1,29 @@
+<section id="step7"><div class="head"><p class="eyebrow">Step 7 · Live · 8 minutes</p><h2>Two processes, one button</h2></div>
+<div class="row" style="gap:36px">
+<div class="col" style="flex:1.35">
+<div class="code sm"><p><span class="c">-- 1. Save estimate</span><br><span class="k">for</span> f <span class="k">in</span> ( <span class="k">select</span> filename, mime_type, blob_content<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="k">from</span> apex_application_temp_files<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="k">where</span> name = :P20_FILE ) <span class="k">loop</span><br>&#160;&#160;<span class="k">insert into</span> estimates ( file_name, mime_type, image )<br>&#160;&#160;<span class="k">values</span> ( f.filename, f.mime_type, f.blob_content )<br>&#160;&#160;<span class="k">returning</span> estimate_id <span class="k">into</span> l_id;<br><span class="k">end loop</span>;<br>:P20_ESTIMATE_ID := l_id;<br><br><span class="c">-- 2. Read, check and claim (for now: read only)</span><br>extract_estimate( :P20_ESTIMATE_ID );</p></div>
+</div>
+<div class="col" style="flex:1">
+<div class="clicks"><h3>Clicks</h3><ol>
+<li>Processing › Create Process › Execute Code</li>
+<li>Both: When Button Pressed UPLOAD</li>
+<li>Body › Create Region: Latest estimate</li>
+</ol></div>
+<p class="anchor" style="font-size:34px">The page is a thin screen over database code.</p>
+</div></div>
+<p class="foot">Noob Dev for Ceylinco · Week 2 · Case 1a · Build reference p. 24</p>
+<aside>TIME: 8 min (live). Checkpoint 1:49 -&gt; 1:57. Build guide step 7.
+CLICKS (full):
+1. Page Designer &gt; Processing tab (third icon above the tree). Right-click Processing &gt; Create Process.
+2. Name Save estimate. Type Execute Code. Paste the full block from the build guide (declare l_id estimates.estimate_id%type; begin ... end;). Success Message: Estimate &amp;P20_ESTIMATE_ID. saved. Server-side Condition &gt; When Button Pressed: UPLOAD.
+3. Right-click Processing &gt; Create Process. Name Read, check and claim. Type Execute Code. Code: begin extract_estimate( :P20_ESTIMATE_ID ); end; When Button Pressed: UPLOAD. It gets Sequence 20, after Save estimate.
+4. Rendering tab: right-click Body &gt; Create Region. Name Latest estimate. Type Classic Report. Source &gt; SQL Query:
+   select estimate_id, file_name, garage_name, model_score, review_status, json_serialize( check_results ) as checks, ( select claim_no from claims c where c.claim_id = e.claim_id ) as claim_no from estimates e where e.estimate_id = :P20_ESTIMATE_ID
+5. Save.
+SAY:
+- &quot;Two processes, in order, on one button. First save the file. Then call the same procedure we compiled in SQL Commands. The page is a thin screen over database code.&quot;
+- Why copy from the temporary table: it holds the file name and MIME type that the generated form failed to fill (ORA-01400).
+EXPECT (rehearsal): Processing &gt; Processes shows Save estimate, then Read, check and claim.
+FALLBACK: import stage-4.
+TRANSITION: &quot;Time to feed it a real estimate.&quot;</aside>
+</section>
