@@ -26,18 +26,18 @@ Week 1 has already run. Tick what was done and move anything left over into Week
 
 Follow `docs/week2-build-guide.md` from step 1 and export after each stage (`docs/checkpoints.md`).
 
-- [ ] Rename the old app to `Lanka Shield Claims (rehearsal)` and close its open tasks.
-- [ ] Customer 360 (guide steps 3 and 4). Never built yet. Note the real dialog fields and the customer key item name, then fix the guide.
-- [ ] Page 10 full chain (steps 6, 7, 11, 13): save, then read/check/claim, then send to review. Also check Value Required and the Latest estimate region.
-- [ ] Task Definition Approved action as one block (step 12). E03 approve must give CLM-26-0013.
-- [ ] Claims come out as CLM-26-0011, 0012, 0013.
-- [ ] Export stage-1 to stage-6 into `apex/week2/` (never commit them).
+- [x] Rename the old app to `Lanka Shield Claims (rehearsal)` and close its open tasks.
+- [x] Customer 360 (guide steps 3 and 4). Never built yet. Note the real dialog fields and the customer key item name, then fix the guide.
+- [x] Upload page full chain (now page 20; steps 6, 7, 11, 13): save, then read/check/claim, then send to review. Also check Value Required and the Latest estimate region.
+- [x] Task Definition Approved action as one block (step 12). E03 approve must give CLM-26-0013.
+- [x] Claims come out as CLM-26-0011, 0012, 0013.
+- [x] Export stage-1 to stage-6 into `apex/week2/` (never commit them).
 - [ ] Round trip: import one stage with Auto Assign New Application ID, run it, upload E01.
 - [ ] Data reset once, then confirm E01 becomes CLM-26-0011 again.
-- [ ] Break-the-AI: render E13 on this laptop with the real Caveat font path. Write the path into the guide. Time it.
+- [ ] Break-the-AI: render E13 on this laptop (no Caveat font found on 30 Nov; install it first) with the real Caveat font path. Write the path into the guide. Time it.
 - [ ] Test what happens when the AI call fails mid-submit (FAQ says UNVERIFIED rollback).
-- [ ] Capture screenshots for the attendee build reference (see "Build reference" below).
-- [ ] Fix every UNVERIFIED line in the guide that rehearsal settles.
+- [x] Capture screenshots for the attendee build reference (see "Build reference" below).
+- [x] Fix every UNVERIFIED line in the guide that rehearsal settles.
 
 ### Rehearsal, Tue 1 Dec (clock run and pre-flight)
 
@@ -50,7 +50,7 @@ Follow `docs/week2-build-guide.md` from step 1 and export after each stage (`doc
 
 - [ ] Week 2 deck: recap of Week 1, data model (mind map, EER), Case 1 flow, E03 story, three anchors, production slide.
 - [ ] Results slide from `docs/week2-extraction-results.md` (fallback if the AI service is down).
-- [ ] Build reference for attendees (PDF with screenshots).
+- [x] Build reference for attendees (PDF with screenshots).
 
 ### Morning of 2 Dec
 
