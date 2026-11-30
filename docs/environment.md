@@ -91,3 +91,19 @@ Results recorded here as S1 to S7 are run.
 - Chrome asks "allow access to local network" when a page on oracleapex.com fetches from 127.0.0.1. Only needed for our automated uploads, not for the session.
 
 - `APEX_AI.GENERATE` in a WITH clause (21 Nov): if the outer query uses the reply column in several places, Oracle merges the view and calls the model once per use. Three rows took 18 s instead of 3.4 s. `/*+ materialize */` did not help; `rownum` in the inner select did. In app code, call the model once, store the reply, then check it. See `sql/week1/03_classify_calls.sql`.
+
+## Week 2 full rehearsal (30 Nov 2026), PASS
+
+APEX is now **26.2.2**. The whole of `docs/week2-build-guide.md` (steps 1 to 15) ran in order on a reset schema. Screenshots: `build-reference/week2-build-reference.pdf`.
+
+- Reset: renamed the old app (name and alias), approved the last open task ("Spike Review", ASSIGNED in `APEX_TASKS`), ran `99_drop_schema.sql` (8 tables dropped), then `00_schema.sql` (16 of 16) and `01_seed_data.sql` (136 of 136).
+- SQL Scripts: after Run, a "Run Script" confirm page has a second **Run** button (not "Run Now").
+- Create App wizard: the Add Page dialog takes 10 to 20 s to show the page types. Master Detail offers only **Side by Side** and **Stacked**; Detail Table lists only tables with a foreign key to the master (CALLS, POLICIES), up to four. Side by Side made page 8 (Report with a search list) plus forms 9 (Customer) and 10 (Policy). Create Application took about 40 s.
+- The wizard's Interactive Reports show foreign keys as lookups (Claims shows policy number, reg number and estimate file name).
+- Customer 360: the Policies region is a Classic Report with condition "Item is NOT NULL P8_CUSTOMER_ID". Duplicate + SQL Query made Vehicles and Claims regions; "Page Items to Submit" was not needed.
+- Upload page 20: File Upload Value Required works ("Estimate image must have some value."). A second click while the AI call ran hit the empty form and was stopped by it, so nothing was saved twice.
+- E01 (extract only, then check + claim from SQL): .97, total 139200, AUTO_OK, CLM-26-0011. E02 on the page: .97, AUTO_OK, CLM-26-0012. E03: .93, items_add_up false, NEEDS_REVIEW, task created; Approve gave CLM-26-0013 (145,000). Estimate IDs came out 1, 21, 22.
+- Create Task Definition dialog now has Potential Owner and Business Admin fields, so both participants exist after Create. On Event **Complete** with Outcome **Approved** / **Rejected** are the values in the 26.2 action form. Create Task Details Page used page 12.
+- Human Task - Create settings: Definition, Task ID Item, Details Primary Key Item, Due Date Item, Overrides (Subject, Priority, Initiator Can Complete). The process type list also has "Generate Text With AI".
+- Exports: Standard SQL exports name the workspace ID, app ID, schema and developer user. The final export also holds the `claude` credential definition without the secret (`p_prompt_on_install=>true`).
+- Not done: E13 render (no Caveat font on this laptop), import round trip, clock timing.
