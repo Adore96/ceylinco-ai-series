@@ -75,7 +75,7 @@ Anchor: **"The AI reads. SQL decides. A person signs off when SQL says no."**
 
 ### Where does the uploaded image live before it reaches our table?
 
-In `APEX_APPLICATION_TEMP_FILES`. A File Upload item with Storage Type "Table APEX_APPLICATION_TEMP_FILES" stores the file there. The item's value is the key of that row (`where name = :P10_FILE`). Our page process copies the file name, MIME type and BLOB into ESTIMATES. "Purge File at: End of Request" deletes the temporary row when the page submit ends.
+In `APEX_APPLICATION_TEMP_FILES`. A File Upload item with Storage Type "Table APEX_APPLICATION_TEMP_FILES" stores the file there. The item's value is the key of that row (`where name = :P20_FILE`). Our page process copies the file name, MIME type and BLOB into ESTIMATES. "Purge File at: End of Request" deletes the temporary row when the page submit ends.
 Source: "About Item Types", File Upload section, APEX App Builder User's Guide 26.2. Tested on our workspace on 22 Nov (`docs/environment.md`).
 
 ### Why not let the generated form save the BLOB directly?
@@ -144,9 +144,9 @@ This protects one estimate row. Uploading the same file twice makes two rows and
 
 So the live demo continues the seeded series (CLM-26-0011 onwards), which Week 3 callers quote. In production, use a sequence: MAX + 1 is not safe when many estimates arrive at once.
 
-### Why did estimate IDs jump from 31 to 8?
+### Why are estimate IDs not in upload order?
 
-The IDs come from an identity column. On our cloud service the second test row got a lower ID than the first. Most likely each database instance caches its own block of values. Identity values are unique, not ordered. Sort by `created_on` to find the latest row.
+The IDs come from an identity column. On our cloud service one test gave 31 then 8, and the 30 Nov rehearsal gave 1, 21, 22. Most likely each database instance caches its own block of values. Identity values are unique, not ordered. Sort by `created_on` to find the latest row.
 Source: test on 22 Nov (`docs/environment.md`). UNVERIFIED: the cause on this service.
 
 ### How long does one estimate take?
@@ -160,10 +160,15 @@ UNVERIFIED: APEX has background page processing (execution chains) and Automatio
 
 ### How do we move this app to test and production?
 
-Export the app (SQL or APEXlang) and import it with App Builder > Import, or script the import with `APEX_APPLICATION_INSTALL` (set the application ID, workspace and schema, then run the export file). Tables and procedures move with your normal schema scripts. Web Credential secrets are not exported, so set the AI key in each environment.
+Export the app (SQL or APEXlang) and import it with App Builder > Import, or script the import with `APEX_APPLICATION_INSTALL` (set the application ID, workspace and schema, then run the export file). Tables and procedures move with your normal schema scripts. Web Credential secrets are not exported: our final export carries the `claude` credential without its key and marks it "prompt on install", so the import asks for the key. Set it in each environment.
 Source: "Exporting an Application" and "Importing Export Files", APEX App Builder User's Guide 26.2; "Import Script Examples", APEX API Reference 26.2.
 
 ### Can we limit what users upload?
 
 Yes. The File Upload item has File Types (we use `image/*`) and Maximum File Size. Treat these as convenience, not security: the server still decides. `check_estimate` sends anything that is not a garage estimate to review.
 Source: "About Item Types", File Upload section, APEX App Builder User's Guide 26.2; Property Editor on 26.2 (`docs/environment.md`).
+
+### Is there a no-code way to call the AI from a page?
+
+Yes. In APEX 26.2 the page process type list includes "Generate Text With AI" next to "Execute Code" (seen in the 30 Nov rehearsal). We call `APEX_AI.GENERATE` from a stored procedure instead, so the same code runs from SQL, a page or a task, and we can attach the image.
+UNVERIFIED: whether "Generate Text With AI" can send an image attachment.
