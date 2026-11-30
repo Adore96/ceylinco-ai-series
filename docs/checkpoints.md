@@ -48,7 +48,7 @@ stage-6 is the finished Week 2 app. Week 3 can start from it.
 2. Parsing Schema: the workspace schema. Build Status: Run and Build Application.
 3. Import As Application: **Auto Assign New Application ID**. Install.
 4. Run the new app and sign in on its login page.
-5. Optional, after the session: delete the broken app so only one "Lanka Shield Claims" is left.
+5. After the session: delete the broken app. Keep "Lanka Shield Claims (rehearsal)" for later exploring.
 
 **Say**: "This is how you move an APEX app between environments: export, version control, import. Your DBAs already do this with schema scripts."
 
