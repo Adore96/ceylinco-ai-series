@@ -32,10 +32,12 @@ Times are minutes from the start of the session (0:00).
 The live build must create claims **CLM-26-0011, 0012 and 0013** in that order. Week 3 callers ask about those numbers (`data/reference-ids.md`). The rehearsal workspace already holds them, so reset first.
 
 1. **Export the rehearsal app** into `apex/week2/` (see `docs/checkpoints.md`). Check that every stage file is there.
-2. **Delete the rehearsal apps.** App Builder > the app > Delete Application (in Tasks on the right). Do this for "Lanka Shield Claims" and "Noob Dev Spikes".
-   - Why: the Unified Task List shows **every task in the workspace**. The old "Spike Review" task and the rehearsal E03 task would appear in My Reviews (env).
-   - Deleting the app also removes its Task Definition (`sql/spikes/S9_cleanup.sql` header).
-   - UNVERIFIED: that deleting the app also removes its task rows. If old tasks still show in a Unified Task List after the delete, open each one and approve or reject it before the session.
+2. **Keep the rehearsal app, but rename it.** App Builder > "Lanka Shield Claims" > Edit Application Definition > Name: `Lanka Shield Claims (rehearsal)`. Apply Changes.
+   - Why keep: you can explore it after the session, and it is a working reference.
+   - Why rename: the live build creates a second app with the same name. Two apps with one name confuse you on stage.
+   - **Close its open tasks.** The Unified Task List shows **every task in the workspace** (env). Run the rehearsal app, open My Reviews, and approve or reject every open task. Do the same for any open "Spike Review" task in "Noob Dev Spikes".
+   - The old app breaks while the tables are dropped (step 4). It works again after step 1 recreates them. That is expected.
+   - UNVERIFIED: the alias the wizard gives the new app when `lanka-shield-claims` is already taken. Expect a changed alias in the app URL; it does not matter on stage.
 3. **Run `sql/spikes/S9_cleanup.sql`** (SQL Workshop > SQL Scripts) if the spike objects still exist.
 4. **Run `sql/99_drop_schema.sql`** (SQL Scripts). Why: `00_schema.sql` fails if the tables still exist.
    - Do not run `00_schema.sql` yet. Step 1 runs it live.
@@ -575,5 +577,5 @@ The room changes the data spec. We render a new estimate image, upload it and wa
 3. **Task action code** (step 12): the update plus `create_claim` call in one action.
 4. **Break-the-AI render** on the presenter laptop, with the real Caveat font path. Time it.
 5. **Checkpoint round trip**: export one stage, import it with a new application ID, run it (`docs/checkpoints.md`).
-6. **Pre-flight**: delete the rehearsal apps, then confirm My Reviews is empty in the new app.
+6. **Pre-flight**: rename the rehearsal app, close its open tasks, then confirm My Reviews is empty in the new app.
 7. **Timing**: run the whole script once against a clock. Steps 12 to 14 are the tightest.
