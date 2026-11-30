@@ -14,9 +14,9 @@ Week 1 has already run. Tick what was done and move anything left over into Week
 
 - [ ] Signed in to the workspace and the demo apps before the start.
 - [ ] Checked the outage notices on the workspace home page.
-- [ ] Ran the Week 1 demos once that morning (`sql/week1/01` to `03`, natural-language report, AI agent).
+- [ ] Ran the Week 1 demos once that morning (`02-week1/sql/01` to `03`, natural-language report, AI agent).
 - [ ] Spike app and `SPIKE_` objects kept until Week 1 ended (Week 1 shows the S7 agent).
-- [ ] Questions from the room written down for the Week 2 recap and `docs/apex-faq.md`.
+- [ ] Questions from the room written down for the Week 2 recap and `00-start-here/apex-faq.md`.
 
 ---
 
@@ -24,7 +24,7 @@ Week 1 has already run. Tick what was done and move anything left over into Week
 
 ### Rehearsal, Mon 30 Nov (full build)
 
-Follow `docs/week2-build-guide.md` from step 1 and export after each stage (`docs/checkpoints.md`).
+Follow `03-week2/week2-build-guide.md` from step 1 and export after each stage (`00-start-here/checkpoints.md`).
 
 - [x] Rename the old app to `Lanka Shield Claims (rehearsal)` and close its open tasks.
 - [x] Customer 360 (guide steps 3 and 4). Never built yet. Note the real dialog fields and the customer key item name, then fix the guide.
@@ -49,14 +49,14 @@ Follow `docs/week2-build-guide.md` from step 1 and export after each stage (`doc
 ### Deck and content
 
 - [ ] Week 2 deck: recap of Week 1, data model (mind map, EER), Case 1 flow, E03 story, three anchors, production slide.
-- [ ] Results slide from `docs/week2-extraction-results.md` (fallback if the AI service is down).
+- [ ] Results slide from `03-week2/week2-extraction-results.md` (fallback if the AI service is down).
 - [x] Build reference for attendees (PDF with screenshots).
 
 ### Morning of 2 Dec
 
 - [ ] Check the outage notices.
 - [ ] Sign in to the workspace; sign in to the new app when it first runs.
-- [ ] Open the SQL files and `data/estimates/` ready to copy and upload.
+- [ ] Open the SQL files and `03-week2/estimates/` ready to copy and upload.
 
 ### Logistics
 
@@ -72,21 +72,21 @@ Follow `docs/week2-build-guide.md` from step 1 and export after each stage (`doc
 
 ### Content to build
 
-- [ ] Week 3 build guide (`docs/week3-build-guide.md`), same format as Week 2.
-- [ ] `sql/week3/` scripts: triage, intent classification on `data/calls/`, PL/SQL tools for policy and claim status, ORDS endpoints with `ORDS.DEFINE_SERVICE`, RAG (chunk, embed with `gemini_embed`, search).
+- [ ] Week 3 build guide (`04-week3/week3-build-guide.md`), same format as Week 2.
+- [ ] `04-week3/sql/` scripts: triage, intent classification on `01-shared/calls/`, PL/SQL tools for policy and claim status, ORDS endpoints with `ORDS.DEFINE_SERVICE`, RAG (chunk, embed with `gemini_embed`, search).
 - [ ] Knowledge-base documents (products, branches) as synthetic text for RAG.
 - [ ] AI Agent with the policy and claim tools; a caller asks about CLM-26-0011 to 0013 from Week 2.
 - [ ] Reply step: answer written for the caller, uncertain answers to a person.
 - [ ] Production slide content: voice, logging, cost, keys, ORDS privileges and OAuth (the S5 endpoint has no auth), Autonomous Database.
 - [ ] Week 3 deck.
-- [ ] Week 3 FAQ in `docs/apex-faq.md`.
+- [ ] Week 3 FAQ in `00-start-here/apex-faq.md`.
 
 ### Rehearsal (dates to set after Week 2)
 
 - [ ] Full build on the real workspace, with stage exports.
 - [ ] Week 3 depends on Week 2 data: the three claims must exist. Keep the Week 2 app and data, or import stage-6 and redo E01 to E03.
 - [ ] Clock run and pre-flight.
-- [ ] After the series: run `sql/spikes/S9_cleanup.sql` and delete the spike app.
+- [ ] After the series: run `99-presenter/spikes-sql/S9_cleanup.sql` and delete the spike app.
 
 ### Logistics
 
