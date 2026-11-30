@@ -28,25 +28,34 @@ Full plan: `00-start-here/plan.html`.
 
 ## Repository map
 
+> **One folder per session, in teaching order.** Open the week you are in; everything for it is there.
+
 ```
-sql/
-  00_schema.sql        shared 8-table model for Weeks 2 and 3
-  99_drop_schema.sql   reset between rehearsals (deletes all data)
-  spikes/              platform checks run before building (S1 to S7, S9 cleanup)
-  week1/               Week 1 demo scripts, in run order
-data/
-  calls/               30 synthetic call transcripts with expected labels
-  reference-ids.md     policy, claim and vehicle numbers shared by all data
-docs/
-  plan.html            the session plan
-  environment.md       what the free APEX workspace supports
-  spikes.md            how to run the spike tests
-  week1-component-map.md   each workflow step mapped to its APEX feature
-  quick-sql.txt        the shared schema in Quick SQL shorthand
-  apex-faq.md          questions from Oracle people, with sources
-presentation/
-  week1/               Week 1 deck (week1-deck.pptx), its slide source and the repo QR code
+00-start-here/   plan, workspace notes, FAQ, recovery checkpoints
+01-shared/       8-table schema SQL, reference IDs, call transcripts (used by several weeks)
+02-week1/        Week 1 deck, demo SQL, component map
+03-week2/        Week 2 deck, build reference PDF, build guide, SQL, garage estimates
+04-week3/        Week 3 (added before 9 December)
+99-presenter/    presenter notes and build tools; attendees can skip it
 ```
+
+Each folder has a `README.md` that lists its files.
+
+### Cloned before 2 December?
+
+Run `git pull`. Files moved from folders by type to folders by session:
+
+| Old place | New place |
+|-----------|-----------|
+| `docs/plan.html`, `environment.md`, `apex-faq.md`, `checkpoints.md` | `00-start-here/` |
+| `sql/00_schema.sql`, `sql/99_drop_schema.sql` | `01-shared/sql/` |
+| `data/calls/`, `data/reference-ids.md`, `docs/quick-sql.txt` | `01-shared/` |
+| `sql/week1/` | `02-week1/sql/` |
+| `presentation/week1/week1-deck.pptx`, `docs/week1-component-map.md` | `02-week1/` |
+| `sql/week2/` | `03-week2/sql/` |
+| `data/estimates/` | `03-week2/estimates/` |
+| `docs/week2-*.md`, `build-reference/week2-build-reference.pdf` | `03-week2/` |
+| `sql/spikes/`, `docs/spikes.md`, deck notes, tools | `99-presenter/` |
 
 ## How to run the SQL
 
