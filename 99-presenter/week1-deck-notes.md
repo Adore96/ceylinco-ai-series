@@ -2,7 +2,7 @@
 
 Deck: `02-week1/week1-deck.pptx` (PowerPoint, editable). Source: `02-week1/deck-source/` (one HTML file per slide, speaker notes in `<aside>`). Rebuild: `python 99-presenter/deck-tools/build_deck.py --source 02-week1/deck-source --out 02-week1/week1-deck.pptx --fonts <font folder>` (see the script header).
 Source artifact (older version, not updated): https://claude.ai/artifact/1G8wqUz8YUFn93rP7fPwoz
-Session: Wednesday 25 November 2026, 210 minutes. 57 slides. Full speaker notes (what to say, timing checkpoint, transition, likely questions) are in each slide's notes.
+Session: Wednesday 25 November 2026, 210 minutes. 58 slides (slide 2 is the repository QR code). Full speaker notes (what to say, timing checkpoint, transition, likely questions) are in each slide's notes.
 
 Sources: 00-start-here/plan.html (running order), files/ceylinco-build-scripts.md Script 2 (v2) with the v3 changes in files/ceylinco-build-scripts-v3.md, 00-start-here/environment.md, 00-start-here/apex-faq.md, 02-week1/week1-component-map.md, 99-presenter/spikes.md, 02-week1/sql/, 01-shared/calls/. All data synthetic (Lanka Shield Assurance). The client's workflow images in images/ were not opened or used; both case flows are redrawn from week1-component-map.md.
 
