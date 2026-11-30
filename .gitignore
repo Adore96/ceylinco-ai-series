@@ -14,3 +14,6 @@ node_modules/
 # APEX exports hold app IDs and workspace details (see docs/checkpoints.md)
 apex/**/*.sql
 apex/**/*.zip
+
+# Generated from build-reference/make_reference.py; the PDF is the deliverable
+build-reference/*.html
