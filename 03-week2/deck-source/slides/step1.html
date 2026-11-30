@@ -1,7 +1,7 @@
 <section id="step1"><div class="head"><p class="eyebrow">Step 1 · Live · 8 minutes</p><h2>Eight tables from one script</h2></div>
 <div class="row" style="gap:36px">
 <div class="col" style="flex:1.1">
-<div class="card"><h3>Two scripts</h3><p class="txt"><b>sql/00_schema.sql</b> creates the eight tables.<br><b>sql/week2/01_seed_data.sql</b> fills them.</p></div>
+<div class="card"><h3>Two scripts</h3><p class="txt"><b>01-shared/sql/00_schema.sql</b> creates the eight tables.<br><b>03-week2/sql/01_seed_data.sql</b> fills them.</p></div>
 <div class="card hot"><h3>One spec file</h3><p class="txt">The seed data and the estimate images come from the same file. Every reg number on paper exists in our tables.</p></div>
 </div>
 <div class="col" style="flex:1">
@@ -16,8 +16,8 @@
 <aside>TIME: 7.5 min (live). Checkpoint 0:10.5 -&gt; 0:18. Build guide step 1.
 CLICKS (full):
 1. SQL Workshop &gt; SQL Scripts &gt; Create.
-2. Paste sql/00_schema.sql. Script Name 00_schema. Click Run. On the &quot;Run Script&quot; page, click Run again.
-3. SQL Scripts &gt; Create. Paste sql/week2/01_seed_data.sql. Script Name week2_01_seed_data. Run, then Run.
+2. Paste 01-shared/sql/00_schema.sql. Script Name 00_schema. Click Run. On the &quot;Run Script&quot; page, click Run again.
+3. SQL Scripts &gt; Create. Paste 03-week2/sql/01_seed_data.sql. Script Name week2_01_seed_data. Run, then Run.
 Tip: a script saved in an earlier rehearsal stays in the SQL Scripts list. Click its Run icon instead of pasting again.
 SAY:
 - &quot;APEX is SQL with a screen. Everything we build today sits on these eight tables.&quot;

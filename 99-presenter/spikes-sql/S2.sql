@@ -29,7 +29,7 @@
 --   p_response_json_schema. This spike tests it for Anthropic.
 -- =====================================================================
 declare
-    -- Transcript copied from data/calls/txt/CALL-001.txt (synthetic).
+    -- Transcript copied from 01-shared/calls/txt/CALL-001.txt (synthetic).
     l_transcript clob := q'~AGENT: Good morning, Lanka Shield Assurance, Nadeesha speaking. How can I help you?
 CALLER: Good morning. I want to know when my next premium is due. Policy number is LSL-10021.
 AGENT: Thank you, Mr. Jayawardena. Can I have your NIC number to confirm, please?

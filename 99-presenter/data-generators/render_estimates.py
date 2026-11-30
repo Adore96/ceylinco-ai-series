@@ -1,7 +1,7 @@
-"""Render the synthetic garage-estimate images and their truth JSON from data/spec.py.
+"""Render the synthetic garage-estimate images and their truth JSON from 99-presenter/data-generators/spec.py.
 
 Usage:
-  python data/estimates/render_estimates.py --edge "<path to msedge.exe>" --hand-font "<path to Caveat .ttf>" [E01 E03 ...]
+  python 99-presenter/data-generators/render_estimates.py --edge "<path to msedge.exe>" --hand-font "<path to Caveat .ttf>" [E01 E03 ...]
 
 WHY generated, not drawn by hand: the images, the truth JSON and the seed data
 come from one spec, so a change (for example during the "break the AI"
@@ -19,8 +19,11 @@ import argparse, json, pathlib, random, subprocess, sys, tempfile
 from PIL import Image, ImageEnhance, ImageFilter
 
 HERE = pathlib.Path(__file__).parent
-sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE))
 import spec  # noqa: E402
+
+# Images and truth JSON are attendee material, so they go to the Week 2 folder.
+OUT = HERE.parent.parent / "03-week2" / "estimates"
 
 W, H = 900, 1200
 
@@ -113,20 +116,20 @@ def main():
     ap.add_argument("--hand-font", required=True)
     ap.add_argument("ids", nargs="*")
     a = ap.parse_args()
-    (HERE / "truth").mkdir(exist_ok=True)
+    (OUT / "truth").mkdir(exist_ok=True)
     for e in spec.ESTIMATES:
         if a.ids and e["id"] not in a.ids:
             continue
         html = fuel_html(e) if e["kind"] == "fuel_bill" else estimate_html(e, a.hand_font)
-        png = HERE / f"{e['id']}.png"
+        png = OUT / f"{e['id']}.png"
         render(html, a.edge, png)
         img = Image.open(png).convert("RGB")
         if e["kind"] == "skewed_photo":
             img = photo_effect(img, e["id"])
-        jpg = HERE / f"{e['id']}.jpg"
+        jpg = OUT / f"{e['id']}.jpg"
         img.save(jpg, "JPEG", quality=72, optimize=True)
         png.unlink()
-        (HERE / "truth" / f"{e['id']}.json").write_text(json.dumps(spec.truth(e), indent=2), encoding="utf-8")
+        (OUT / "truth" / f"{e['id']}.json").write_text(json.dumps(spec.truth(e), indent=2), encoding="utf-8")
         print(e["id"], e["kind"], f"{jpg.stat().st_size // 1024} KB")
 
 

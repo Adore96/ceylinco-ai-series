@@ -1,14 +1,14 @@
 # Week 2 deck: companion notes
 
-Deck: `presentation/week2/week2-deck.pptx` (PowerPoint, editable). Source: `presentation/week2/source/` (one HTML file per slide, speaker notes in `<aside>`). Rebuild from PowerShell (the Bash sandbox blocks headless Edge):
+Deck: `03-week2/week2-deck.pptx` (PowerPoint, editable). Source: `03-week2/deck-source/` (one HTML file per slide, speaker notes in `<aside>`). Rebuild from PowerShell (the Bash sandbox blocks headless Edge):
 
 ```powershell
-python presentation/tools/build_deck.py --source presentation/week2/source --out presentation/week2/week2-deck.pptx --fonts "$env:LOCALAPPDATA\Microsoft\Windows\Fonts"
+python 99-presenter/deck-tools/build_deck.py --source 03-week2/deck-source --out 03-week2/week2-deck.pptx --fonts "$env:LOCALAPPDATA\Microsoft\Windows\Fonts"
 ```
 
 Session: Wednesday 2 December 2026, 210 minutes. 43 slides. Full speaker notes (clicks, what to say, expected result, fallback, timing checkpoint, transition) are in each slide's notes.
 
-Sources: `docs/week2-build-guide.md` (the rehearsed 16-step script; the deck follows its clock), `docs/plan.html`, `docs/week2-extraction-results.md`, `docs/apex-faq.md` (Week 2), `docs/checkpoints.md`, `build-reference/week2-build-reference.pdf`, `sql/week2/02` to `04`, `data/reference-ids.md`, `data/calls/transcripts.json`. All data synthetic (Lanka Shield Assurance).
+Sources: `03-week2/week2-build-guide.md` (the rehearsed 16-step script; the deck follows its clock), `00-start-here/plan.html`, `03-week2/week2-extraction-results.md`, `00-start-here/apex-faq.md` (Week 2), `00-start-here/checkpoints.md`, `03-week2/week2-build-reference.pdf`, `03-week2/sql/02` to `04`, `01-shared/reference-ids.md`, `01-shared/calls/transcripts.json`. All data synthetic (Lanka Shield Assurance).
 
 **Design choice:** the deck teaches, the PDF carries the clicks. Each build step has one slide with the reason, 3 to 5 short clicks and the expected result. Its footer names the page in the build reference PDF, so anyone who loses track can catch up. Only four moments get a screenshot or rehearsal result slide.
 
@@ -114,11 +114,11 @@ Sources: `docs/week2-build-guide.md` (the rehearsed 16-step script; the deck fol
 | 2:47 | 32 | Page 30, upload E02, E03, approve | CLM-26-0012; E03 NEEDS_REVIEW; approve gives CLM-26-0013 | See slide 32 notes |
 | 3:15 | 41 | Render and upload E13 | Depends on the room's change | Upload E08 or E09 |
 
-Never upload E01 a second time without the data reset (`docs/checkpoints.md`): the claim numbers must be CLM-26-0011, 0012, 0013 for Week 3.
+Never upload E01 a second time without the data reset (`00-start-here/checkpoints.md`): the claim numbers must be CLM-26-0011, 0012, 0013 for Week 3.
 
 ## Screenshots
 
-The four screenshot slides use cropped copies in `presentation/week2/source/img/`, made from `build-reference/shots/` (s04c, s14c, s15b). The crops leave out the account email, schema name and App ID. The rehearsal-screenshot exception in `CLAUDE.md` covers `build-reference/` only, so the deck does not carry those details. Slide 23 shows the E01 JSON as text, copied from shot s08c, because the screenshot text is too small to read.
+The four screenshot slides use cropped copies in `03-week2/deck-source/img/`, made from `99-presenter/build-reference/shots/` (s04c, s14c, s15b). The crops leave out the account email, schema name and App ID. The rehearsal-screenshot exception in `CLAUDE.md` covers `99-presenter/build-reference/` only, so the deck does not carry those details. Slide 23 shows the E01 JSON as text, copied from shot s08c, because the screenshot text is too small to read.
 
 ## Open items
 
@@ -129,7 +129,7 @@ The four screenshot slides use cropped copies in `presentation/week2/source/img/
 
 ## UNVERIFIED points (in speaker notes, not on slides as facts)
 
-- That an AI failure mid-submit rolls back the new estimate row in every case (`docs/apex-faq.md`).
+- That an AI failure mid-submit rolls back the new estimate row in every case (`00-start-here/apex-faq.md`).
 - The full list of task history views in 26.2.
 - Creating tasks from an APEX Automation.
 - The Workflow description (Task Definition or Workflow question): read the Workflows chapter before going deeper.

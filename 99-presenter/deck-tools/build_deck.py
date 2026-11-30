@@ -1,8 +1,8 @@
 """Build an editable .pptx from a deck source folder (HTML slides + deck.css).
 
 Usage:
-  python presentation/tools/build_deck.py --source presentation/week1/source \
-      --out presentation/week1/week1-deck.pptx --fonts <folder with the .ttf files> \
+  python 99-presenter/deck-tools/build_deck.py --source 02-week1/deck-source \
+      --out 02-week1/week1-deck.pptx --fonts <folder with the .ttf files> \
       [--edge "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"]
 
 HOW IT WORKS (why the result looks like the HTML):
@@ -13,7 +13,7 @@ HOW IT WORKS (why the result looks like the HTML):
   3. build_pptx.js (pptxgenjs) redraws them as native, editable
      PowerPoint shapes, text boxes and tables, with the speaker notes.
 
-Needs once: `npm install` in presentation/tools (pptxgenjs), Python 3, Edge.
+Needs once: `npm install` in 99-presenter/deck-tools (pptxgenjs), Python 3, Edge.
 Fonts are not in the repo (licence and size); pass the folder that holds
 Syne-400/700.ttf, DMSans-400/500/700.ttf and JetBrainsMono-400/700.ttf
 from Google Fonts.

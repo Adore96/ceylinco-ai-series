@@ -11,9 +11,9 @@ Thumbs.db
 # Deck build tools
 node_modules/
 
-# APEX exports hold app IDs and workspace details (see docs/checkpoints.md)
+# APEX exports hold app IDs and workspace details (see 00-start-here/checkpoints.md)
 apex/**/*.sql
 apex/**/*.zip
 
-# Generated from build-reference/make_reference.py; the PDF is the deliverable
-build-reference/*.html
+# Generated from 99-presenter/build-reference/make_reference.py; the PDF is the deliverable
+99-presenter/build-reference/*.html

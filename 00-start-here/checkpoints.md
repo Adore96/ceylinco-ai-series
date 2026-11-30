@@ -2,7 +2,7 @@
 
 > **If a step breaks on stage, import the stage before it and keep going.**
 
-During rehearsal, export the app after each block of `docs/week2-build-guide.md`. On the day, a failed step costs one import, not ten minutes of debugging in front of the room.
+During rehearsal, export the app after each block of `03-week2/week2-build-guide.md`. On the day, a failed step costs one import, not ten minutes of debugging in front of the room.
 
 ## What an import does and does not restore
 
@@ -21,7 +21,7 @@ Folder: `apex/week2/`. File names: `stage-N.sql`.
 
 | Stage | Export after | Contains | Use it when this step fails | Database needs |
 |---|---|---|---|---|
-| (none) | step 1 | no app | step 1 | `sql/00_schema.sql`, `sql/week2/01_seed_data.sql` |
+| (none) | step 1 | no app | step 1 | `01-shared/sql/00_schema.sql`, `03-week2/sql/01_seed_data.sql` |
 | stage-1 | step 3 | wizard pages: Customers (report + form), Policies, Vehicles, Claims, Estimates, Customer 360 (Side by Side, page 8) | step 3 | step 1 |
 | stage-2 | step 4 | + Vehicles and Claims regions on Customer 360 | step 4 | step 1 |
 | stage-3 | step 6 | + page 20 Upload Estimate (P20_FILE, P20_ESTIMATE_ID, UPLOAD) | step 6 | step 1 |
@@ -60,7 +60,7 @@ UNVERIFIED: the full round trip on the free workspace. Export one stage, import 
 
 ## Data reset (before any re-upload)
 
-The claim numbers must come out as CLM-26-0011, 0012, 0013 (`data/reference-ids.md`). `create_claim` returns the old claim only for the **same estimate row**. A second upload of the same file is a new row and takes the next number. So reset the Case 1 data before you upload again.
+The claim numbers must come out as CLM-26-0011, 0012, 0013 (`01-shared/reference-ids.md`). `create_claim` returns the old claim only for the **same estimate row**. A second upload of the same file is a new row and takes the next number. So reset the Case 1 data before you upload again.
 
 **SQL Commands**:
 
@@ -82,8 +82,8 @@ UNVERIFIED: what a Task Details page shows when the estimate row is gone.
 
 ## Full reset (worst case)
 
-1. `sql/99_drop_schema.sql` (SQL Scripts).
-2. `sql/00_schema.sql`, then `sql/week2/01_seed_data.sql` (SQL Scripts).
+1. `01-shared/sql/99_drop_schema.sql` (SQL Scripts).
+2. `01-shared/sql/00_schema.sql`, then `03-week2/sql/01_seed_data.sql` (SQL Scripts).
 3. `02_extract_estimate.sql`, `03_check_estimate.sql`, `04_create_claim.sql` (SQL Commands). Why: dropping the tables invalidates the procedures, so compile them again.
 4. Import the stage you need.
 

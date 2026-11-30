@@ -5,10 +5,10 @@
 --      tool is an APEX Task Definition (approval). Fallback: a status
 --      column plus a plain review page.
 --
--- RESULT (20 Nov 2026): PASS. See docs/environment.md.
+-- RESULT (20 Nov 2026): PASS. See 00-start-here/environment.md.
 --
 -- HOW THE TEST RUNS: by clicks inside the app, not from SQL Workshop.
---   See docs/spikes.md, section S4. This file only checks the result.
+--   See 99-presenter/spikes.md, section S4. This file only checks the result.
 --
 -- WHY NOT FROM SQL WORKSHOP (learned the hard way, 20 Nov 2026):
 --   * APEX_HUMAN_TASK.CREATE_TASK called from SQL Commands fails with

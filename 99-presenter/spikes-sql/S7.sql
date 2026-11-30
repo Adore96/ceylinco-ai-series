@@ -7,7 +7,7 @@
 --
 -- This file has 2 steps. STEP 1 makes a small table that both tests use.
 -- The clicks for the Interactive Report and the AI Agent are in
--- docs/spikes.md, section S7.
+-- 99-presenter/spikes.md, section S7.
 --
 -- Docs checked (19 Nov 2026):
 --   Adding Natural Language Support to Interactive Reports,
@@ -19,7 +19,7 @@
 --   APEX_AI.GENERATE Signature 1 (p_agent_static_id, p_prompt),
 --   APEX 26.1 API Reference.
 -- UNVERIFIED: the exact labels of the Show AI Assistant dynamic action
---   in 26.2 (docs/spikes.md S7b).
+--   in 26.2 (99-presenter/spikes.md S7b).
 -- =====================================================================
 
 
@@ -53,5 +53,5 @@ commit;
 -- WHY: the agent is a Shared Component of one app, so it needs the app's
 --   session. Opening that session from SQL Workshop with
 --   apex_session.create_session signs you out of APEX (seen in S4,
---   20 Nov 2026). See docs/spikes.md, section S7b.
+--   20 Nov 2026). See 99-presenter/spikes.md, section S7b.
 -- ---------------------------------------------------------------------

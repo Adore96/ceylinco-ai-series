@@ -20,7 +20,7 @@ Environment (verified 17 Nov 2026 on the free workspace at oracleapex.com)
 Results recorded here as S1 to S7 are run.
 
 ### S1: Image attachment through APEX_AI ("claude"): PASS (20 Nov)
-- `sql/spikes/S1.sql` in SQL Commands: image 779 bytes; answer "Garage: Spike Test Motors, Total: LKR 12,500.00"; 1.4 s.
+- `99-presenter/spikes-sql/S1.sql` in SQL Commands: image 779 bytes; answer "Garage: Spike Test Motors, Total: LKR 12,500.00"; 1.4 s.
 - Decision: Week 2 extraction uses `APEX_AI.GENERATE` with `p_attachments`. The `APEX_WEB_SERVICE` fallback is not needed.
 
 ### S2: JSON schema output from "claude": FAIL, fallback chosen (20 Nov)
@@ -52,7 +52,7 @@ Results recorded here as S1 to S7 are run.
 - Click path in 26.2: App Builder > Workspace Utilities > Vector Providers > Create. Provider Type **Generative AI Service**, AI Provider **Google Gemini**.
 - The 26.2 form fills in Base URL `https://generativelanguage.googleapis.com/v1` and AI Model `gemini-embedding-001` by default. The AI Model field is under **Advanced**.
 - Credential "Create New" with the API key creates the Web Credential inline. Test Connection passed.
-- `sql/spikes/S6.sql` in SQL Commands: one row, DIMENSIONS 3072, first values `[2.45889695E-003,2.05405001E-002,...`; 0.72 s.
+- `99-presenter/spikes-sql/S6.sql` in SQL Commands: one row, DIMENSIONS 3072, first values `[2.45889695E-003,2.05405001E-002,...`; 0.72 s.
 - Decision: Week 3 RAG embeds live through `APEX_AI.GET_VECTOR_EMBEDDINGS` with `gemini_embed`. The "embeddings computed outside" fallback is not needed. Model `gemini-embedding-001`, 3072 dimensions; the schema keeps `VECTOR(*, FLOAT32)`.
 
 ### S7a: Natural-language Interactive Report: PASS (21 Nov)
@@ -86,15 +86,15 @@ Results recorded here as S1 to S7 are run.
   - Task Definition `Estimate Review` (static ID `estimate-review`): Approval Task, Subject `Review estimate &FILE_NAME. from &GARAGE_NAME.` (column substitutions work), Initiator Can Complete on, Actions Source = Table ESTIMATES, primary key ESTIMATE_ID, two participants (Potential Owner, Business Administrator = your APEX user), Task Details Page created by the "Create Task Details Page" link (it asks to use the next free page number).
   - Two actions On Event = Complete: Outcome Approved runs `update estimates set review_status = 'APPROVED', reviewer = v('APP_USER') where estimate_id = :ESTIMATE_ID;` then `create_claim( :ESTIMATE_ID )`; Outcome Rejected sets REJECTED. `:ESTIMATE_ID` (a column of the Actions Source table) works as a bind variable in the action code.
   - Page 3 processes after the form's own DML: `Read, check and claim` (Execute Code, When Button Pressed CREATE: extract_estimate, check_estimate, create_claim if AUTO_OK) and `Send to review` (Human Task - Create, Definition Estimate Review, Details Primary Key Item P3_ESTIMATE_ID, condition Rows returned: the estimate is NEEDS_REVIEW).
-  - Inbox: Create Page > Component > Unified Task List, name `My Reviews`. It lists every task in the workspace, so the old S4 "Spike Review" task shows too; run `sql/spikes/S9_cleanup.sql` or approve it before the session.
+  - Inbox: Create Page > Component > Unified Task List, name `My Reviews`. It lists every task in the workspace, so the old S4 "Spike Review" task shows too; run `99-presenter/spikes-sql/S9_cleanup.sql` or approve it before the session.
   - Result: E01 and E02 became CLM-26-0011 and 0012 on upload; E03 created a task "Review estimate E03.jpg from HILL CAPITAL AUTO CARE"; Approve made CLM-26-0013 (LKR 145,000, reviewer recorded). Upload to claim or task: 4.6 s.
 - Chrome asks "allow access to local network" when a page on oracleapex.com fetches from 127.0.0.1. Only needed for our automated uploads, not for the session.
 
-- `APEX_AI.GENERATE` in a WITH clause (21 Nov): if the outer query uses the reply column in several places, Oracle merges the view and calls the model once per use. Three rows took 18 s instead of 3.4 s. `/*+ materialize */` did not help; `rownum` in the inner select did. In app code, call the model once, store the reply, then check it. See `sql/week1/03_classify_calls.sql`.
+- `APEX_AI.GENERATE` in a WITH clause (21 Nov): if the outer query uses the reply column in several places, Oracle merges the view and calls the model once per use. Three rows took 18 s instead of 3.4 s. `/*+ materialize */` did not help; `rownum` in the inner select did. In app code, call the model once, store the reply, then check it. See `02-week1/sql/03_classify_calls.sql`.
 
 ## Week 2 full rehearsal (30 Nov 2026), PASS
 
-APEX is now **26.2.2**. The whole of `docs/week2-build-guide.md` (steps 1 to 15) ran in order on a reset schema. Screenshots: `build-reference/week2-build-reference.pdf`.
+APEX is now **26.2.2**. The whole of `03-week2/week2-build-guide.md` (steps 1 to 15) ran in order on a reset schema. Screenshots: `03-week2/week2-build-reference.pdf`.
 
 - Reset: renamed the old app (name and alias), approved the last open task ("Spike Review", ASSIGNED in `APEX_TASKS`), ran `99_drop_schema.sql` (8 tables dropped), then `00_schema.sql` (16 of 16) and `01_seed_data.sql` (136 of 136).
 - SQL Scripts: after Run, a "Run Script" confirm page has a second **Run** button (not "Run Now").

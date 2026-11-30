@@ -4,15 +4,15 @@ Presenter script for Wednesday 2 December 2026. Use it in rehearsal and on the d
 
 > **The AI reads. SQL decides. A person signs off when SQL says no.**
 
-**Rehearsed end to end on 30 November 2026** (APEX 26.2.2, free workspace). Every step below ran in that order and gave the result shown. The screenshots of that run are in `build-reference/week2-build-reference.pdf`.
+**Rehearsed end to end on 30 November 2026** (APEX 26.2.2, free workspace). Every step below ran in that order and gave the result shown. The screenshots of that run are in `03-week2/week2-build-reference.pdf`.
 
 How to read each step:
 
-- **Clicks**: the exact path in APEX 26.2. Click only. **Never type a URL in the builder tab.** It ends the builder session (`docs/environment.md`).
+- **Clicks**: the exact path in APEX 26.2. Click only. **Never type a URL in the builder tab.** It ends the builder session (`00-start-here/environment.md`).
 - **Say**: the teaching point. Read it, or say it in your own words.
 - **Expect**: what the screen shows when the step works.
-- **Fallback**: what to do when it does not. Stages are in `docs/checkpoints.md`.
-- **Source**: where each fact comes from. "rehearsal" = the 30 Nov run, "env" = `docs/environment.md`, "results" = `docs/week2-extraction-results.md`, "docs" = the Oracle APEX 26.2 documentation page named. `UNVERIFIED:` = not tested and not in the docs.
+- **Fallback**: what to do when it does not. Stages are in `00-start-here/checkpoints.md`.
+- **Source**: where each fact comes from. "rehearsal" = the 30 Nov run, "env" = `00-start-here/environment.md`, "results" = `03-week2/week2-extraction-results.md`, "docs" = the Oracle APEX 26.2 documentation page named. `UNVERIFIED:` = not tested and not in the docs.
 
 Times are minutes from the start of the session (0:00).
 
@@ -33,9 +33,9 @@ Page numbers in the finished app (rehearsal): 1 Home, 2 Customers, 3 Customer (f
 
 ## Pre-flight (the evening before, and again 30 minutes before the session)
 
-The live build must create claims **CLM-26-0011, 0012 and 0013** in that order. Week 3 callers ask about those numbers (`data/reference-ids.md`). The rehearsal workspace already holds them, so reset first.
+The live build must create claims **CLM-26-0011, 0012 and 0013** in that order. Week 3 callers ask about those numbers (`01-shared/reference-ids.md`). The rehearsal workspace already holds them, so reset first.
 
-1. **Check the stage exports** in `apex/week2/` (stage-1 to stage-6, see `docs/checkpoints.md`).
+1. **Check the stage exports** in `apex/week2/` (stage-1 to stage-6, see `00-start-here/checkpoints.md`).
 2. **Rename the rehearsal app, do not delete it.** App Builder > "Lanka Shield Claims" > **Edit Application Definition** (top right) > Name `Lanka Shield Claims (rehearsal)`, Application Alias `LANKA-SHIELD-CLAIMS-REHEARSAL`. Apply Changes.
    - Why keep: you can explore it after the session.
    - Why rename the name **and** the alias: the live build creates a second app called "Lanka Shield Claims". Freeing the alias gives the new app the clean URL alias `lanka-shield-claims` (rehearsal).
@@ -49,14 +49,14 @@ The live build must create claims **CLM-26-0011, 0012 and 0013** in that order. 
    ```
 
    For each row with state ASSIGNED, run that app, open its task list, open the task and click Approve or Reject. On 30 Nov one old "Spike Review" task (Noob Dev Spikes app) was still ASSIGNED (rehearsal).
-4. **Run `sql/99_drop_schema.sql`** (SQL Scripts). Expect "8 Table dropped." Why: `00_schema.sql` fails if the tables still exist.
+4. **Run `01-shared/sql/99_drop_schema.sql`** (SQL Scripts). Expect "8 Table dropped." Why: `00_schema.sql` fails if the tables still exist.
    - Other apps in the workspace that use these tables lose their rows too. On 30 Nov this was accepted (rehearsal).
    - Do not run `00_schema.sql` yet. Step 1 runs it live.
 5. **Keep** the Generative AI Service `claude` and the Vector Provider `gemini_embed`. They are workspace settings.
 6. **Sign in** to the workspace in Chrome. When you first run the new app, it opens its own login page in a new tab. Sign in there too (env).
 7. **Check the outage notices** on the workspace home page (System Message). The service announces maintenance windows there.
 8. **Break-the-AI tools** (step 16): Python with Pillow, Edge, and a Caveat `.ttf` font file on the presenter laptop. Run one test render the day before.
-9. **Open these files** ready to copy: `sql/00_schema.sql`, `sql/week2/01_seed_data.sql`, `02_extract_estimate.sql`, `03_check_estimate.sql`, `04_create_claim.sql`, and this guide. Keep `data/estimates/` open in Explorer.
+9. **Open these files** ready to copy: `01-shared/sql/00_schema.sql`, `03-week2/sql/01_seed_data.sql`, `02_extract_estimate.sql`, `03_check_estimate.sql`, `04_create_claim.sql`, and this guide. Keep `03-week2/estimates/` open in Explorer.
 
 ---
 
@@ -66,8 +66,8 @@ The live build must create claims **CLM-26-0011, 0012 and 0013** in that order. 
 
 **Clicks**
 1. SQL Workshop > **SQL Scripts** > **Create**.
-2. Paste `sql/00_schema.sql`. Script Name `00_schema`. Click **Run**. On the "Run Script" page, click **Run** again.
-3. SQL Scripts > Create. Paste `sql/week2/01_seed_data.sql`. Script Name `week2_01_seed_data`. Run, then Run.
+2. Paste `01-shared/sql/00_schema.sql`. Script Name `00_schema`. Click **Run**. On the "Run Script" page, click **Run** again.
+3. SQL Scripts > Create. Paste `03-week2/sql/01_seed_data.sql`. Script Name `week2_01_seed_data`. Run, then Run.
    - Tip: a script saved in an earlier rehearsal stays in the SQL Scripts list. Click its Run icon instead of pasting again.
 
 **Say**
@@ -89,7 +89,7 @@ The live build must create claims **CLM-26-0011, 0012 and 0013** in that order. 
 
 **Clicks**
 1. SQL Workshop > **Object Browser** > Tables > **ESTIMATES**. The Columns tab shows the columns.
-2. Optional: SQL Workshop > Utilities > Quick SQL. Paste `docs/quick-sql.txt` below its dashed line. Click Generate SQL.
+2. Optional: SQL Workshop > Utilities > Quick SQL. Paste `01-shared/quick-sql.txt` below its dashed line. Click Generate SQL.
 
 **Say**
 - Walk the mind map slide: customer, policy, vehicle, claim, estimate.
@@ -127,7 +127,7 @@ The live build must create claims **CLM-26-0011, 0012 and 0013** in that order. 
 
 **Expect**: the application home lists pages 1 Home, 2 Customers, 3 Customer, 4 Policies, 5 Vehicles, 6 Claims, 7 Estimates, 8 Customer 360, 9 Customer, 10 Policy, 9999 Login Page (rehearsal).
 
-**Fallback**: import **stage-1** (`docs/checkpoints.md`).
+**Fallback**: import **stage-1** (`00-start-here/checkpoints.md`).
 
 **Source**: rehearsal. Page types: docs, "Understanding Page Types, Features, and Settings".
 
@@ -182,7 +182,7 @@ Spare 5 minutes (1:10 to 1:15): questions, or show the Interactive Report search
 
 ### Step 5. Compile the extraction procedure (4 min, 1:30 to 1:34)
 
-**Clicks**: SQL Workshop > **SQL Commands**. Paste `sql/week2/02_extract_estimate.sql` (with the final `/`). Click **Run**.
+**Clicks**: SQL Workshop > **SQL Commands**. Paste `03-week2/sql/02_extract_estimate.sql` (with the final `/`). Click **Run**.
 
 **Say**
 - "The AI reads. SQL decides. This procedure is the 'reads' part."
@@ -284,7 +284,7 @@ The generated form failed to fill MIME_TYPE and FILE_NAME on insert (ORA-01400).
 
 **Clicks**
 1. App tab: open **Upload Estimate** from the side menu. (Reload the app tab first if the menu entry is missing.)
-2. Choose `data/estimates/E01.jpg`. Click **Upload and read once**, then wait. The AI call takes a few seconds and the page reloads by itself. Do not click again.
+2. Choose `03-week2/estimates/E01.jpg`. Click **Upload and read once**, then wait. The AI call takes a few seconds and the page reloads by itself. Do not click again.
 3. Builder tab > SQL Commands:
 
    ```sql
@@ -304,12 +304,12 @@ The generated form failed to fill MIME_TYPE and FILE_NAME on insert (ORA-01400).
 - JSON: reg_no "WP CAB-4521", vehicle "Toyota Aqua", 6 line items, total_lkr 139200, confidence 0.97 (rehearsal). The model copies the garage name as printed, in capitals.
 
 **Fallback**
-- The upload fails: run the data reset (`docs/checkpoints.md`), import stage-4, upload again.
+- The upload fails: run the data reset (`00-start-here/checkpoints.md`), import stage-4, upload again.
 - The AI service is down: fill the row from the truth file, then carry on:
 
   ```sql
   update estimates
-     set extracted_json = json( '<paste data/estimates/truth/E01.json here>' ),
+     set extracted_json = json( '<paste 03-week2/estimates/truth/E01.json here>' ),
          model_score    = 0.97,
          garage_name    = 'DULANJANA AUTO WORKS'
    where file_name = 'E01.jpg';
@@ -329,7 +329,7 @@ The generated form failed to fill MIME_TYPE and FILE_NAME on insert (ORA-01400).
 
 ### Step 9. Compile the checks and the claim gate (4 min, 2:15 to 2:19)
 
-**Clicks**: SQL Commands. Paste `sql/week2/03_check_estimate.sql`. Run. Paste `sql/week2/04_create_claim.sql`. Run.
+**Clicks**: SQL Commands. Paste `03-week2/sql/03_check_estimate.sql`. Run. Paste `03-week2/sql/04_create_claim.sql`. Run.
 
 **Say**
 - "Trust the checks, not the model's opinion of itself."
@@ -504,7 +504,7 @@ Create it before "Send to review": a Human Task - Create process needs a Task De
 
 Then the production slide: image checks before the AI, separation of duties (Initiator Can Complete off), a sequence for claim numbers, the provider's data terms (the image leaves the database).
 
-**Fallback**: the results table from `docs/week2-extraction-results.md` on a slide.
+**Fallback**: the results table from `03-week2/week2-extraction-results.md` on a slide.
 
 ---
 
@@ -515,7 +515,7 @@ The room changes the data spec. We render a new estimate image, upload it and wa
 **Rule**: add a new estimate **E13**. Never edit E01 to E12: the renderer overwrites their committed images and truth files.
 
 **Clicks (presenter laptop, PowerShell)**
-1. Open `data/spec.py`. Copy the E02 dict at the end of `ESTIMATES`. Change `id="E02"` to `id="E13"`. Remove `claim="CLM-26-0012"`.
+1. Open `99-presenter/data-generators/spec.py`. Copy the E02 dict at the end of `ESTIMATES`. Change `id="E02"` to `id="E13"`. Remove `claim="CLM-26-0012"`.
 2. The room chooses **one** change that a check can see:
 
    | Change in the E13 dict | Check that reacts | Expected status |
@@ -529,11 +529,11 @@ The room changes the data spec. We render a new estimate image, upload it and wa
 3. Render only E13 (PowerShell; the Bash sandbox blocks Edge):
 
    ```powershell
-   python data/estimates/render_estimates.py --edge "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --hand-font "<path to Caveat .ttf>" E13
+   python 99-presenter/data-generators/render_estimates.py --edge "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --hand-font "<path to Caveat .ttf>" E13
    ```
 
-4. App: Upload Estimate > `data/estimates/E13.jpg` > Upload and read.
-5. After the session: `git checkout data/spec.py`; delete `data/estimates/E13.jpg` and `data/estimates/truth/E13.json`.
+4. App: Upload Estimate > `03-week2/estimates/E13.jpg` > Upload and read.
+5. After the session: `git checkout 99-presenter/data-generators/spec.py`; delete `03-week2/estimates/E13.jpg` and `03-week2/estimates/truth/E13.json`.
 
 **Fallback**: upload E08 (lapsed) or E09 (not insured). They show the same reactions (results).
 
@@ -544,7 +544,7 @@ UNVERIFIED: the E13 render on the presenter laptop. See "Still needs a rehearsal
 ## Still needs a rehearsal
 
 1. **Break-the-AI render** (step 16) with the real Caveat font path. Time it.
-2. **Import round trip**: import one stage with Auto Assign New Application ID and run it. Stage-6 carries the `claude` credential definition and asks for the key on install (`docs/checkpoints.md`).
+2. **Import round trip**: import one stage with Auto Assign New Application ID and run it. Stage-6 carries the `claude` credential definition and asks for the key on install (`00-start-here/checkpoints.md`).
 3. **AI failure mid-submit**: confirm the estimate row rolls back (FAQ says UNVERIFIED).
 4. **Clock run** (1 Dec): the 30 Nov run was built by an assistant driving the browser, not at presenter speed. Time every block. Steps 3 (wizard waits) and 12 to 14 are the tightest.
 5. **Pre-flight on the day** (rename, close tasks, drop schema).

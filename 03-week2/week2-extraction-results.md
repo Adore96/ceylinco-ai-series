@@ -1,8 +1,8 @@
 # Week 2: extraction results on the 12 test estimates
 
 Tested 22 Nov 2026 on the free workspace (APEX 26.2.1, service `claude`).
-Images and truth JSON: `data/estimates/` (made by `render_estimates.py` from `data/spec.py`).
-Code: `sql/week2/02_extract_estimate.sql` (AI reads) and `sql/week2/03_check_estimate.sql` (SQL decides).
+Images and truth JSON: `03-week2/estimates/` (made by `render_estimates.py` from `99-presenter/data-generators/spec.py`).
+Code: `03-week2/sql/02_extract_estimate.sql` (AI reads) and `03-week2/sql/03_check_estimate.sql` (SQL decides).
 
 > **The AI reads. SQL decides.** The model was 93% sure about E03. One SQL sum sent it to a person.
 

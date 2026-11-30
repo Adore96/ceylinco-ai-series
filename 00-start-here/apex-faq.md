@@ -23,7 +23,7 @@ Source: Oracle APEX product page on oracle.com, section "Pricing: Free with Orac
 
 ### Is the free workspace we use the same as production APEX?
 
-Same APEX version (26.2) and database (Oracle AI Database 26ai). It has limits: no `DBMS_CLOUD`, no Select AI, and no permission to load ONNX models. See `docs/environment.md`. On your own database or on Autonomous Database these limits do not apply.
+Same APEX version (26.2) and database (Oracle AI Database 26ai). It has limits: no `DBMS_CLOUD`, no Select AI, and no permission to load ONNX models. See `00-start-here/environment.md`. On your own database or on Autonomous Database these limits do not apply.
 
 ### Where are AI API keys stored? Do they end up in exported apps?
 
@@ -60,7 +60,7 @@ Source: APEX 26.2 new features (oracle.com) and the APEX blog's 26.2 update post
 
 ### How do we put APEX apps under version control?
 
-Export the application and commit the files. APEX 26.2 offers two export formats, SQL and APEXlang (a .zip), and the export types Standard, Runtime, Full and Custom. In this series every build stage is exported so a failed live step can be replaced by importing the stage (`docs/checkpoints.md`). We keep those exports out of this repo because they hold our app and workspace details.
+Export the application and commit the files. APEX 26.2 offers two export formats, SQL and APEXlang (a .zip), and the export types Standard, Runtime, Full and Custom. In this series every build stage is exported so a failed live step can be replaced by importing the stage (`00-start-here/checkpoints.md`). We keep those exports out of this repo because they hold our app and workspace details.
 Source: "Exporting an Application", APEX App Builder User's Guide 26.2. Importing APEXlang needs ORDS 26.3.0 or later (same guide, "Importing Export Files").
 
 ### Is it secure to build pages from SQL?
@@ -76,11 +76,11 @@ Anchor: **"The AI reads. SQL decides. A person signs off when SQL says no."**
 ### Where does the uploaded image live before it reaches our table?
 
 In `APEX_APPLICATION_TEMP_FILES`. A File Upload item with Storage Type "Table APEX_APPLICATION_TEMP_FILES" stores the file there. The item's value is the key of that row (`where name = :P20_FILE`). Our page process copies the file name, MIME type and BLOB into ESTIMATES. "Purge File at: End of Request" deletes the temporary row when the page submit ends.
-Source: "About Item Types", File Upload section, APEX App Builder User's Guide 26.2. Tested on our workspace on 22 Nov (`docs/environment.md`).
+Source: "About Item Types", File Upload section, APEX App Builder User's Guide 26.2. Tested on our workspace on 22 Nov (`00-start-here/environment.md`).
 
 ### Why not let the generated form save the BLOB directly?
 
-The generated form did not fill the NOT NULL columns `mime_type` and `file_name` on insert, so the insert failed with ORA-01400. Setting "MIME Type Column" and "Filename Column" did not help. The temporary-file pattern fills them from `APEX_APPLICATION_TEMP_FILES` and worked first time (`docs/environment.md`).
+The generated form did not fill the NOT NULL columns `mime_type` and `file_name` on insert, so the insert failed with ORA-01400. Setting "MIME Type Column" and "Filename Column" did not help. The temporary-file pattern fills them from `APEX_APPLICATION_TEMP_FILES` and worked first time (`00-start-here/environment.md`).
 UNVERIFIED: why the form's BLOB settings did not fill those columns on 26.2.
 
 ### Does the image leave the database?
@@ -95,7 +95,7 @@ UNVERIFIED: why schema mode fails with the Anthropic provider.
 ### Why not trust the model's confidence score?
 
 On our 12 test images the score was 0.93 to 0.97 every time. That includes E08 (lapsed policy) and E09 (not insured), which must never become claims. The model cannot know our policy data. The score is one check of four; the other three are plain SQL. E03 went to review because one `SUM` disagreed with the written total, while the model was 93% sure.
-Source: `docs/week2-extraction-results.md`.
+Source: `03-week2/week2-extraction-results.md`.
 
 ### Why does the model copy a wrong total instead of fixing it?
 
@@ -104,7 +104,7 @@ The prompt tells it to copy the total exactly as written and not to add up the l
 ### How does SQL read the JSON?
 
 With standard SQL/JSON on the native JSON type: `JSON_VALUE` for single fields, `JSON_TABLE` to turn the `line_items` array into rows for `SUM`, `JSON_EXISTS` for "at least one line", and `JSON_OBJECT` to write the check results.
-Source: Oracle AI Database 26ai JSON Developer's Guide; `sql/week2/03_check_estimate.sql`.
+Source: Oracle AI Database 26ai JSON Developer's Guide; `03-week2/sql/03_check_estimate.sql`.
 
 ### Why are the AI call and the checks in stored procedures, not in the page?
 
@@ -147,12 +147,12 @@ So the live demo continues the seeded series (CLM-26-0011 onwards), which Week 3
 ### Why are estimate IDs not in upload order?
 
 The IDs come from an identity column. On our cloud service one test gave 31 then 8, and the 30 Nov rehearsal gave 1, 21, 22. Most likely each database instance caches its own block of values. Identity values are unique, not ordered. Sort by `created_on` to find the latest row.
-Source: test on 22 Nov (`docs/environment.md`). UNVERIFIED: the cause on this service.
+Source: test on 22 Nov (`00-start-here/environment.md`). UNVERIFIED: the cause on this service.
 
 ### How long does one estimate take?
 
 About 2.2 to 3.1 seconds to read and check, and about 4.6 seconds from upload to claim or task. Each estimate is one model call with a 39 to 77 KB image. The provider bills per call by tokens.
-Source: `docs/week2-extraction-results.md`, `docs/environment.md`.
+Source: `03-week2/week2-extraction-results.md`, `00-start-here/environment.md`.
 
 ### Can the AI step run in the background so the user does not wait?
 
@@ -166,7 +166,7 @@ Source: "Exporting an Application" and "Importing Export Files", APEX App Builde
 ### Can we limit what users upload?
 
 Yes. The File Upload item has File Types (we use `image/*`) and Maximum File Size. Treat these as convenience, not security: the server still decides. `check_estimate` sends anything that is not a garage estimate to review.
-Source: "About Item Types", File Upload section, APEX App Builder User's Guide 26.2; Property Editor on 26.2 (`docs/environment.md`).
+Source: "About Item Types", File Upload section, APEX App Builder User's Guide 26.2; Property Editor on 26.2 (`00-start-here/environment.md`).
 
 ### Is there a no-code way to call the AI from a page?
 

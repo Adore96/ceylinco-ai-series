@@ -8,7 +8,7 @@
 --      part live.
 --
 -- BEFORE YOU RUN: get a Gemini API key and create the Vector Provider by
---   clicking (docs/spikes.md, section S6). Static ID must be gemini_embed.
+--   clicking (99-presenter/spikes.md, section S6). Static ID must be gemini_embed.
 --
 -- HOW TO RUN: SQL Workshop > SQL Commands. Paste. Run.
 --

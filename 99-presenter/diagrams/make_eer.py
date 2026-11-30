@@ -1,13 +1,13 @@
 """Draw the shared data model (EER) as PNGs in the deck's style.
 
-Usage: python presentation/diagrams/make_eer.py --edge "<msedge.exe>" --fonts "<folder with Syne-700.ttf, DMSans-400.ttf, DMSans-700.ttf>"
+Usage: python 99-presenter/diagrams/make_eer.py --edge "<msedge.exe>" --fonts "<folder with Syne-700.ttf, DMSans-400.ttf, DMSans-700.ttf>"
 
 Writes three versions so each week can light up its own tables:
   eer-all.png    both cases coloured (Week 1, "one app, one data model")
   eer-week2.png  Case 1 tables lit, the rest grey (Week 2)
   eer-week3.png  Case 2 tables lit, the rest grey (Week 3)
 
-Source of truth for tables, keys and relationships: sql/00_schema.sql.
+Source of truth for tables, keys and relationships: 01-shared/sql/00_schema.sql.
 """
 import argparse, pathlib, subprocess, tempfile
 

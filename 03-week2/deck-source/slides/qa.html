@@ -4,7 +4,7 @@
 <p class="lead">Then a challenge: try to fool the checks.</p>
 <p class="foot">Noob Dev for Ceylinco · Week 2 · Q&amp;A</p>
 <aside>TIME: 10 min. Checkpoint 3:05 -&gt; 3:15.
-Short answers from docs/apex-faq.md (Week 2 section):
+Short answers from 00-start-here/apex-faq.md (Week 2 section):
 - Does the image leave the database? Yes. APEX_AI.GENERATE sends the prompt and the image to the provider. Check its data terms.
 - Why not a JSON schema? p_response_json_schema raised ORA-20959 on our Claude service every time (spike S2). We ask in the prompt, check with IS JSON, retry once, then send to review.
 - Why not trust the score? 0.93 to 0.97 on every image, including E08 and E09.

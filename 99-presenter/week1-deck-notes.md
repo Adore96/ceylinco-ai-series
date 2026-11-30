@@ -1,10 +1,10 @@
 # Week 1 deck: companion notes
 
-Deck: `presentation/week1/week1-deck.pptx` (PowerPoint, editable). Source: `presentation/week1/source/` (one HTML file per slide, speaker notes in `<aside>`). Rebuild: `python presentation/tools/build_deck.py --source presentation/week1/source --out presentation/week1/week1-deck.pptx --fonts <font folder>` (see the script header).
+Deck: `02-week1/week1-deck.pptx` (PowerPoint, editable). Source: `02-week1/deck-source/` (one HTML file per slide, speaker notes in `<aside>`). Rebuild: `python 99-presenter/deck-tools/build_deck.py --source 02-week1/deck-source --out 02-week1/week1-deck.pptx --fonts <font folder>` (see the script header).
 Source artifact (older version, not updated): https://claude.ai/artifact/1G8wqUz8YUFn93rP7fPwoz
 Session: Wednesday 25 November 2026, 210 minutes. 57 slides. Full speaker notes (what to say, timing checkpoint, transition, likely questions) are in each slide's notes.
 
-Sources: docs/plan.html (running order), files/ceylinco-build-scripts.md Script 2 (v2) with the v3 changes in files/ceylinco-build-scripts-v3.md, docs/environment.md, docs/apex-faq.md, docs/week1-component-map.md, docs/spikes.md, sql/week1/, data/calls/. All data synthetic (Lanka Shield Assurance). The client's workflow images in images/ were not opened or used; both case flows are redrawn from week1-component-map.md.
+Sources: 00-start-here/plan.html (running order), files/ceylinco-build-scripts.md Script 2 (v2) with the v3 changes in files/ceylinco-build-scripts-v3.md, 00-start-here/environment.md, 00-start-here/apex-faq.md, 02-week1/week1-component-map.md, 99-presenter/spikes.md, 02-week1/sql/, 01-shared/calls/. All data synthetic (Lanka Shield Assurance). The client's workflow images in images/ were not opened or used; both case flows are redrawn from week1-component-map.md.
 
 ## Block timings (sum 210)
 
@@ -112,17 +112,17 @@ Sources: docs/plan.html (running order), files/ceylinco-build-scripts.md Script 
 |---|---|---|---|---|
 | 0:29.5 | 13 Walk the workspace | Clicks only: Workspace home > SQL Workshop > SQL Commands > App Builder > a page in Page Designer > Shared Components (Generative AI entries, Task Definitions, Workflows) | Room predicts where a saved page goes: answer, into the database as metadata | Talk over the architecture slide |
 | 0:39 | 16 Predict | Show of hands: which question ranks first for "accident repair"? | Most pick "Car hit at a junction" | |
-| 0:43.5 | 18 Run demo 1 | SQL Workshop > SQL Commands, paste `sql/week1/01_vector_similarity.sql`, Run | 6 rows; top `.0038 Windscreen cracked on the highway`, then `.0082 Car hit at a junction` | Show slide 19 (expected result) |
-| 0:52.5 | 22 Predict + demo 2 | Predict chunk count; paste `sql/week1/02_chunking.sql`, Run; change `"max": "40"` to `"20"`, Run again | 3 or 4 rows ending at full stops; then more, smaller chunks | Explain from slide 21 |
+| 0:43.5 | 18 Run demo 1 | SQL Workshop > SQL Commands, paste `02-week1/sql/01_vector_similarity.sql`, Run | 6 rows; top `.0038 Windscreen cracked on the highway`, then `.0082 Car hit at a junction` | Show slide 19 (expected result) |
+| 0:52.5 | 22 Predict + demo 2 | Predict chunk count; paste `02-week1/sql/02_chunking.sql`, Run; change `"max": "40"` to `"20"`, Run again | 3 or 4 rows ending at full stops; then more, smaller chunks | Explain from slide 21 |
 | 1:25 | 28 Create App Using Generative AI | App Builder > Create > Create App Using Generative AI; suggested prompt in slide notes | A proposed claims-desk app (output varies) | Plain Create App wizard |
 | 1:40 | 30 Natural-language report | Spike app, page Policies; search bar: "Show only ACTIVE MOTOR policies and highlight rows where premium is more than 60000" | Filters Status = ACTIVE and Policy Type = MOTOR, highlight Premium > 60000; LSM-20007 (highlighted) and LSM-20015 | Describe from slide |
-| 1:54 | 34 Classify three calls | SQL Commands: paste `sql/week1/03_classify_calls.sql`, Run | 3 rows, MATCH = Y: POLICY, CLAIM, PRODUCT_BRANCH; about 3.5 s in total | Read the expected labels |
+| 1:54 | 34 Classify three calls | SQL Commands: paste `02-week1/sql/03_classify_calls.sql`, Run | 3 rows, MATCH = Y: POLICY, CLAIM, PRODUCT_BRANCH; about 3.5 s in total | Read the expected labels |
 | 2:07 | 37 Connect an AI model | Open Generative AI Service `claude`; show provider, model, credential; then the app's AI Attributes | Fields visible; key never shown | Describe from slide |
 | 2:27 | 41 AI agent | Spike app, page Policies, Ask agent: "Which ACTIVE motor policies have a premium due before 31 January 2027?" | Only LSM-20015, Nuwan Bandara, 20 December 2026 | Route by intent in PL/SQL, explained |
 
 Before the session: sign in to the spike app once (running it opens its own login page).
 
-Not demoed (explained only): Select AI (no DBMS_CLOUD_AI on the free workspace). Spikes S1 to S7 are all recorded in `docs/environment.md` (S2 failed; the prompt-JSON fallback is in use).
+Not demoed (explained only): Select AI (no DBMS_CLOUD_AI on the free workspace). Spikes S1 to S7 are all recorded in `00-start-here/environment.md` (S2 failed; the prompt-JSON fallback is in use).
 
 ## Open items
 
@@ -131,8 +131,8 @@ Not demoed (explained only): Select AI (no DBMS_CLOUD_AI on the free workspace).
 3. **Oracle doc links on the closing slide** were not opened from this session. Click each; switch the APEX_AI.GENERATE link from 26.1 to 26.2 if a 26.2 page exists; add the AI Vector Search User's Guide URL.
 4. **Fonts:** the .pptx uses Syne (headings) and DM Sans (body), installed on this PC from Google Fonts, and Consolas for code (JetBrains Mono joined `=>` into an arrow in PowerPoint). Install Syne and DM Sans on any other presenting laptop, or export to PDF on this PC beforehand.
 5. **Engagement (22 Nov):** two meme slides around the classify demo (slides 33 and 35), our own text in the deck style, no copied images. A third meme (Case 1 checks) waits for Week 2 so it can show real tested numbers. Break-the-AI challenge planned for Weeks 2 and 3.
-6. **Mind map and EER (22 Nov):** slide 48 is the mind map (`presentation/diagrams/mindmap.png`, `make_mindmap.py`), slide 49 the EER; slide 49 shows the 8 tables from `presentation/diagrams/eer-all.png` (generator `make_eer.py`); Weeks 2 and 3 use `eer-week2.png` and `eer-week3.png`.
-7. **Closed on 21 Nov:** the 18 Nov recap slide was dropped (its 3 min went to the n8n slide); `sql/week1/03_classify_calls.sql` exists and is tested; S1 is recorded as PASS; the deck is now a .pptx in `presentation/week1/`.
+6. **Mind map and EER (22 Nov):** slide 48 is the mind map (`99-presenter/diagrams/mindmap.png`, `make_mindmap.py`), slide 49 the EER; slide 49 shows the 8 tables from `99-presenter/diagrams/eer-all.png` (generator `make_eer.py`); Weeks 2 and 3 use `eer-week2.png` and `eer-week3.png`.
+7. **Closed on 21 Nov:** the 18 Nov recap slide was dropped (its 3 min went to the n8n slide); `02-week1/sql/03_classify_calls.sql` exists and is tested; S1 is recorded as PASS; the deck is now a .pptx in `02-week1/`.
 
 ## UNVERIFIED points (in speaker notes, not on slides as facts)
 

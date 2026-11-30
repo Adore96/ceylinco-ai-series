@@ -4,7 +4,7 @@
 -- WHY: the Week 2 build starts from a clean schema. Spike objects all
 --      start with SPIKE_ so they are easy to find and remove.
 --
--- WHEN: only after every spike result is recorded in docs/environment.md.
+-- WHEN: only after every spike result is recorded in 00-start-here/environment.md.
 --
 -- HOW TO RUN: SQL Workshop > SQL Scripts > Create. Paste. Run.
 -- Expected: "Statements processed: 3, successful: 3" (an error on a

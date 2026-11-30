@@ -13,7 +13,7 @@ CLICKS: SQL Commands. Run the block on the slide. Then:
    select file_name, review_status, json_serialize( check_results pretty ) as checks from estimates where file_name = &#x27;E01.jpg&#x27;;
 SAY: &quot;Same code, no screen. The page will call exactly this.&quot;
 EXPECT (rehearsal): output CLM-26-0011. Then AUTO_OK with {&quot;required_fields&quot;:true, &quot;items_add_up&quot;:true, &quot;active_motor_policy&quot;:true, &quot;model_confident&quot;:true}.
-FALLBACK: &quot;exact fetch returns more than requested number of rows&quot; means E01 was uploaded twice. Run the data reset (docs/checkpoints.md), upload E01 on the page, repeat this step.
-WHY THIS NUMBER MATTERS: Week 3 callers ask about CLM-26-0011 (data/calls/transcripts.json).
+FALLBACK: &quot;exact fetch returns more than requested number of rows&quot; means E01 was uploaded twice. Run the data reset (00-start-here/checkpoints.md), upload E01 on the page, repeat this step.
+WHY THIS NUMBER MATTERS: Week 3 callers ask about CLM-26-0011 (01-shared/calls/transcripts.json).
 TRANSITION: &quot;Now let the page do the same.&quot;</aside>
 </section>

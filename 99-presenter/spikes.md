@@ -2,19 +2,19 @@
 
 Seven short tests on the free APEX 26.2 workspace. Each one answers one question before the build depends on it. Each has a planned fallback, so a FAIL is useful, not a problem.
 
-Results go into `docs/environment.md` once all seven are run.
+Results go into `00-start-here/environment.md` once all seven are run.
 
 | # | Question | File | If it fails |
 |---|---|---|---|
-| S1 | Can `APEX_AI.GENERATE` send an image to "claude"? | `sql/spikes/S1.sql` | Call the Anthropic API with `APEX_WEB_SERVICE` + base64 image |
-| S2 | Does "claude" follow a JSON schema every time? | `sql/spikes/S2.sql` | JSON asked for in the prompt, checked with `IS JSON`, one retry |
-| S3 | Can the model call a PL/SQL tool? | `sql/spikes/S3.sql` | AI Agents shared component only; else route by intent in PL/SQL |
-| S4 | Can we create and approve a Task Definition task? | clicks below; `sql/spikes/S4.sql` checks the result | Status column + review page |
-| S5 | Can we publish a GET endpoint and open it in a browser? | `sql/spikes/S5.sql` | Slide only |
-| S6 | Can a Gemini Vector Provider embed a sentence? | clicks below + `sql/spikes/S6.sql` | Embeddings computed outside, loaded as data |
-| S7 | Do natural-language Interactive Reports and an AI Agent run work? | clicks below + `sql/spikes/S7.sql` | Leave them out of live demos |
+| S1 | Can `APEX_AI.GENERATE` send an image to "claude"? | `99-presenter/spikes-sql/S1.sql` | Call the Anthropic API with `APEX_WEB_SERVICE` + base64 image |
+| S2 | Does "claude" follow a JSON schema every time? | `99-presenter/spikes-sql/S2.sql` | JSON asked for in the prompt, checked with `IS JSON`, one retry |
+| S3 | Can the model call a PL/SQL tool? | `99-presenter/spikes-sql/S3.sql` | AI Agents shared component only; else route by intent in PL/SQL |
+| S4 | Can we create and approve a Task Definition task? | clicks below; `99-presenter/spikes-sql/S4.sql` checks the result | Status column + review page |
+| S5 | Can we publish a GET endpoint and open it in a browser? | `99-presenter/spikes-sql/S5.sql` | Slide only |
+| S6 | Can a Gemini Vector Provider embed a sentence? | clicks below + `99-presenter/spikes-sql/S6.sql` | Embeddings computed outside, loaded as data |
+| S7 | Do natural-language Interactive Reports and an AI Agent run work? | clicks below + `99-presenter/spikes-sql/S7.sql` | Leave them out of live demos |
 
-Every spike object is named `SPIKE_...` and is removed by `sql/spikes/S9_cleanup.sql`.
+Every spike object is named `SPIKE_...` and is removed by `99-presenter/spikes-sql/S9_cleanup.sql`.
 
 ## Where to paste SQL
 
@@ -31,7 +31,7 @@ About 60 to 75 minutes in total. S6 needs a Gemini key first (5 minutes).
 
 ## Setup (do this first, about 10 minutes)
 
-**A. Create the spike table.** SQL Workshop > SQL Scripts > Create. Paste **STEP 1 of `sql/spikes/S7.sql`** only. Run. Expect 8 statements, 0 errors.
+**A. Create the spike table.** SQL Workshop > SQL Scripts > Create. Paste **STEP 1 of `99-presenter/spikes-sql/S7.sql`** only. Run. Expect 8 statements, 0 errors.
 
 **B. Create the spike app.**
 1. App Builder > Create.
@@ -76,7 +76,7 @@ Why "Initiator Can Complete": by default the person who starts an approval canno
 **Run it:**
 8. Run the page (log in to the app with your APEX login). Click **Create spike task**. A "Spike Review" row appears, state **Assigned**.
 9. Click **Approve** on that row. Expect the message "Task approved".
-10. Check in SQL Commands with `sql/spikes/S4.sql`. PASS: `COMPLETED` / `APPROVED`.
+10. Check in SQL Commands with `99-presenter/spikes-sql/S4.sql`. PASS: `COMPLETED` / `APPROVED`.
 
 Docs: "Creating a Task Definition", "Creating Tasks from Task Definitions" (Human Task - Create process) and "Runtime Views for Tasks", APEX App Builder User's Guide.
 
@@ -84,7 +84,7 @@ Docs: "Creating a Task Definition", "Creating Tasks from Task Definitions" (Huma
 
 ## S5: ORDS endpoint (SQL only)
 
-APEX 26.2 removed the RESTful Services pages from SQL Workshop. Run `sql/spikes/S5.sql` step by step. It uses the ORDS PL/SQL API, which ORDS still provides.
+APEX 26.2 removed the RESTful Services pages from SQL Workshop. Run `99-presenter/spikes-sql/S5.sql` step by step. It uses the ORDS PL/SQL API, which ORDS still provides.
 
 Setup A must be done first (the endpoint reads `SPIKE_POLICIES`).
 
@@ -106,7 +106,7 @@ Free-tier note: Google's pricing page says free-tier prompts may be used to impr
 4. AI Model (if the form shows it): `gemini-embedding-001`.
 5. Advanced > Static ID: `gemini_embed`.
 6. Create.
-7. Run `sql/spikes/S6.sql` in SQL Commands.
+7. Run `99-presenter/spikes-sql/S6.sql` in SQL Commands.
 
 If the result is an error about the model, edit the Vector Provider, set AI Model to `gemini-embedding-2`, and run S6 again. Record which model worked.
 

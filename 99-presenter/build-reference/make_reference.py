@@ -1,12 +1,12 @@
 """Build the Week 2 attendee build reference (HTML, then PDF through Edge).
 
 Usage (PowerShell; the Bash sandbox blocks Edge):
-  python build-reference/make_reference.py --edge "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+  python 99-presenter/build-reference/make_reference.py --edge "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
 
 WHY a generated PDF: attendees build at their own pace. One page per step with
 the clicks, the code and a screenshot of the real screen lets them catch up
 without asking. The screenshots come from the 30 Nov 2026 rehearsal and live in
-build-reference/shots/. The text follows docs/week2-build-guide.md.
+99-presenter/build-reference/shots/. The text follows 03-week2/week2-build-guide.md.
 """
 import argparse, html, pathlib, subprocess
 
@@ -17,8 +17,8 @@ STEPS = [
     ("1", "Create the tables and the seed data",
      "Eight tables hold everything we build. The seed data comes from one spec file, so every reg number on an estimate exists in our tables.",
      ["SQL Workshop > SQL Scripts > Create.",
-      "Paste sql/00_schema.sql. Script Name 00_schema. Click Run, then Run again on the confirm page.",
-      "SQL Scripts > Create. Paste sql/week2/01_seed_data.sql. Name week2_01_seed_data. Run, then Run."],
+      "Paste 01-shared/sql/00_schema.sql. Script Name 00_schema. Click Run, then Run again on the confirm page.",
+      "SQL Scripts > Create. Paste 03-week2/sql/01_seed_data.sql. Name week2_01_seed_data. Run, then Run."],
      [],
      "Schema: 16 statements, 16 successful. Seed: 136 statements, 136 successful.",
      [("s01a-schema-script.jpg", "The schema script pasted into the SQL Scripts editor."),
@@ -62,7 +62,7 @@ STEPS = [
       ("s04c-customer-360-with-vehicles-claims.jpg", "Customer 360 with the new regions.")]),
     ("5", "Compile the extraction procedure",
      "The AI reads. SQL decides. extract_estimate sends the image to the model with APEX_AI.GENERATE and stores the JSON reply.",
-     ["SQL Workshop > SQL Commands. Paste sql/week2/02_extract_estimate.sql. Run."],
+     ["SQL Workshop > SQL Commands. Paste 03-week2/sql/02_extract_estimate.sql. Run."],
      [],
      "Procedure created.",
      [("s05a-extract-procedure-created.jpg", "Procedure created.")]),
@@ -90,7 +90,7 @@ STEPS = [
       ("s07b-latest-estimate-region.jpg", "The Latest estimate region SQL.")]),
     ("8", "Upload E01 and look at the JSON",
      "Click Upload and read once and wait: the AI call takes a few seconds.",
-     ["App: Upload Estimate. Choose data/estimates/E01.jpg. Upload and read.",
+     ["App: Upload Estimate. Choose 03-week2/estimates/E01.jpg. Upload and read.",
       "SQL Commands: run the query below."],
      [("sql", "select estimate_id, model_score, json_serialize( extracted_json pretty ) as json\n  from estimates\n order by created_on desc\n fetch first 1 row only")],
      "DULANJANA AUTO WORKS, score 0.97, reg WP CAB-4521, 6 line items, total 139200.",
@@ -99,7 +99,7 @@ STEPS = [
       ("s08c-e01-json.jpg", "The JSON the model returned.")]),
     ("9", "Compile the checks and the claim gate",
      "Trust the checks, not the model's opinion of itself. Four SQL checks decide AUTO_OK or NEEDS_REVIEW. Only AUTO_OK or APPROVED estimates become claims.",
-     ["SQL Commands: paste sql/week2/03_check_estimate.sql, Run. Paste sql/week2/04_create_claim.sql, Run."],
+     ["SQL Commands: paste 03-week2/sql/03_check_estimate.sql, Run. Paste 03-week2/sql/04_create_claim.sql, Run."],
      [],
      "Procedure created. Function created.",
      [("s09a-check-procedure-created.jpg", "check_estimate created.")]),
@@ -192,7 +192,7 @@ def build_html():
                  "<p class='anchor'>The AI reads. SQL decides. A person signs off when SQL says no.</p>"
                  "<p>One page per build step: what to click, the code to paste, what you should see, and a screenshot "
                  "of the real screen (APEX 26.2.2, rehearsal on 30 November 2026). Build at your own pace. "
-                 "The SQL files are in the repository: sql/00_schema.sql, sql/week2/01 to 04.</p>"
+                 "The SQL files are in the repository: 01-shared/sql/00_schema.sql, 03-week2/sql/01 to 04.</p>"
                  "<ol class='toc'>" + "".join(f"<li>{e(t)}</li>" for n, t, *_ in STEPS) + "</ol></div>")
     for n, title, intro, clicks, codes, expect, shots in STEPS:
         parts.append(f"<section><h2>Step {n}. {e(title)}</h2><p class='intro'>{e(intro)}</p>")

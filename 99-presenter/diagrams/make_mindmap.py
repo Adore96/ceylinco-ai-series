@@ -1,10 +1,10 @@
-"""Draw the shared data model as a mind map (presentation/diagrams/mindmap.png).
+"""Draw the shared data model as a mind map (99-presenter/diagrams/mindmap.png).
 
-Usage: python presentation/diagrams/make_mindmap.py --edge "<msedge.exe>" --fonts "<folder with Syne-700.ttf, DMSans-400.ttf, DMSans-700.ttf>"
+Usage: python 99-presenter/diagrams/make_mindmap.py --edge "<msedge.exe>" --fonts "<folder with Syne-700.ttf, DMSans-400.ttf, DMSans-700.ttf>"
 
 WHY a mind map next to the EER: the EER shows keys; the mind map shows the
 story. The room remembers "person, policy, car, estimate, claim" before
-they remember foreign keys. Same 8 tables as sql/00_schema.sql.
+they remember foreign keys. Same 8 tables as 01-shared/sql/00_schema.sql.
 """
 import argparse, pathlib, subprocess, tempfile
 

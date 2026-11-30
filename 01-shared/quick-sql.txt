@@ -1,13 +1,13 @@
 # Quick SQL version of the shared schema (for Weeks 2 and 3 slides and demos)
 #
-# WHAT THIS IS: the same 8-table model as sql/00_schema.sql, written in
+# WHAT THIS IS: the same 8-table model as 01-shared/sql/00_schema.sql, written in
 # Quick SQL shorthand. Paste everything below the dashed line into
 # SQL Workshop > Utilities > Quick SQL, then click Generate SQL.
 #
 # WHY show it: it lets a SQL audience see a whole data model in 50 lines,
 # and APEX turns it into CREATE TABLE statements.
 #
-# SOURCE OF TRUTH: sql/00_schema.sql. The generated SQL is close, not
+# SOURCE OF TRUTH: 01-shared/sql/00_schema.sql. The generated SQL is close, not
 # identical. Known differences:
 #   - Quick SQL "json" becomes CLOB + CHECK (IS JSON); 00_schema.sql uses
 #     the native JSON type.

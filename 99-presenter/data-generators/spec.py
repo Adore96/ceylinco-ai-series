@@ -1,8 +1,8 @@
 """Single source of truth for the Week 2 and Week 3 synthetic data.
 
-Seed SQL (sql/week2/01_seed_data.sql), the garage-estimate images and their
-truth JSON (data/estimates/) are all generated from this file, so they can
-never disagree. The call transcripts (data/calls/) were written first; every
+Seed SQL (03-week2/sql/01_seed_data.sql), the garage-estimate images and their
+truth JSON (03-week2/estimates/) are all generated from this file, so they can
+never disagree. The call transcripts (01-shared/calls/) were written first; every
 ID they mention is created here. check_spec() proves that.
 
 Fictional insurer: Lanka Shield Assurance. Every name, NIC, phone number,
@@ -284,7 +284,7 @@ def truth(e):
 
 def check_spec():
     """Every ID a transcript mentions must exist in this spec."""
-    calls = json.loads((HERE / "calls" / "transcripts.json").read_text(encoding="utf-8"))
+    calls = json.loads((HERE.parent.parent / "01-shared" / "calls" / "transcripts.json").read_text(encoding="utf-8"))
     policies = {p[0] for p in POLICIES}
     regs = {v[0] for v in VEHICLES}
     claims = {c[0] for c in CLAIMS} | {e["claim"] for e in ESTIMATES if e.get("claim")}

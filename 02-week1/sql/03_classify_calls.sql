@@ -9,14 +9,14 @@
 --   intent label before anything else happens.
 --
 -- WHAT IT DOES: three synthetic transcripts (CALL-001, CALL-009,
---   CALL-017 from data/calls/txt/) sit in a WITH clause. For each row,
+--   CALL-017 from 01-shared/calls/txt/) sit in a WITH clause. For each row,
 --   APEX_AI.GENERATE asks the "claude" service for a JSON object with one
 --   intent. The outer query checks the reply with IS JSON and reads the
 --   label with JSON_VALUE.
 --
 -- WHY JSON in the prompt and not p_response_json_schema: spike S2 showed
 --   that schema mode fails with ORA-20959 on our "claude" service, while
---   "reply with only a JSON object" works (docs/environment.md, S2).
+--   "reply with only a JSON object" works (00-start-here/environment.md, S2).
 --   Never trust the reply blindly: IS JSON catches anything that is not
 --   JSON, and the CASE turns it into INVALID instead of an error.
 --
@@ -38,7 +38,7 @@
 -- Docs checked (21 Nov 2026):
 --   APEX_AI.GENERATE (p_prompt, p_service_static_id), APEX 26.1 API
 --   Reference; the same call is verified on our 26.2 workspace
---   (docs/environment.md).
+--   (00-start-here/environment.md).
 --   IS JSON and JSON_VALUE, Oracle AI Database 26ai JSON Developer's Guide.
 -- =====================================================================
 with calls ( call_id, expected, transcript ) as (

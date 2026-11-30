@@ -19,7 +19,7 @@
 --   APEX_AI Data Types, APEX 26.2 (t_tool, t_tool_parameter,
 --   t_tool_exec_param, t_tool_exec_result).
 -- UNVERIFIED: Oracle's tool examples first call apex_session.create_session
---   with an app ID. SQL Workshop already has an APEX session (docs/environment.md
+--   with an app ID. SQL Workshop already has an APEX session (00-start-here/environment.md
 --   shows APEX_AI.GENERATE works there), so STEP 2 runs without it.
 -- =====================================================================
 

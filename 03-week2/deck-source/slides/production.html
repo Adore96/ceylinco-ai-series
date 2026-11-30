@@ -7,7 +7,7 @@
 </div>
 <p class="foot">Noob Dev for Ceylinco · Week 2 · Case 1b</p>
 <aside>TIME: 3 min. Checkpoint 3:02 -&gt; 3:05. END OF BLOCK at 3:05.
-- Image checks: on stage the model read a skewed photo and a stamped page perfectly, so we skipped clean-up. Production still checks inputs. create_claim protects one estimate row; uploading the same file twice makes two rows and two claims (docs/apex-faq.md).
+- Image checks: on stage the model read a skewed photo and a stamped page perfectly, so we skipped clean-up. Production still checks inputs. create_claim protects one estimate row; uploading the same file twice makes two rows and two claims (00-start-here/apex-faq.md).
 - Separation of duties: Initiator Can Complete is off by default. We turned it on only because the presenter both uploads and approves (docs &quot;Creating a Task Definition&quot;, APEX 26.2).
 - Sequence: create_claim uses MAX + 1 so the demo continues CLM-26-0011 onwards, which Week 3 callers quote. Use a sequence in production.
 - Data terms: APEX_AI.GENERATE sends the prompt and the image to the provider behind the claude service (Anthropic). Our estimates are synthetic.

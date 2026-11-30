@@ -24,7 +24,7 @@ The Week 1 deck opens with a QR code that links here.
 | 2    | Core app and garage estimate AI            | Customer 360 app; image to JSON extraction, SQL checks, human approval, claim |
 | 3    | Intelligent call centre                    | Triage, intent, an AI agent with PL/SQL tools, RAG in SQL, replies            |
 
-Full plan: `docs/plan.html`.
+Full plan: `00-start-here/plan.html`.
 
 ## Repository map
 

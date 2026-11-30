@@ -4,7 +4,7 @@ Week 1 block "The two cases, mapped to APEX" (25 minutes). For each step of each
 
 Anchor for the block: **"Every box in the diagram is a feature you already have."**
 
-Spike column: the spike test that must pass for the main approach. If it fails, the fallback column applies. Results are in `docs/environment.md`.
+Spike column: the spike test that must pass for the main approach. If it fails, the fallback column applies. Results are in `00-start-here/environment.md`.
 
 ---
 

@@ -18,7 +18,7 @@
 --      garage_name.
 --
 -- WHY JSON in the prompt and not p_response_json_schema: schema mode fails
---   with ORA-20959 on our "claude" service (spike S2, docs/environment.md).
+--   with ORA-20959 on our "claude" service (spike S2, 00-start-here/environment.md).
 -- WHY "copy the total exactly as written": the check in 03 compares the
 --   written total with the sum of the lines. If the model added the lines
 --   itself, a wrong total on paper would slip through.
