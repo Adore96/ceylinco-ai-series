@@ -1,6 +1,7 @@
 # Environment
 
 Environment (verified 17 Nov 2026 on the free workspace at oracleapex.com)
+
 - APEX 26.2.1, Oracle AI Database 26ai (23.26.2)
 - VECTOR type and VECTOR_DISTANCE work in SQL Workshop
 - DBMS_VECTOR and DBMS_VECTOR_CHAIN are available
@@ -20,27 +21,32 @@ Environment (verified 17 Nov 2026 on the free workspace at oracleapex.com)
 Results recorded here as S1 to S7 are run.
 
 ### S1: Image attachment through APEX_AI ("claude"): PASS (20 Nov)
+
 - `99-presenter/spikes-sql/S1.sql` in SQL Commands: image 779 bytes; answer "Garage: Spike Test Motors, Total: LKR 12,500.00"; 1.4 s.
 - Decision: Week 2 extraction uses `APEX_AI.GENERATE` with `p_attachments`. The `APEX_WEB_SERVICE` fallback is not needed.
 
 ### S2: JSON schema output from "claude": FAIL, fallback chosen (20 Nov)
+
 - `p_response_json_schema` raised ORA-20959 "The incoming JSON Object does not match the specified JSON Schema" on every run, even with a one-field schema (`intent` enum only). APEX validates the reply against the schema (Oracle AI Database 26ai), and the reply did not match.
 - The same call with no schema and the prompt "Reply with only a JSON object like {"intent":"POLICY"}" returned exactly `{"intent":"POLICY"}`.
 - Decision: use the planned fallback everywhere (Week 1 classify, Week 2 extraction, Week 3 intent): ask for JSON in the prompt, check it with `IS JSON` and `JSON_VALUE`, retry once.
 - UNVERIFIED: why schema mode fails with the Anthropic provider (APEX may not pass the schema to Anthropic). Re-test if APEX is patched.
 
 ### S3: PL/SQL tool through APEX_AI.GENERATE: PASS (20 Nov)
+
 - DBMS Output showed `TOOL CALLED with policy_no = LSL-10034`, then "Policy LSL-10034 is **lapsed**. It lapsed on 15 August 2026." (1.4 s). No `apex_session` call was needed in SQL Workshop.
 - Decision: Week 3 tools can be tested from SQL with inline `p_tools`. The AI Agents shared component stays the on-stage UI path.
 - Note: the reply used Markdown bold. Week 3 prompts should ask for plain text.
 
 ### S5: ORDS GET endpoint via ORDS.DEFINE_SERVICE: PASS (20 Nov)
+
 - The schema was already REST-enabled (`USER_ORDS_SCHEMAS` returned one row, status ENABLED), so STEP 1B was not needed.
 - `ORDS.DEFINE_SERVICE` with `source_type_collection_item` worked from SQL Commands. In a browser, `https://oracleapex.com/ords/<alias>/spike/policies/LSM-20015` returned one JSON object (policy_no, holder_name, policy_type, status, premium_lkr, next_due_date, links).
 - Dates come back as ISO timestamps in UTC (`2026-12-20T00:00:00Z`).
 - The endpoint has no authentication. That is fine for synthetic show-only data; the Week 3 production block must mention ORDS privileges/OAuth.
 
 ### S4: Task Definition approval: PASS (20 Nov)
+
 - A "Human Task - Create" page process plus a Unified Task List page created a Spike Review task (state Assigned); Approve set it to COMPLETED / APPROVED (checked in `APEX_TASKS`).
 - Decision: Week 2 Case 1 review uses a Task Definition (approval). The status-column fallback is not needed.
 - APEX 26.2 fills in a locked kebab-case Static ID from the name (`spike-review`).
@@ -49,6 +55,7 @@ Results recorded here as S1 to S7 are run.
 - Never call `apex_session.create_session` / `delete_session` in SQL Workshop: it replaces the builder session and signs you out. Test anything that needs an app session from an app page.
 
 ### S6: Gemini Vector Provider embeds a sentence: PASS (21 Nov)
+
 - Click path in 26.2: App Builder > Workspace Utilities > Vector Providers > Create. Provider Type **Generative AI Service**, AI Provider **Google Gemini**.
 - The 26.2 form fills in Base URL `https://generativelanguage.googleapis.com/v1` and AI Model `gemini-embedding-001` by default. The AI Model field is under **Advanced**.
 - Credential "Create New" with the API key creates the Web Credential inline. Test Connection passed.
@@ -56,12 +63,15 @@ Results recorded here as S1 to S7 are run.
 - Decision: Week 3 RAG embeds live through `APEX_AI.GET_VECTOR_EMBEDDINGS` with `gemini_embed`. The "embeddings computed outside" fallback is not needed. Model `gemini-embedding-001`, 3072 dimensions; the schema keeps `VECTOR(*, FLOAT32)`.
 
 ### S7a: Natural-language Interactive Report: PASS (21 Nov)
+
 - Region Attributes > Generative AI: Natural Language Support on, Default Search Mode **Search with AI**, Report Context set. The app's AI Attributes use the `claude` service.
-- The search bar placeholder is "Search or ask a question...". The question "Show only ACTIVE MOTOR policies and highlight rows where premium is more than 60000" added three report settings: filters `Status = 'ACTIVE'` and `Policy Type = 'MOTOR'`, and a highlight `Premium Lkr > 60000`. The report showed LSM-20007 (highlighted) and LSM-20015 only. Answer in a few seconds.
+- The search bar placeholder is "Search or ask a question...". The question "Show only ACTIVE MOTOR policies and highlight rows where premium is more than 60000" added three report settings: filters `Status = 'ACTIVE'` and `Policy Type = 'MOTOR'`, and a highlight `Premium Lkr > 60000`. The report
+  showed LSM-20007 (highlighted) and LSM-20015 only. Answer in a few seconds.
 - The AI result is ordinary report settings: the room can see each filter as a chip and remove it. This is a good Week 1 point: the AI writes the filter, the database runs it.
 - Decision: show it live in Week 1 (Block 4, c2-ai slide).
 
 ### S7b: AI Agent with a Retrieve Data tool: PASS (21 Nov)
+
 - Shared Components > Generative AI > AI Agents (the list page title is "Generative AI Agents"): `Spike Agent`, service Claude, 1 tool (`get_policies`, Retrieve Data, SQL query on `SPIKE_POLICIES`), Response Format Text.
 - Button `Ask agent` with a Dynamic Action **Show AI Assistant** opens a chat dialog titled "Assistant".
 - Question 1, "Which ACTIVE motor policies have a premium due before 31 January 2027?": answer was only LSM-20015, Nuwan Bandara, due 20 December 2026. It also explained why LSM-20007 (due 10 March 2027) and LSM-20022 (cancelled) were left out.
@@ -72,25 +82,32 @@ Results recorded here as S1 to S7 are run.
 ## Lessons from building the demos
 
 - Week 2 Create App wizard (22 Nov): App Builder > Create shows a quick Name box first; "Use Create App Wizard" opens the full wizard. Add Page > Interactive Report > Table ESTIMATES > Include Form gives a report (page 2) and a modal form (page 3).
-- The generated form's File Upload item (P3_IMAGE) does not fill MIME_TYPE or FILE_NAME on insert, so the NOT NULL columns raise ORA-01400. Setting "MIME Type Column" and "Filename Column" on the item did not help on insert. For the test we filled P3_FILE_NAME and P3_MIME_TYPE before submit (P3_MIME_TYPE: Value Protected off). For the live build, use the documented pattern instead: File Upload storage "Table APEX_APPLICATION_TEMP_FILES", then a process that does INSERT INTO estimates ... SELECT blob_content, mime_type, filename FROM apex_application_temp_files WHERE name = :P3_IMAGE. That pattern was then tested (22 Nov, see next point).
+- The generated form's File Upload item (P3_IMAGE) does not fill MIME_TYPE or FILE_NAME on insert, so the NOT NULL columns raise ORA-01400. Setting "MIME Type Column" and "Filename Column" on the item did not help on insert. For the test we filled P3_FILE_NAME and P3_MIME_TYPE before submit
+  (P3_MIME_TYPE: Value Protected off). For the live build, use the documented pattern instead: File Upload storage "Table APEX_APPLICATION_TEMP_FILES", then a process that does INSERT INTO estimates ... SELECT blob_content, mime_type, filename FROM apex_application_temp_files WHERE name = :P3_IMAGE.
+  That pattern was then tested (22 Nov, see next point).
 - Upload through APEX_APPLICATION_TEMP_FILES (22 Nov), PASS. Test page (deleted after): Create Page > Component > Blank Page; region; File Upload item P6_FILE; Hidden item P6_ESTIMATE_ID; button UPLOAD; one Execute Code process, When Button Pressed UPLOAD.
-  - A new File Upload item that is not part of a form defaults to Storage Type "Table APEX_APPLICATION_TEMP_FILES", Purge File at "End of Session". We set "End of Request" and File Types `image/*`.
-  - Version 1, `insert into estimates ( file_name, mime_type, image ) select filename, mime_type, blob_content from apex_application_temp_files where name = :P6_FILE;` saved E01.jpg, image/jpeg, 72,565 bytes. No ORA-01400.
-  - Version 2, a `for f in ( select ... ) loop insert ... values ( ... ) returning estimate_id into l_id; end loop; :P6_ESTIMATE_ID := l_id;` block (Validate in the code editor: successful) saved E02.jpg, image/jpeg, 70,389 bytes, and the success message `Estimate &P6_ESTIMATE_ID. saved.` showed "Estimate 8 saved."
-  - Identity values are not in insert order on this service: the first test row got ID 31, the next one ID 8 (most likely each database instance caches its own block of identity values). Sort by `created_on`, never by ID, to find the latest estimate.
-  - Clicking Run in Page Designer a second time, with the app tab already open, showed a "Focus Page" dialog ("Failed to focus application window") and did not reload the app tab. Switch to the app tab by hand.
-  - The first Run opened the app's own login page ("Your session has ended", then Sign In). Sign in to the app before the session.
-  - Page Designer > Utilities menu (wrench) lists Delete Page, APEXlang View and Export.
+    - A new File Upload item that is not part of a form defaults to Storage Type "Table APEX_APPLICATION_TEMP_FILES", Purge File at "End of Session". We set "End of Request" and File Types `image/*`.
+    - Version 1, `insert into estimates ( file_name, mime_type, image ) select filename, mime_type, blob_content from apex_application_temp_files where name = :P6_FILE;` saved E01.jpg, image/jpeg, 72,565 bytes. No ORA-01400.
+    - Version 2, a `for f in ( select ... ) loop insert ... values ( ... ) returning estimate_id into l_id; end loop; :P6_ESTIMATE_ID := l_id;` block (Validate in the code editor: successful) saved E02.jpg, image/jpeg, 70,389 bytes, and the success message `Estimate &P6_ESTIMATE_ID. saved.` showed
+      "Estimate 8 saved."
+    - Identity values are not in insert order on this service: the first test row got ID 31, the next one ID 8 (most likely each database instance caches its own block of identity values). Sort by `created_on`, never by ID, to find the latest estimate.
+    - Clicking Run in Page Designer a second time, with the app tab already open, showed a "Focus Page" dialog ("Failed to focus application window") and did not reload the app tab. Switch to the app tab by hand.
+    - The first Run opened the app's own login page ("Your session has ended", then Sign In). Sign in to the app before the session.
+    - Page Designer > Utilities menu (wrench) lists Delete Page, APEXlang View and Export.
 - An APEX form sends an explicit NULL for an empty item, which bypasses a plain column DEFAULT (ORA-01400 on created_on). Fixed in `00_schema.sql` with DEFAULT ON NULL.
 - Week 2 review flow, end to end (22 Nov), PASS:
-  - Task Definition `Estimate Review` (static ID `estimate-review`): Approval Task, Subject `Review estimate &FILE_NAME. from &GARAGE_NAME.` (column substitutions work), Initiator Can Complete on, Actions Source = Table ESTIMATES, primary key ESTIMATE_ID, two participants (Potential Owner, Business Administrator = your APEX user), Task Details Page created by the "Create Task Details Page" link (it asks to use the next free page number).
-  - Two actions On Event = Complete: Outcome Approved runs `update estimates set review_status = 'APPROVED', reviewer = v('APP_USER') where estimate_id = :ESTIMATE_ID;` then `create_claim( :ESTIMATE_ID )`; Outcome Rejected sets REJECTED. `:ESTIMATE_ID` (a column of the Actions Source table) works as a bind variable in the action code.
-  - Page 3 processes after the form's own DML: `Read, check and claim` (Execute Code, When Button Pressed CREATE: extract_estimate, check_estimate, create_claim if AUTO_OK) and `Send to review` (Human Task - Create, Definition Estimate Review, Details Primary Key Item P3_ESTIMATE_ID, condition Rows returned: the estimate is NEEDS_REVIEW).
-  - Inbox: Create Page > Component > Unified Task List, name `My Reviews`. It lists every task in the workspace, so the old S4 "Spike Review" task shows too; run `99-presenter/spikes-sql/S9_cleanup.sql` or approve it before the session.
-  - Result: E01 and E02 became CLM-26-0011 and 0012 on upload; E03 created a task "Review estimate E03.jpg from HILL CAPITAL AUTO CARE"; Approve made CLM-26-0013 (LKR 145,000, reviewer recorded). Upload to claim or task: 4.6 s.
+    - Task Definition `Estimate Review` (static ID `estimate-review`): Approval Task, Subject `Review estimate &FILE_NAME. from &GARAGE_NAME.` (column substitutions work), Initiator Can Complete on, Actions Source = Table ESTIMATES, primary key ESTIMATE_ID, two participants (Potential Owner,
+      Business Administrator = your APEX user), Task Details Page created by the "Create Task Details Page" link (it asks to use the next free page number).
+    - Two actions On Event = Complete: Outcome Approved runs `update estimates set review_status = 'APPROVED', reviewer = v('APP_USER') where estimate_id = :ESTIMATE_ID;` then `create_claim( :ESTIMATE_ID )`; Outcome Rejected sets REJECTED. `:ESTIMATE_ID` (a column of the Actions Source table) works
+      as a bind variable in the action code.
+    - Page 3 processes after the form's own DML: `Read, check and claim` (Execute Code, When Button Pressed CREATE: extract_estimate, check_estimate, create_claim if AUTO_OK) and `Send to review` (Human Task - Create, Definition Estimate Review, Details Primary Key Item P3_ESTIMATE_ID, condition
+      Rows returned: the estimate is NEEDS_REVIEW).
+    - Inbox: Create Page > Component > Unified Task List, name `My Reviews`. It lists every task in the workspace, so the old S4 "Spike Review" task shows too; run `99-presenter/spikes-sql/S9_cleanup.sql` or approve it before the session.
+    - Result: E01 and E02 became CLM-26-0011 and 0012 on upload; E03 created a task "Review estimate E03.jpg from HILL CAPITAL AUTO CARE"; Approve made CLM-26-0013 (LKR 145,000, reviewer recorded). Upload to claim or task: 4.6 s.
 - Chrome asks "allow access to local network" when a page on oracleapex.com fetches from 127.0.0.1. Only needed for our automated uploads, not for the session.
 
-- `APEX_AI.GENERATE` in a WITH clause (21 Nov): if the outer query uses the reply column in several places, Oracle merges the view and calls the model once per use. Three rows took 18 s instead of 3.4 s. `/*+ materialize */` did not help; `rownum` in the inner select did. In app code, call the model once, store the reply, then check it. See `02-week1/sql/03_classify_calls.sql`.
+- `APEX_AI.GENERATE` in a WITH clause (21 Nov): if the outer query uses the reply column in several places, Oracle merges the view and calls the model once per use. Three rows took 18 s instead of 3.4 s. `/*+ materialize */` did not help; `rownum` in the inner select did. In app code, call the model
+  once, store the reply, then check it. See `02-week1/sql/03_classify_calls.sql`.
 
 ## Week 2 full rehearsal (30 Nov 2026), PASS
 
@@ -98,7 +115,8 @@ APEX is now **26.2.2**. The whole of `03-week2/week2-build-guide.md` (steps 1 to
 
 - Reset: renamed the old app (name and alias), approved the last open task ("Spike Review", ASSIGNED in `APEX_TASKS`), ran `99_drop_schema.sql` (8 tables dropped), then `00_schema.sql` (16 of 16) and `01_seed_data.sql` (136 of 136).
 - SQL Scripts: after Run, a "Run Script" confirm page has a second **Run** button (not "Run Now").
-- Create App wizard: the Add Page dialog takes 10 to 20 s to show the page types. Master Detail offers only **Side by Side** and **Stacked**; Detail Table lists only tables with a foreign key to the master (CALLS, POLICIES), up to four. Side by Side made page 8 (Report with a search list) plus forms 9 (Customer) and 10 (Policy). Create Application took about 40 s.
+- Create App wizard: the Add Page dialog takes 10 to 20 s to show the page types. Master Detail offers only **Side by Side** and **Stacked**; Detail Table lists only tables with a foreign key to the master (CALLS, POLICIES), up to four. Side by Side made page 8 (Report with a search list) plus forms
+  9 (Customer) and 10 (Policy). Create Application took about 40 s.
 - The wizard's Interactive Reports show foreign keys as lookups (Claims shows policy number, reg number and estimate file name).
 - Customer 360: the Policies region is a Classic Report with condition "Item is NOT NULL P8_CUSTOMER_ID". Duplicate + SQL Query made Vehicles and Claims regions; "Page Items to Submit" was not needed.
 - Upload page 20: File Upload Value Required works ("Estimate image must have some value."). A second click while the AI call ran hit the empty form and was stopped by it, so nothing was saved twice.
