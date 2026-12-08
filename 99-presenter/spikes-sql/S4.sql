@@ -33,6 +33,6 @@ select task_id,
        outcome_code,
        initiator,
        actual_owner
-  from apex_tasks
- where task_def_static_id = 'spike-review'
- order by task_id;
+from apex_tasks
+where task_def_static_id = 'spike-review'
+order by task_id;

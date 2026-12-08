@@ -18,8 +18,9 @@
 -- =====================================================================
 -- WHY first: the endpoint reads SPIKE_POLICIES. Remove it before the table.
 begin
-    ords.delete_module( p_module_name => 'spike' );
-    commit;
+    ords.delete_module
+( p_module_name => 'spike' );
+commit;
 end;
 /
 drop procedure spike_tool_policy_status;

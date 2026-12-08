@@ -6,20 +6,23 @@ WHY a mind map next to the EER: the EER shows keys; the mind map shows the
 story. The room remembers "person, policy, car, estimate, claim" before
 they remember foreign keys. Same 8 tables as 01-shared/sql/00_schema.sql.
 """
-import argparse, pathlib, subprocess, tempfile
+import argparse
+import pathlib
+import subprocess
+import tempfile
 
 HERE = pathlib.Path(__file__).parent
-W, H = 1664, 640    # wide and short: it fills a slide at full width
+W, H = 1664, 640  # wide and short: it fills a slide at full width
 INK, MUTED, CARD = "#23262B", "#4B5058", "#FFFDF9"
 ORANGE, ORANGE_SOFT = "#C2410C", "#FCE7DA"
 BLUE, BLUE_SOFT = "#1D4ED8", "#DCE6FB"
-LW, LH = 370, 96    # leaf box size
+LW, LH = 370, 96  # leaf box size
 PILL_W = 280
 
 CENTER = (832, 330)
 BRANCHES = {
     # key: (x, y, colour, soft, title lines)
-    "core":  (832, 152, INK, CARD, ["Who is the", "customer?"]),
+    "core": (832, 152, INK, CARD, ["Who is the", "customer?"]),
     "case1": (525, 330, ORANGE, ORANGE_SOFT, ["Case 1 · Week 2", "A garage estimate"]),
     "case2": (1139, 330, BLUE, BLUE_SOFT, ["Case 2 · Week 3", "A phone call"]),
 }
@@ -56,7 +59,7 @@ def svg():
         o.append(curve(cx, cy, bx, by, col, 6))
     for br, lx, ly, _, _ in LEAVES:
         bx, by, col, _, _ = BRANCHES[br]
-        tx = lx + LW if lx < bx else lx            # attach to the near side of the leaf
+        tx = lx + LW if lx < bx else lx  # attach to the near side of the leaf
         ty = ly + LH / 2
         if br == "core":
             tx, ty = (lx + LW, ly + LH / 2) if lx < bx else (lx, ly + LH / 2)

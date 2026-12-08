@@ -31,21 +31,24 @@
 --   parameters. The model's arguments arrive in p_param.args_json.
 -- Expected: "Procedure created."
 -- ---------------------------------------------------------------------
-create or replace procedure spike_tool_policy_status (
+create
+or replace procedure spike_tool_policy_status (
     p_param  in            apex_ai.t_tool_exec_param,
     p_result in out nocopy apex_ai.t_tool_exec_result )
 as
     l_policy_no varchar2(30) := upper( p_param.args_json.get_string( 'policy_no' ) );
 begin
     -- Proof that the model really called the tool (shows in DBMS Output).
-    sys.dbms_output.put_line( 'TOOL CALLED with policy_no = ' || l_policy_no );
+    sys.dbms_output.put_line
+( 'TOOL CALLED with policy_no = ' || l_policy_no );
 
-    p_result.result :=
+    p_result.result
+:=
         case l_policy_no
             when 'LSL-10021' then '{"policy_no":"LSL-10021","status":"ACTIVE","next_premium_due":"2026-12-01"}'
             when 'LSL-10034' then '{"policy_no":"LSL-10034","status":"LAPSED","lapsed_on":"2026-08-15"}'
             else '{"error":"Policy not found"}'
-        end;
+end;
 end spike_tool_policy_status;
 /
 
@@ -59,9 +62,10 @@ end spike_tool_policy_status;
 -- FAIL: no TOOL CALLED line (the model guessed), or an error.
 -- ---------------------------------------------------------------------
 declare
-    l_answer clob;
+l_answer clob;
 begin
-    l_answer := apex_ai.generate (
+    l_answer
+:= apex_ai.generate (
         p_service_static_id => 'claude',
         p_prompt            => 'What is the status of policy LSL-10034?',
         p_system_prompt     => 'You are a call-centre assistant. Always use the tool to check a policy. Never guess.',
@@ -81,6 +85,7 @@ begin
         -- WHY a limit: a broken loop must not keep calling the model.
         p_max_tool_roundtrips => 3 );
 
-    sys.dbms_output.put_line( 'Answer: ' || l_answer );
+    sys.dbms_output.put_line
+( 'Answer: ' || l_answer );
 end;
 /

@@ -19,49 +19,49 @@ HERE = pathlib.Path(__file__).parent
 # (key, full_name, nic, city, branch)
 # ---------------------------------------------------------------------------
 NAMED = [
-    ("sunil",     "Sunil Jayawardena",       "671234567V",   "Nugegoda",     "Colombo"),
-    ("chamari",   "Chamari Fernando",        "745501234V",   "Moratuwa",     "Colombo"),
-    ("kasun",     "Kasun Ranasinghe",        "198812304567", "Maharagama",   "Colombo"),
-    ("tharushi",  "Tharushi Wickramasinghe", "199561203345", "Kandy",        "Kandy"),
-    ("priyantha", "Priyantha Silva",         "199012345678", "Panadura",     "Colombo"),
-    ("dilrukshi", "Dilrukshi Perera",        "827702345V",   "Kotte",        "Colombo"),
-    ("nuwan",     "Nuwan Bandara",           "198603401122", "Galle",        "Galle"),
-    ("lalith",    "Lalith Gunasekara",       "651122334V",   "Kurunegala",   "Kurunegala"),
-    ("ajith",     "Ajith Kumara",            "780934567V",   "Kadawatha",    "Colombo"),
-    ("sarath",    "Sarath Herath",           "620455678V",   "Matale",       "Kandy"),
-    ("sanduni",   "Sanduni Rathnayake",      "199270506789", "Peradeniya",   "Kandy"),
-    ("rohan",     "Rohan de Silva",          "700812345V",   "Dehiwala",     "Colombo"),
-    ("anoma",     "Anoma Jayasinghe",        "766123456V",   "Gampaha",      "Gampaha"),
-    ("chathura",  "Chathura Senanayake",     "199104502233", "Kelaniya",     "Gampaha"),
-    ("dhammika",  "Dhammika Pathirana",      "720345678V",   "Matara",       "Matara"),
-    ("rasika",    "Rasika Mendis",           "805678901V",   "Wattala",      "Gampaha"),
-    ("mahesh",    "Mahesh Karunaratne",      "750987654V",   "Battaramulla", "Colombo"),
-    ("nimesha",   "Nimesha Alwis",           "199780301234", "Rajagiriya",   "Colombo"),
-    ("upul",      "Upul Dissanayake",        "680567890V",   "Kegalle",      "Kandy"),
-    ("shirani",   "Shirani Gamage",          "715432109V",   "Negombo",      "Negombo"),
-    ("hasitha",   "Hasitha Abeysekara",      "199312009876", "Homagama",     "Colombo"),
-    ("ishani",    "Ishani Rodrigo",          "198955501234", "Ja-Ela",       "Gampaha"),
-    ("gayan",     "Gayan Liyanage",          "830234567V",   "Kalutara",     "Colombo"),
-    ("sameera",   "Sameera Wijesinghe",      "199405607788", "Kiribathgoda", "Gampaha"),
-    ("kumudini",  "Kumudini Samarakoon",     "695678123V",   "Kandy",        "Kandy"),
+    ("sunil", "Sunil Jayawardena", "671234567V", "Nugegoda", "Colombo"),
+    ("chamari", "Chamari Fernando", "745501234V", "Moratuwa", "Colombo"),
+    ("kasun", "Kasun Ranasinghe", "198812304567", "Maharagama", "Colombo"),
+    ("tharushi", "Tharushi Wickramasinghe", "199561203345", "Kandy", "Kandy"),
+    ("priyantha", "Priyantha Silva", "199012345678", "Panadura", "Colombo"),
+    ("dilrukshi", "Dilrukshi Perera", "827702345V", "Kotte", "Colombo"),
+    ("nuwan", "Nuwan Bandara", "198603401122", "Galle", "Galle"),
+    ("lalith", "Lalith Gunasekara", "651122334V", "Kurunegala", "Kurunegala"),
+    ("ajith", "Ajith Kumara", "780934567V", "Kadawatha", "Colombo"),
+    ("sarath", "Sarath Herath", "620455678V", "Matale", "Kandy"),
+    ("sanduni", "Sanduni Rathnayake", "199270506789", "Peradeniya", "Kandy"),
+    ("rohan", "Rohan de Silva", "700812345V", "Dehiwala", "Colombo"),
+    ("anoma", "Anoma Jayasinghe", "766123456V", "Gampaha", "Gampaha"),
+    ("chathura", "Chathura Senanayake", "199104502233", "Kelaniya", "Gampaha"),
+    ("dhammika", "Dhammika Pathirana", "720345678V", "Matara", "Matara"),
+    ("rasika", "Rasika Mendis", "805678901V", "Wattala", "Gampaha"),
+    ("mahesh", "Mahesh Karunaratne", "750987654V", "Battaramulla", "Colombo"),
+    ("nimesha", "Nimesha Alwis", "199780301234", "Rajagiriya", "Colombo"),
+    ("upul", "Upul Dissanayake", "680567890V", "Kegalle", "Kandy"),
+    ("shirani", "Shirani Gamage", "715432109V", "Negombo", "Negombo"),
+    ("hasitha", "Hasitha Abeysekara", "199312009876", "Homagama", "Colombo"),
+    ("ishani", "Ishani Rodrigo", "198955501234", "Ja-Ela", "Gampaha"),
+    ("gayan", "Gayan Liyanage", "830234567V", "Kalutara", "Colombo"),
+    ("sameera", "Sameera Wijesinghe", "199405607788", "Kiribathgoda", "Gampaha"),
+    ("kumudini", "Kumudini Samarakoon", "695678123V", "Kandy", "Kandy"),
 ]
 # Customers who only own estimates or fill the book (no transcript).
 EXTRA = [
-    ("ruwan",    "Ruwan Senarath",       "790312345V",   "Piliyandala",  "Colombo"),
-    ("malini",   "Malini Edirisinghe",   "776655443V",   "Horana",       "Colombo"),
-    ("thilina",  "Thilina Jayasekara",   "199108803456", "Ambalangoda",  "Galle"),
-    ("prasanna", "Prasanna Weerakoon",   "810456789V",   "Kurunegala",   "Kurunegala"),
-    ("nadeeka",  "Nadeeka Fonseka",      "199367701234", "Negombo",      "Negombo"),
-    ("charitha", "Charitha Ranaweera",   "198724506677", "Kandy",        "Kandy"),
-    ("asanka",   "Asanka Mudalige",      "820987123V",   "Matara",       "Matara"),
-    ("dinusha",  "Dinusha Kariyawasam",  "199659908765", "Gampaha",      "Gampaha"),
-    ("janaka",   "Janaka Rajapaksha",    "730123987V",   "Avissawella",  "Colombo"),
-    ("menaka",   "Menaka Gunawardena",   "199452203210", "Kalmunai",     "Batticaloa"),
-    ("kavindu",  "Kavindu Herath",       "200011204455", "Kandy",        "Kandy"),
-    ("roshini",  "Roshini Thambiah",     "785512340V",   "Jaffna",       "Jaffna"),
-    ("isuru",    "Isuru Weerasinghe",    "199820506611", "Moratuwa",     "Colombo"),
-    ("lakmal",   "Lakmal Peiris",        "840765432V",   "Chilaw",       "Negombo"),
-    ("fathima",  "Fathima Rizwan",       "199183404321", "Beruwala",     "Colombo"),
+    ("ruwan", "Ruwan Senarath", "790312345V", "Piliyandala", "Colombo"),
+    ("malini", "Malini Edirisinghe", "776655443V", "Horana", "Colombo"),
+    ("thilina", "Thilina Jayasekara", "199108803456", "Ambalangoda", "Galle"),
+    ("prasanna", "Prasanna Weerakoon", "810456789V", "Kurunegala", "Kurunegala"),
+    ("nadeeka", "Nadeeka Fonseka", "199367701234", "Negombo", "Negombo"),
+    ("charitha", "Charitha Ranaweera", "198724506677", "Kandy", "Kandy"),
+    ("asanka", "Asanka Mudalige", "820987123V", "Matara", "Matara"),
+    ("dinusha", "Dinusha Kariyawasam", "199659908765", "Gampaha", "Gampaha"),
+    ("janaka", "Janaka Rajapaksha", "730123987V", "Avissawella", "Colombo"),
+    ("menaka", "Menaka Gunawardena", "199452203210", "Kalmunai", "Batticaloa"),
+    ("kavindu", "Kavindu Herath", "200011204455", "Kandy", "Kandy"),
+    ("roshini", "Roshini Thambiah", "785512340V", "Jaffna", "Jaffna"),
+    ("isuru", "Isuru Weerasinghe", "199820506611", "Moratuwa", "Colombo"),
+    ("lakmal", "Lakmal Peiris", "840765432V", "Chilaw", "Negombo"),
+    ("fathima", "Fathima Rizwan", "199183404321", "Beruwala", "Colombo"),
 ]
 CUSTOMERS = NAMED + EXTRA
 
@@ -75,35 +75,35 @@ TP = "Shield Motor Third Party"
 
 POLICIES = [
     # Life policies named in the transcripts
-    ("LSL-10021", "sunil",     LIFE,   2500000, 18500, "2019-12-01", "2039-12-01", "ACTIVE"),
-    ("LSL-10034", "chamari",   LIFE,   1500000, 12000, "2018-06-15", "2038-06-15", "LAPSED"),
-    ("LSL-10045", "tharushi",  LIFE,   3000000, 22750, "2022-01-15", "2047-01-15", "ACTIVE"),
-    ("LSL-10052", "dilrukshi", LIFE,   2000000, 16800, "2020-03-10", "2040-03-10", "ACTIVE"),
-    ("LSL-10056", "priyantha", LIFE,   5000000, 36000, "2016-08-01", "2036-08-01", "ACTIVE"),
-    ("LSL-10057", "priyantha", LIFE,   1000000,  9500, "2021-08-01", "2041-08-01", "ACTIVE"),
-    ("LSL-10063", "lalith",    LIFE,   1500000, 14200, "2015-11-20", "2030-11-20", "ACTIVE"),
-    ("LSL-10072", "sarath",    LIFE_H, 2000000, 24600, "2017-05-05", "2032-05-05", "ACTIVE"),
-    ("LSL-10080", "anoma",     LIFE_H, 1500000, 19900, "2023-02-01", "2043-02-01", "ACTIVE"),
-    ("LSL-10088", "upul",      LIFE,   2500000, 21000, "2014-09-12", "2034-09-12", "ACTIVE"),
-    ("LSL-10091", "shirani",   LIFE,   1000000, 11500, "2020-12-05", "2040-12-05", "ACTIVE"),
+    ("LSL-10021", "sunil", LIFE, 2500000, 18500, "2019-12-01", "2039-12-01", "ACTIVE"),
+    ("LSL-10034", "chamari", LIFE, 1500000, 12000, "2018-06-15", "2038-06-15", "LAPSED"),
+    ("LSL-10045", "tharushi", LIFE, 3000000, 22750, "2022-01-15", "2047-01-15", "ACTIVE"),
+    ("LSL-10052", "dilrukshi", LIFE, 2000000, 16800, "2020-03-10", "2040-03-10", "ACTIVE"),
+    ("LSL-10056", "priyantha", LIFE, 5000000, 36000, "2016-08-01", "2036-08-01", "ACTIVE"),
+    ("LSL-10057", "priyantha", LIFE, 1000000, 9500, "2021-08-01", "2041-08-01", "ACTIVE"),
+    ("LSL-10063", "lalith", LIFE, 1500000, 14200, "2015-11-20", "2030-11-20", "ACTIVE"),
+    ("LSL-10072", "sarath", LIFE_H, 2000000, 24600, "2017-05-05", "2032-05-05", "ACTIVE"),
+    ("LSL-10080", "anoma", LIFE_H, 1500000, 19900, "2023-02-01", "2043-02-01", "ACTIVE"),
+    ("LSL-10088", "upul", LIFE, 2500000, 21000, "2014-09-12", "2034-09-12", "ACTIVE"),
+    ("LSL-10091", "shirani", LIFE, 1000000, 11500, "2020-12-05", "2040-12-05", "ACTIVE"),
     # Motor policies named in the transcripts or used by estimates
-    ("LSM-20007", "kasun",     COMP,   4200000, 64200, "2025-12-15", "2026-12-15", "ACTIVE"),
-    ("LSM-20011", "ajith",     COMP,   3800000, 57500, "2026-04-01", "2027-04-01", "ACTIVE"),
-    ("LSM-20015", "nuwan",     COMP,   4600000, 58900, "2026-06-20", "2027-06-20", "ACTIVE"),
-    ("LSM-20018", "rohan",     COMP,   5200000, 71800, "2026-02-10", "2027-02-10", "ACTIVE"),
-    ("LSM-20022", "dhammika",  COMP,   4900000, 47300, "2026-03-01", "2027-03-01", "ACTIVE"),
-    ("LSM-20024", "rasika",    COMP,   3500000, 52400, "2026-05-15", "2027-05-15", "ACTIVE"),
-    ("LSM-20026", "chathura",  COMP,   6100000, 83900, "2026-07-01", "2027-07-01", "ACTIVE"),
-    ("LSM-20027", "mahesh",    COMP,   4400000, 61000, "2026-01-20", "2027-01-20", "ACTIVE"),
-    ("LSM-20030", "nimesha",   COMP,   3900000, 55600, "2026-08-05", "2027-08-05", "ACTIVE"),
-    ("LSM-20041", "sanduni",   COMP,   3600000, 49800, "2026-02-25", "2027-02-25", "ACTIVE"),
-    ("LSM-20033", "ruwan",     COMP,   5600000, 76300, "2026-03-18", "2027-03-18", "ACTIVE"),
-    ("LSM-20035", "thilina",   COMP,   4100000, 58200, "2026-05-02", "2027-05-02", "ACTIVE"),
-    ("LSM-20037", "prasanna",  COMP,   7300000, 98400, "2026-06-11", "2027-06-11", "ACTIVE"),
-    ("LSM-20039", "charitha",  COMP,   3300000, 47900, "2026-01-08", "2027-01-08", "ACTIVE"),
-    ("LSM-20043", "asanka",    COMP,   4800000, 66100, "2026-09-01", "2027-09-01", "ACTIVE"),
-    ("LSM-20045", "nadeeka",   COMP,   2900000, 42700, "2026-04-22", "2027-04-22", "ACTIVE"),
-    ("LSM-20048", "janaka",    COMP,   3700000, 53300, "2025-07-14", "2026-07-14", "LAPSED"),
+    ("LSM-20007", "kasun", COMP, 4200000, 64200, "2025-12-15", "2026-12-15", "ACTIVE"),
+    ("LSM-20011", "ajith", COMP, 3800000, 57500, "2026-04-01", "2027-04-01", "ACTIVE"),
+    ("LSM-20015", "nuwan", COMP, 4600000, 58900, "2026-06-20", "2027-06-20", "ACTIVE"),
+    ("LSM-20018", "rohan", COMP, 5200000, 71800, "2026-02-10", "2027-02-10", "ACTIVE"),
+    ("LSM-20022", "dhammika", COMP, 4900000, 47300, "2026-03-01", "2027-03-01", "ACTIVE"),
+    ("LSM-20024", "rasika", COMP, 3500000, 52400, "2026-05-15", "2027-05-15", "ACTIVE"),
+    ("LSM-20026", "chathura", COMP, 6100000, 83900, "2026-07-01", "2027-07-01", "ACTIVE"),
+    ("LSM-20027", "mahesh", COMP, 4400000, 61000, "2026-01-20", "2027-01-20", "ACTIVE"),
+    ("LSM-20030", "nimesha", COMP, 3900000, 55600, "2026-08-05", "2027-08-05", "ACTIVE"),
+    ("LSM-20041", "sanduni", COMP, 3600000, 49800, "2026-02-25", "2027-02-25", "ACTIVE"),
+    ("LSM-20033", "ruwan", COMP, 5600000, 76300, "2026-03-18", "2027-03-18", "ACTIVE"),
+    ("LSM-20035", "thilina", COMP, 4100000, 58200, "2026-05-02", "2027-05-02", "ACTIVE"),
+    ("LSM-20037", "prasanna", COMP, 7300000, 98400, "2026-06-11", "2027-06-11", "ACTIVE"),
+    ("LSM-20039", "charitha", COMP, 3300000, 47900, "2026-01-08", "2027-01-08", "ACTIVE"),
+    ("LSM-20043", "asanka", COMP, 4800000, 66100, "2026-09-01", "2027-09-01", "ACTIVE"),
+    ("LSM-20045", "nadeeka", COMP, 2900000, 42700, "2026-04-22", "2027-04-22", "ACTIVE"),
+    ("LSM-20048", "janaka", COMP, 3700000, 53300, "2025-07-14", "2026-07-14", "LAPSED"),
 ]
 # Fill the book to 35 life and 25 motor policies.
 _life_fill = ["hasitha", "ishani", "gayan", "sameera", "kumudini", "malini", "dinusha",
@@ -123,32 +123,32 @@ for i, cust in enumerate(["malini", "kavindu", "lakmal", "fathima"]):
 # Vehicles: one per motor policy. (reg_no, policy_no, make, model, year, chassis)
 # ---------------------------------------------------------------------------
 VEHICLES = [
-    ("WP CAB-4521", "LSM-20007", "Toyota",     "Aqua",        2017, "NHP10-6123451"),
-    ("WP CAR-6612", "LSM-20011", "Nissan",     "Sunny",       2015, "N17-0457712"),
-    ("SP KX-7788",  "LSM-20015", "Honda",      "Vezel",       2016, "RU3-1209934"),
-    ("WP KA-3344",  "LSM-20018", "Toyota",     "Axio",        2018, "NKE165-7712340"),
-    ("SP CBF-7120", "LSM-20022", "Toyota",     "Premio",      2017, "NZT260-3304512"),
-    ("WP CAS-2290", "LSM-20024", "Suzuki",     "Swift",       2019, "ZC83S-1102298"),
-    ("WP CBK-5507", "LSM-20026", "Honda",      "CR-V",        2020, "RW1-1004567"),
-    ("WP CAJ-8813", "LSM-20027", "Toyota",     "Vitz",        2016, "KSP130-2258817"),
-    ("WP CBD-4419", "LSM-20030", "Nissan",     "X-Trail",     2018, "HT32-1103390"),
-    ("CP PH-3310",  "LSM-20041", "Suzuki",     "Wagon R",     2019, "MH55S-2873310"),
-    ("WP CBN-1276", "LSM-20033", "Mitsubishi", "Outlander",   2019, "GG2W-0412276"),
-    ("SP CAD-6640", "LSM-20035", "Toyota",     "Corolla",     2017, "ZRE172-6640123"),
-    ("NW CBP-9081", "LSM-20037", "Toyota",     "Land Cruiser Prado", 2018, "TRJ150-0090811"),
-    ("CP KQ-5532",  "LSM-20039", "Honda",      "Fit",         2015, "GP5-3155320"),
-    ("SP CBA-2718", "LSM-20043", "Hyundai",    "Tucson",      2019, "TL-2718340"),
-    ("WP CAX-3905", "LSM-20045", "Perodua",    "Axia",        2018, "B200-3905661"),
-    ("WP CAD-1187", "LSM-20048", "Toyota",     "Yaris",       2016, "NSP152-1187009"),
-    ("WP KD-4410",  "LSM-20050", "Suzuki",     "Alto",        2014, "HA36S-4410022"),
-    ("CP CAE-7302", "LSM-20052", "Honda",      "Grace",       2016, "GM4-7302118"),
-    ("NW KN-6158",  "LSM-20054", "Toyota",     "Allion",      2015, "NZT260-6158044"),
-    ("WP CBG-8876", "LSM-20056", "Nissan",     "Leaf",        2017, "ZE0-8876213"),
+    ("WP CAB-4521", "LSM-20007", "Toyota", "Aqua", 2017, "NHP10-6123451"),
+    ("WP CAR-6612", "LSM-20011", "Nissan", "Sunny", 2015, "N17-0457712"),
+    ("SP KX-7788", "LSM-20015", "Honda", "Vezel", 2016, "RU3-1209934"),
+    ("WP KA-3344", "LSM-20018", "Toyota", "Axio", 2018, "NKE165-7712340"),
+    ("SP CBF-7120", "LSM-20022", "Toyota", "Premio", 2017, "NZT260-3304512"),
+    ("WP CAS-2290", "LSM-20024", "Suzuki", "Swift", 2019, "ZC83S-1102298"),
+    ("WP CBK-5507", "LSM-20026", "Honda", "CR-V", 2020, "RW1-1004567"),
+    ("WP CAJ-8813", "LSM-20027", "Toyota", "Vitz", 2016, "KSP130-2258817"),
+    ("WP CBD-4419", "LSM-20030", "Nissan", "X-Trail", 2018, "HT32-1103390"),
+    ("CP PH-3310", "LSM-20041", "Suzuki", "Wagon R", 2019, "MH55S-2873310"),
+    ("WP CBN-1276", "LSM-20033", "Mitsubishi", "Outlander", 2019, "GG2W-0412276"),
+    ("SP CAD-6640", "LSM-20035", "Toyota", "Corolla", 2017, "ZRE172-6640123"),
+    ("NW CBP-9081", "LSM-20037", "Toyota", "Land Cruiser Prado", 2018, "TRJ150-0090811"),
+    ("CP KQ-5532", "LSM-20039", "Honda", "Fit", 2015, "GP5-3155320"),
+    ("SP CBA-2718", "LSM-20043", "Hyundai", "Tucson", 2019, "TL-2718340"),
+    ("WP CAX-3905", "LSM-20045", "Perodua", "Axia", 2018, "B200-3905661"),
+    ("WP CAD-1187", "LSM-20048", "Toyota", "Yaris", 2016, "NSP152-1187009"),
+    ("WP KD-4410", "LSM-20050", "Suzuki", "Alto", 2014, "HA36S-4410022"),
+    ("CP CAE-7302", "LSM-20052", "Honda", "Grace", 2016, "GM4-7302118"),
+    ("NW KN-6158", "LSM-20054", "Toyota", "Allion", 2015, "NZT260-6158044"),
+    ("WP CBG-8876", "LSM-20056", "Nissan", "Leaf", 2017, "ZE0-8876213"),
 ]
 # Four more comprehensive policies, each with a car, bring motor to 25.
 for i, (cust, reg, make, model, year) in enumerate([
-        ("dinusha", "WP CAM-3021", "Kia", "Picanto", 2017), ("menaka", "EP CAH-1194", "Toyota", "Passo", 2016),
-        ("roshini", "NP CBE-7703", "Honda", "Insight", 2015), ("isuru", "WP CAQ-4482", "Suzuki", "Celerio", 2018)]):
+    ("dinusha", "WP CAM-3021", "Kia", "Picanto", 2017), ("menaka", "EP CAH-1194", "Toyota", "Passo", 2016),
+    ("roshini", "NP CBE-7703", "Honda", "Insight", 2015), ("isuru", "WP CAQ-4482", "Suzuki", "Celerio", 2018)]):
     no = f"LSM-{20060 + i * 2}"
     POLICIES.append((no, cust, COMP, 2800000 + i * 400000, 41000 + i * 3500, "2026-03-01", "2027-03-01", "ACTIVE"))
     VEHICLES.append((reg, no, make, model, year, f"CH{year}-{3021 + i * 1111}"))
@@ -158,15 +158,15 @@ for i, (cust, reg, make, model, year) in enumerate([
 # incident, type, status, amount). Statuses follow what the callers say.
 # ---------------------------------------------------------------------------
 CLAIMS = [
-    ("CLM-26-0001", "LSM-20033", "WP CBN-1276", "2026-02-14", "ACCIDENT", "PAID",      185000),
-    ("CLM-26-0002", "LSL-10072", None,          "2026-03-02", "HOSPITAL", "PAID",       96000),
-    ("CLM-26-0003", "LSM-20027", "WP CAJ-8813", "2026-06-19", "ACCIDENT", "PAID",      142500),  # CALL-025 overcharge complaint
+    ("CLM-26-0001", "LSM-20033", "WP CBN-1276", "2026-02-14", "ACCIDENT", "PAID", 185000),
+    ("CLM-26-0002", "LSL-10072", None, "2026-03-02", "HOSPITAL", "PAID", 96000),
+    ("CLM-26-0003", "LSM-20027", "WP CAJ-8813", "2026-06-19", "ACCIDENT", "PAID", 142500),  # CALL-025 overcharge complaint
     ("CLM-26-0004", "LSM-20011", "WP CAR-6612", "2026-10-12", "ACCIDENT", "ASSESSING", 210000),  # CALL-009 status
-    ("CLM-26-0005", "LSM-20039", "CP KQ-5532",  "2026-07-30", "ACCIDENT", "REJECTED",   64000),
-    ("CLM-26-0006", "LSM-20024", "WP CAS-2290", "2026-10-20", "ACCIDENT", "ASSESSING",  88000),  # CALL-024 assessor no-show
-    ("CLM-26-0007", "LSM-20018", "WP KA-3344",  "2026-09-08", "ACCIDENT", "APPROVED",  132000),  # CALL-014 awaiting payment
-    ("CLM-26-0008", "LSL-10045", None,          "2026-10-05", "HOSPITAL", "OPEN",       45000),
-    ("CLM-26-0009", "LSL-10080", None,          "2026-09-21", "HOSPITAL", "REJECTED",   78000),  # CALL-015 rejected
+    ("CLM-26-0005", "LSM-20039", "CP KQ-5532", "2026-07-30", "ACCIDENT", "REJECTED", 64000),
+    ("CLM-26-0006", "LSM-20024", "WP CAS-2290", "2026-10-20", "ACCIDENT", "ASSESSING", 88000),  # CALL-024 assessor no-show
+    ("CLM-26-0007", "LSM-20018", "WP KA-3344", "2026-09-08", "ACCIDENT", "APPROVED", 132000),  # CALL-014 awaiting payment
+    ("CLM-26-0008", "LSL-10045", None, "2026-10-05", "HOSPITAL", "OPEN", 45000),
+    ("CLM-26-0009", "LSL-10080", None, "2026-09-21", "HOSPITAL", "REJECTED", 78000),  # CALL-015 rejected
     ("CLM-26-0010", "LSM-20026", "WP CBK-5507", "2026-11-01", "ACCIDENT", "ASSESSING", 305000),  # CALL-016 new, assessing
 ]
 
@@ -216,11 +216,11 @@ ESTIMATES = [
     dict(id="E08", kind="clean", garage="Avissawella Auto Point", town="Avissawella",
          phone="036 222 1478", est_no="AAP/26/091", date="2026-10-26", reg="WP CAD-1187",
          items=[("Rear bumper", 1, 32500), ("Reverse sensor", 2, 7800),
-                ("Painting, rear bumper", 1, 18000), ("Labour", 1, 8500)]),   # policy LAPSED
+                ("Painting, rear bumper", 1, 18000), ("Labour", 1, 8500)]),  # policy LAPSED
     dict(id="E09", kind="clean", garage="Colombo City Motors", town="Colombo 10",
          phone="011 269 3302", est_no="CCM-55120", date="2026-10-26", reg="WP KM-5521",
          items=[("Side mirror, right", 1, 17500), ("Front door, right, panel beating", 1, 14000),
-                ("Painting, right front door", 1, 21000), ("Labour", 1, 6500)]),   # no policy
+                ("Painting, right front door", 1, 21000), ("Labour", 1, 6500)]),  # no policy
     dict(id="E10", kind="skewed_photo", garage="Kelaniya Auto Care", town="Kelaniya",
          phone="011 291 4456", est_no="KAC-2026-077", date="2026-10-30", reg="WP CBN-1276",
          items=[("Rear windscreen", 1, 64000), ("Rear wiper motor", 1, 18500),

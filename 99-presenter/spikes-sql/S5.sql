@@ -35,7 +35,8 @@
 -- If no rows: run STEP 1B. If an error says the view does not exist,
 --   copy the error into the chat.
 -- ---------------------------------------------------------------------
-select * from user_ords_schemas;
+select *
+from user_ords_schemas;
 
 
 -- ---------------------------------------------------------------------
@@ -43,8 +44,9 @@ select * from user_ords_schemas;
 -- Expected: "Statement processed." Then run STEP 1 again.
 -- ---------------------------------------------------------------------
 begin
-    ords.enable_schema( p_enabled => true );
-    commit;
+    ords.enable_schema
+( p_enabled => true );
+commit;
 end;
 /
 
@@ -58,7 +60,8 @@ end;
 -- Expected: "Statement processed."
 -- ---------------------------------------------------------------------
 begin
-    ords.define_service (
+    ords.define_service
+(
         p_module_name => 'spike',
         p_base_path   => 'spike/',
         p_pattern     => 'policies/:policy_no',
@@ -67,7 +70,7 @@ begin
         p_source      => 'select policy_no, holder_name, policy_type, status, premium_lkr, next_due_date
                             from spike_policies
                            where policy_no = :policy_no' );
-    commit;
+commit;
 end;
 /
 
