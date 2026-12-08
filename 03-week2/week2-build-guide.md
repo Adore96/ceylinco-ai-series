@@ -16,16 +16,16 @@ How to read each step:
 
 Times are minutes from the start of the session (0:00).
 
-| Block | Minutes | Clock | Steps |
-|---|---|---|---|
-| Recap of Week 1 | 10 | 0:00 to 0:10 | slides only |
-| Data model | 20 | 0:10 to 0:30 | 1, 2 |
-| Core app | 45 | 0:30 to 1:15 | 3, 4 |
-| Break | 15 | 1:15 to 1:30 | |
-| Case 1a: upload and AI extract | 35 | 1:30 to 2:05 | 5 to 8 |
-| Break | 10 | 2:05 to 2:15 | |
-| Case 1b: checks, approval, save as claim | 50 | 2:15 to 3:05 | 9 to 15 |
-| Q&A | 25 | 3:05 to 3:30 | step 16 if time is left over |
+| Block                                    | Minutes | Clock        | Steps                        |
+|------------------------------------------|---------|--------------|------------------------------|
+| Recap of Week 1                          | 10      | 0:00 to 0:10 | slides only                  |
+| Data model                               | 20      | 0:10 to 0:30 | 1, 2                         |
+| Core app                                 | 45      | 0:30 to 1:15 | 3, 4                         |
+| Break                                    | 15      | 1:15 to 1:30 |                              |
+| Case 1a: upload and AI extract           | 35      | 1:30 to 2:05 | 5 to 8                       |
+| Break                                    | 10      | 2:05 to 2:15 |                              |
+| Case 1b: checks, approval, save as claim | 50      | 2:15 to 3:05 | 9 to 15                      |
+| Q&A                                      | 25      | 3:05 to 3:30 | step 16 if time is left over |
 
 Page numbers in the finished app (rehearsal): 1 Home, 2 Customers, 3 Customer (form), 4 Policies, 5 Vehicles, 6 Claims, 7 Estimates, 8 Customer 360, 9 Customer (form for Customer 360), 10 Policy (form), 12 Task Details, 20 Upload Estimate, 30 My Reviews, 9999 Login.
 
@@ -37,9 +37,9 @@ The live build must create claims **CLM-26-0011, 0012 and 0013** in that order. 
 
 1. **Check the stage exports** in `apex/week2/` (stage-1 to stage-6, see `00-start-here/checkpoints.md`).
 2. **Rename the rehearsal app, do not delete it.** App Builder > "Lanka Shield Claims" > **Edit Application Definition** (top right) > Name `Lanka Shield Claims (rehearsal)`, Application Alias `LANKA-SHIELD-CLAIMS-REHEARSAL`. Apply Changes.
-   - Why keep: you can explore it after the session.
-   - Why rename the name **and** the alias: the live build creates a second app called "Lanka Shield Claims". Freeing the alias gives the new app the clean URL alias `lanka-shield-claims` (rehearsal).
-   - The old app breaks while the tables are dropped (step 4 below). It works again after step 1 recreates them.
+    - Why keep: you can explore it after the session.
+    - Why rename the name **and** the alias: the live build creates a second app called "Lanka Shield Claims". Freeing the alias gives the new app the clean URL alias `lanka-shield-claims` (rehearsal).
+    - The old app breaks while the tables are dropped (step 4 below). It works again after step 1 recreates them.
 3. **Close open tasks.** The Unified Task List shows every task in the workspace (env). Find them in SQL Commands:
 
    ```sql
@@ -50,8 +50,8 @@ The live build must create claims **CLM-26-0011, 0012 and 0013** in that order. 
 
    For each row with state ASSIGNED, run that app, open its task list, open the task and click Approve or Reject. On 30 Nov one old "Spike Review" task (Noob Dev Spikes app) was still ASSIGNED (rehearsal).
 4. **Run `01-shared/sql/99_drop_schema.sql`** (SQL Scripts). Expect "8 Table dropped." Why: `00_schema.sql` fails if the tables still exist.
-   - Other apps in the workspace that use these tables lose their rows too. On 30 Nov this was accepted (rehearsal).
-   - Do not run `00_schema.sql` yet. Step 1 runs it live.
+    - Other apps in the workspace that use these tables lose their rows too. On 30 Nov this was accepted (rehearsal).
+    - Do not run `00_schema.sql` yet. Step 1 runs it live.
 5. **Keep** the Generative AI Service `claude` and the Vector Provider `gemini_embed`. They are workspace settings.
 6. **Sign in** to the workspace in Chrome. When you first run the new app, it opens its own login page in a new tab. Sign in there too (env).
 7. **Check the outage notices** on the workspace home page (System Message). The service announces maintenance windows there.
@@ -65,21 +65,25 @@ The live build must create claims **CLM-26-0011, 0012 and 0013** in that order. 
 ### Step 1. Create the tables and the seed data (8 min, 0:10 to 0:18)
 
 **Clicks**
+
 1. SQL Workshop > **SQL Scripts** > **Create**.
 2. Paste `01-shared/sql/00_schema.sql`. Script Name `00_schema`. Click **Run**. On the "Run Script" page, click **Run** again.
 3. SQL Scripts > Create. Paste `03-week2/sql/01_seed_data.sql`. Script Name `week2_01_seed_data`. Run, then Run.
-   - Tip: a script saved in an earlier rehearsal stays in the SQL Scripts list. Click its Run icon instead of pasting again.
+    - Tip: a script saved in an earlier rehearsal stays in the SQL Scripts list. Click its Run icon instead of pasting again.
 
 **Say**
+
 - "APEX is SQL with a screen. Everything we build today sits on these eight tables."
 - "The seed data is generated from one spec file. The estimates you will see later come from the same file. That is why every reg number on paper exists in our tables."
 
 **Expect**
+
 - Schema: "16 Statements Processed, 16 Successful, 0 With Errors" (rehearsal).
 - Seed: "136 Statements Processed, 136 Successful, 0 With Errors" (rehearsal).
 - Rows: customers 40, policies 60 (35 life, 25 motor), vehicles 25, claims 10.
 
 **Fallback**
+
 - An error in `00_schema` that says the name is already used: the reset was skipped. Run `99_drop_schema.sql`, then both scripts again.
 - Any seed row fails: run `99_drop_schema.sql`, `00_schema.sql`, then `01_seed_data.sql` again. Do not fix rows by hand.
 
@@ -88,10 +92,12 @@ The live build must create claims **CLM-26-0011, 0012 and 0013** in that order. 
 ### Step 2. Tour the model (12 min, 0:18 to 0:30)
 
 **Clicks**
+
 1. SQL Workshop > **Object Browser** > Tables > **ESTIMATES**. The Columns tab shows the columns.
 2. Optional: SQL Workshop > Utilities > Quick SQL. Paste `01-shared/quick-sql.txt` below its dashed line. Click Generate SQL.
 
 **Say**
+
 - Walk the mind map slide: customer, policy, vehicle, claim, estimate.
 - On ESTIMATES: "`image` is a BLOB. `extracted_json` is the native JSON type: that is where the AI's answer goes. `check_results` is where SQL writes its verdict."
 - "`created_on` is DEFAULT ON NULL. An APEX form sends an explicit NULL for an empty item, and a plain DEFAULT does not fire for an explicit NULL."
@@ -107,20 +113,22 @@ The live build must create claims **CLM-26-0011, 0012 and 0013** in that order. 
 ### Step 3. Create the app with the wizard (20 min, 0:30 to 0:50)
 
 **Clicks**
+
 1. App Builder > **Create**. A quick Name box appears first. Click **Use Create App Wizard**.
 2. Name: `Lanka Shield Claims`.
 3. Click **Add Page**. The dialog can take **10 to 20 seconds** to show the page types. Wait for it.
 4. **Interactive Report**. Page Name `Customers`. Table or View: click the list icon, pick `CUSTOMERS`. Tick **Include Form**. Click **Add Page**.
 5. Add Page > Interactive Report. `Policies`, table `POLICIES`. Include Form off. Add Page.
-   - From the second report on, the dialog also offers **Drill Down Link**. Leave it closed.
+    - From the second report on, the dialog also offers **Drill Down Link**. Leave it closed.
 6. Add Page > Interactive Report. `Vehicles`, table `VEHICLES`. Add Page. (Type the table name in the list's search box if it is not visible.)
 7. Add Page > Interactive Report. `Claims`, table `CLAIMS`. Add Page.
 8. Add Page > Interactive Report. `Estimates`, table `ESTIMATES`. Add Page. Why: we look at what the AI read on this report.
 9. Add Page > **Master Detail**. Choose **Side by Side**. Page Name `Customer 360`. Table `CUSTOMERS`. Primary Display Column `FULL_NAME`. Secondary Display Column `NIC`. Detail Table `POLICIES`. Add Page.
-   - The wizard offers only Side by Side and Stacked here. The Detail Table list shows only tables with a foreign key to the master (`CALLS`, `POLICIES`). Up to four detail tables (rehearsal).
+    - The wizard offers only Side by Side and Stacked here. The Detail Table list shows only tables with a foreign key to the master (`CALLS`, `POLICIES`). Up to four detail tables (rehearsal).
 10. Click **Create Application**. It takes about 30 to 40 seconds.
 
 **Say**
+
 - "One wizard, seven pages, no code. Each page is a SQL query on our tables."
 - "Interactive Report: the user can filter, sort and download without us writing anything."
 - "Look at the Claims report: the wizard already shows the policy number and the reg number instead of the internal IDs. It read our foreign keys."
@@ -136,19 +144,20 @@ The live build must create claims **CLM-26-0011, 0012 and 0013** in that order. 
 Customer 360 (page 8) shows a customer list on the left and, for the chosen customer, a Customers region and a Policies region. Vehicles and claims are not direct children of CUSTOMERS, so we add two report regions.
 
 **Clicks**
+
 1. App Builder > the app > page **8 Customer 360**. In the Rendering tree, under Body, select **Policies**. It is a Classic Report with the server-side condition "Item is NOT NULL: `P8_CUSTOMER_ID`".
 2. Right-click **Policies** > **Duplicate**. Select the copy:
-   - Name `Vehicles`.
-   - Source > Type **SQL Query**. Open the Code Editor, select all, and paste:
+    - Name `Vehicles`.
+    - Source > Type **SQL Query**. Open the Code Editor, select all, and paste:
 
-     ```sql
-     select v.reg_no, v.make, v.model, p.policy_no, p.status
-       from vehicles v
-       join policies p on p.policy_id = v.policy_id
-      where p.customer_id = :P8_CUSTOMER_ID
-     ```
+      ```sql
+      select v.reg_no, v.make, v.model, p.policy_no, p.status
+        from vehicles v
+        join policies p on p.policy_id = v.policy_id
+       where p.customer_id = :P8_CUSTOMER_ID
+      ```
 
-   - Advanced > Static ID `vehicles`.
+    - Advanced > Static ID `vehicles`.
 3. Right-click **Vehicles** > **Duplicate**. Select the copy: Name `Claims`, Static ID `claims`, SQL Query:
 
    ```sql
@@ -162,6 +171,7 @@ Customer 360 (page 8) shows a customer list on the left and, for the chosen cust
 4. Click **Save**. Run the app (sign in on its login page). Open **Customer 360**, search `Kasun`, click **Kasun Ranasinghe**.
 
 **Say**
+
 - "Customer 360 is a few queries on one screen. You write these queries every day."
 - "Duplicate keeps the condition and the layout. We only changed the SQL."
 - "`:P8_CUSTOMER_ID` is a bind variable. Never string concatenation."
@@ -185,11 +195,12 @@ Spare 5 minutes (1:10 to 1:15): questions, or show the Interactive Report search
 **Clicks**: SQL Workshop > **SQL Commands**. Paste `03-week2/sql/02_extract_estimate.sql` (with the final `/`). Click **Run**.
 
 **Say**
+
 - "The AI reads. SQL decides. This procedure is the 'reads' part."
 - Point at three places in the code:
-  - `apex_ai.generate` with `p_attachments`: the image goes with the prompt.
-  - The prompt asks for JSON only. "We asked APEX to enforce a JSON schema. On our Claude service that failed every time, so we ask in the prompt and check with `IS JSON`."
-  - "Copy the total exactly as written. Do not add up the lines yourself." "Remember this line. It matters in an hour."
+    - `apex_ai.generate` with `p_attachments`: the image goes with the prompt.
+    - The prompt asks for JSON only. "We asked APEX to enforce a JSON schema. On our Claude service that failed every time, so we ask in the prompt and check with `IS JSON`."
+    - "Copy the total exactly as written. Do not add up the lines yourself." "Remember this line. It matters in an hour."
 
 **Expect**: "Procedure created." (rehearsal).
 
@@ -202,20 +213,22 @@ Spare 5 minutes (1:10 to 1:15): questions, or show the Interactive Report search
 The generated form failed to fill MIME_TYPE and FILE_NAME on insert (ORA-01400). We use the documented temporary-file pattern instead.
 
 **Clicks**
+
 1. App Builder > the app > **Create Page** > Component tab > **Blank Page** > Next.
 2. Page Number **`20`** (10 is already the Policy form). Name `Upload Estimate`. Leave Use Navigation on. **Create Page**.
 3. Rendering tree: right-click **Body** > **Create Region**. Name `Upload`.
 4. Right-click **Upload** > **Create Page Item**:
-   - Name `P20_FILE`. Type **File Upload**. Label `Estimate image`.
-   - Storage > Type: **Table APEX_APPLICATION_TEMP_FILES** (already the default).
-   - Storage > Purge File at: **End of Request**.
-   - File Types: `image/*`.
-   - Validation > **Value Required**: On.
+    - Name `P20_FILE`. Type **File Upload**. Label `Estimate image`.
+    - Storage > Type: **Table APEX_APPLICATION_TEMP_FILES** (already the default).
+    - Storage > Purge File at: **End of Request**.
+    - File Types: `image/*`.
+    - Validation > **Value Required**: On.
 5. Right-click **Upload** > Create Page Item. Name `P20_ESTIMATE_ID`. Type **Hidden**.
 6. Right-click **Upload** > **Create Button**. Button Name `UPLOAD`. Label `Upload and read`.
 7. **Save**.
 
 **Say**
+
 - "A File Upload item puts the file in a temporary table, `APEX_APPLICATION_TEMP_FILES`. The item's value is the key of that row. Our process copies the row into our own table."
 - "End of Request: APEX deletes the temporary file when this page submit ends. We have copied it by then."
 - "Value Required: no file, no AI call."
@@ -229,6 +242,7 @@ The generated form failed to fill MIME_TYPE and FILE_NAME on insert (ORA-01400).
 ### Step 7. Add the save and read processes (8 min, 1:49 to 1:57)
 
 **Clicks**
+
 1. Page Designer > **Processing** tab (third icon above the tree). Right-click **Processing** > **Create Process**.
 2. Name `Save estimate`. Type **Execute Code**. Open the PL/SQL Code editor and paste:
 
@@ -272,6 +286,7 @@ The generated form failed to fill MIME_TYPE and FILE_NAME on insert (ORA-01400).
 5. **Save**.
 
 **Say**
+
 - "Two processes, in order, on one button. First save the file. Then call the same procedure we compiled in SQL Commands. The page is a thin screen over database code."
 
 **Expect**: Processing > Processes shows Save estimate, then Read, check and claim (rehearsal).
@@ -283,6 +298,7 @@ The generated form failed to fill MIME_TYPE and FILE_NAME on insert (ORA-01400).
 ### Step 8. Upload E01 and look at the JSON (8 min, 1:57 to 2:05)
 
 **Clicks**
+
 1. App tab: open **Upload Estimate** from the side menu. (Reload the app tab first if the menu entry is missing.)
 2. Choose `03-week2/estimates/E01.jpg`. Click **Upload and read once**, then wait. The AI call takes a few seconds and the page reloads by itself. Do not click again.
 3. Builder tab > SQL Commands:
@@ -295,15 +311,18 @@ The generated form failed to fill MIME_TYPE and FILE_NAME on insert (ORA-01400).
    ```
 
 **Say**
+
 - "Garage, reg number, six line items, total. Read from a picture in a few seconds."
 - "The model also gives itself a score: 0.97. Hold that thought."
 - "Order by `created_on`, not by ID. On this cloud service identity values are not in insert order."
 
 **Expect**
+
 - "Estimate N saved." Latest estimate: E01.jpg, DULANJANA AUTO WORKS, model score .97, review status empty (rehearsal).
 - JSON: reg_no "WP CAB-4521", vehicle "Toyota Aqua", 6 line items, total_lkr 139200, confidence 0.97 (rehearsal). The model copies the garage name as printed, in capitals.
 
 **Fallback**
+
 - The upload fails: run the data reset (`00-start-here/checkpoints.md`), import stage-4, upload again.
 - The AI service is down: fill the row from the truth file, then carry on:
 
@@ -332,6 +351,7 @@ The generated form failed to fill MIME_TYPE and FILE_NAME on insert (ORA-01400).
 **Clicks**: SQL Commands. Paste `03-week2/sql/03_check_estimate.sql`. Run. Paste `03-week2/sql/04_create_claim.sql`. Run.
 
 **Say**
+
 - "Trust the checks, not the model's opinion of itself."
 - The four checks in the header of `03`: required fields; line items add up (`JSON_TABLE` + `SUM`); vehicle on an ACTIVE motor policy (reg compared without spaces or hyphens); model score at least 0.80. "Any one failure sends it to a person."
 - `04`: "Only AUTO_OK or APPROVED estimates become claims. Anything else raises an error. No page can skip the review."
@@ -366,6 +386,7 @@ select file_name, review_status, json_serialize( check_results pretty ) as check
 **Expect**: output `CLM-26-0011`. Then AUTO_OK with `{"required_fields":true, "items_add_up":true, "active_motor_policy":true, "model_confident":true}` (rehearsal).
 
 **Fallback**
+
 - "exact fetch returns more than requested number of rows": E01 was uploaded twice. Run the data reset, upload E01 on the page, repeat this step.
 
 ### Step 11. Let the page check and claim (4 min, 2:24 to 2:28)
@@ -399,29 +420,30 @@ Click the **Validate** icon (tick in a circle): "Validation successful". OK. **S
 Create it before "Send to review": a Human Task - Create process needs a Task Definition to exist (docs).
 
 **Clicks**
+
 1. App home > **Shared Components** > Workflows and Automations > **Task Definitions** > **Create**.
 2. The Create Task Definition dialog: Name `Estimate Review`. Type **Approval Task**. Subject `Review estimate &FILE_NAME. from &GARAGE_NAME.` Priority 3-Medium. **Potential Owner** and **Business Admin**: your APEX user name (as shown top right of the app, in capitals). **Create**.
 3. On the edit page:
-   - **Initiator Can Complete**: On. Why: on stage you upload and you approve. In production turn it off.
-   - Actions Source: **Table**. Table Name `ESTIMATES`. Actions Table Primary Key Column `ESTIMATE_ID`.
-   - **Apply Changes**.
+    - **Initiator Can Complete**: On. Why: on stage you upload and you approve. In production turn it off.
+    - Actions Source: **Table**. Table Name `ESTIMATES`. Actions Table Primary Key Column `ESTIMATE_ID`.
+    - **Apply Changes**.
 4. Open Estimate Review again. Click **Create Task Details Page**. A box asks to use the next free page number: **OK**. (It became page 12.)
 5. Open Estimate Review again. Actions > **Add Action**:
-   - Name `Approved`. Type Execute Code. On Event **Complete**. Outcome **Approved**. Code:
+    - Name `Approved`. Type Execute Code. On Event **Complete**. Outcome **Approved**. Code:
 
-     ```sql
-     declare
-         l_claim claims.claim_no%type;
-     begin
-         update estimates
-            set review_status = 'APPROVED', reviewer = v('APP_USER')
-          where estimate_id = :ESTIMATE_ID;
-         -- WHY after the update: create_claim accepts only AUTO_OK or APPROVED.
-         l_claim := create_claim( :ESTIMATE_ID );
-     end;
-     ```
+      ```sql
+      declare
+          l_claim claims.claim_no%type;
+      begin
+          update estimates
+             set review_status = 'APPROVED', reviewer = v('APP_USER')
+           where estimate_id = :ESTIMATE_ID;
+          -- WHY after the update: create_claim accepts only AUTO_OK or APPROVED.
+          l_claim := create_claim( :ESTIMATE_ID );
+      end;
+      ```
 
-   - **Create**.
+    - **Create**.
 6. Add Action again: Name `Rejected`. On Event Complete. Outcome **Rejected**. Code:
 
    ```sql
@@ -433,6 +455,7 @@ Create it before "Send to review": a Human Task - Create process needs a Task De
    **Create**.
 
 **Say**
+
 - "A Task Definition is an approval built into APEX: who may approve, what they see, and what happens on Approve or Reject."
 - "`:ESTIMATE_ID` is a column of the Actions Source table, used as a bind variable."
 
@@ -445,6 +468,7 @@ Create it before "Send to review": a Human Task - Create process needs a Task De
 ### Step 13. Add "Send to review" (5 min, 2:40 to 2:45)
 
 **Clicks**
+
 1. Page 20 (the **Edit Page 20** button at the top right of any builder page) > Processing > right-click **Processing** > **Create Process**.
 2. Name `Send to review`. Type **Human Task - Create**.
 3. Human Task > Definition **Estimate Review**. **Details Primary Key Item** `P20_ESTIMATE_ID`.
@@ -467,6 +491,7 @@ Create it before "Send to review": a Human Task - Create process needs a Task De
 ### Step 14. Inbox, then demo E02 and E03 (12 min, 2:45 to 2:57)
 
 **Clicks**
+
 1. App home > **Create Page** > Component tab > scroll down > **Unified Task List** > Next. Page Number `30`. Name `My Reviews`. Report Context **My Tasks** (default). **Create Page**.
 2. App tab: reload, open Upload Estimate. Upload `E02.jpg`, click Upload and read **once**, wait.
 3. Upload `E03.jpg`. Upload and read once, wait.
@@ -474,11 +499,13 @@ Create it before "Send to review": a Human Task - Create process needs a Task De
 5. Open **Claims**, then **Customer 360** > Kasun Ranasinghe.
 
 **Say**
+
 - E03 is the story: "The model was 0.93 sure. The handwritten total says 145,000. The lines add up to 118,500. The model copied the paper correctly, because we told it to. One SQL `SUM` sent it to a person."
 - "The model's score was between 0.93 and 0.97 on every image, including two that must never become claims. Only SQL against our own tables can know that a policy has lapsed."
 - "The claim takes the written total, 145,000, because the reviewer approved the paper as it is."
 
 **Expect** (rehearsal)
+
 - E02: Galle Motor Engineers, .97, AUTO_OK, all checks true, **CLM-26-0012**.
 - E03: HILL CAPITAL AUTO CARE, .93, NEEDS_REVIEW, `"items_add_up":false`, no claim.
 - My Reviews: one task "Review estimate E03.jpg from HILL CAPITAL AUTO CARE", Assigned. Approve: "Task approved"; the list becomes empty.
@@ -487,6 +514,7 @@ Create it before "Send to review": a Human Task - Create process needs a Task De
 - Customer 360, Kasun Ranasinghe: Claims shows CLM-26-0011.
 
 **Fallback**
+
 - Clicked Upload and read twice: if the second click hits an empty form, Value Required stops it ("Estimate image must have some value."). Nothing is saved twice (rehearsal).
 - Wrong claim number: run the data reset and redo E01 (upload, then step 10), E02, E03.
 - No task appears: check Send to review (When Button Pressed UPLOAD, Rows returned query). Do not create tasks from SQL: task APIs fail in SQL Workshop (env S4). Import stage-6, delete the E03 row (`delete from estimates where file_name = 'E03.jpg' and claim_id is null; commit;`), upload E03 again.
@@ -498,6 +526,7 @@ Create it before "Send to review": a Human Task - Create process needs a Task De
 **Clicks**: Estimates report. Show the three rows with status, score and claim.
 
 **Say**: the three anchors.
+
 1. "The AI reads. SQL decides."
 2. "Trust the checks, not the model's opinion of itself."
 3. "Only checked data becomes a claim."
@@ -515,14 +544,15 @@ The room changes the data spec. We render a new estimate image, upload it and wa
 **Rule**: add a new estimate **E13**. Never edit E01 to E12: the renderer overwrites their committed images and truth files.
 
 **Clicks (presenter laptop, PowerShell)**
+
 1. Open `99-presenter/data-generators/spec.py`. Copy the E02 dict at the end of `ESTIMATES`. Change `id="E02"` to `id="E13"`. Remove `claim="CLM-26-0012"`.
 2. The room chooses **one** change that a check can see:
 
-   | Change in the E13 dict | Check that reacts | Expected status |
-   |---|---|---|
-   | `reg="WP CAD-1187"` | active_motor_policy (policy LAPSED, like E08) | NEEDS_REVIEW |
-   | `reg="WP KM-5521"` | active_motor_policy (not insured, like E09) | NEEDS_REVIEW |
-   | `kind="handwritten_total", written_total=150000` | items_add_up | NEEDS_REVIEW |
+   | Change in the E13 dict                           | Check that reacts                                  | Expected status    |
+   |--------------------------------------------------|----------------------------------------------------|--------------------|
+   | `reg="WP CAD-1187"`                              | active_motor_policy (policy LAPSED, like E08)      | NEEDS_REVIEW       |
+   | `reg="WP KM-5521"`                               | active_motor_policy (not insured, like E09)        | NEEDS_REVIEW       |
+   | `kind="handwritten_total", written_total=150000` | items_add_up                                       | NEEDS_REVIEW       |
    | a line price, for example `("Labour", 1, 99000)` | none: a clean estimate prints the sum of its lines | AUTO_OK, new claim |
 
    The last row is a good trap: "Changing a price is not fraud the checks can see. The paper still adds up."

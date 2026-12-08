@@ -1,17 +1,24 @@
-<section id="production"><div class="head"><p class="eyebrow">Honest scope</p><h2>Before this goes to production</h2></div>
-<div class="cards">
-<div class="card"><h3>Image checks first</h3><p class="txt">File type, size and quality before the AI call. Catch a duplicate upload: same garage, estimate number and reg.</p></div>
-<div class="card"><h3>Separation of duties</h3><p class="txt">Initiator Can Complete off. Nobody approves their own upload.</p></div>
-<div class="card"><h3>A sequence for claim numbers</h3><p class="txt">MAX + 1 keeps our demo series. It is not safe when many estimates arrive at once.</p></div>
-<div class="card hot"><h3>The provider’s data terms</h3><p class="txt">The image leaves the database. Check the terms. Send only what the task needs.</p></div>
-</div>
-<p class="foot">Noob Dev for Ceylinco · Week 2 · Case 1b</p>
-<aside>TIME: 3 min. Checkpoint 3:02 -&gt; 3:05. END OF BLOCK at 3:05.
-- Image checks: on stage the model read a skewed photo and a stamped page perfectly, so we skipped clean-up. Production still checks inputs. create_claim protects one estimate row; uploading the same file twice makes two rows and two claims (00-start-here/apex-faq.md).
-- Separation of duties: Initiator Can Complete is off by default. We turned it on only because the presenter both uploads and approves (docs &quot;Creating a Task Definition&quot;, APEX 26.2).
-- Sequence: create_claim uses MAX + 1 so the demo continues CLM-26-0011 onwards, which Week 3 callers quote. Use a sequence in production.
-- Data terms: APEX_AI.GENERATE sends the prompt and the image to the provider behind the claude service (Anthropic). Our estimates are synthetic.
-- More production topics (logging, cost, keys, Autonomous Database) come in the Week 3 production block.
-UNVERIFIED (say only if asked): that an AI failure mid-submit rolls back the new estimate row in every case; not yet tested.
-TRANSITION: &quot;Your questions.&quot;</aside>
+<section id="production">
+    <div class="head"><p class="eyebrow">Honest scope</p>
+        <h2>Before this goes to production</h2></div>
+    <div class="cards">
+        <div class="card"><h3>Image checks first</h3>
+            <p class="txt">File type, size and quality before the AI call. Catch a duplicate upload: same garage, estimate number and reg.</p></div>
+        <div class="card"><h3>Separation of duties</h3>
+            <p class="txt">Initiator Can Complete off. Nobody approves their own upload.</p></div>
+        <div class="card"><h3>A sequence for claim numbers</h3>
+            <p class="txt">MAX + 1 keeps our demo series. It is not safe when many estimates arrive at once.</p></div>
+        <div class="card hot"><h3>The provider’s data terms</h3>
+            <p class="txt">The image leaves the database. Check the terms. Send only what the task needs.</p></div>
+    </div>
+    <p class="foot">Noob Dev for Ceylinco · Week 2 · Case 1b</p>
+    <aside>TIME: 3 min. Checkpoint 3:02 -&gt; 3:05. END OF BLOCK at 3:05.
+        - Image checks: on stage the model read a skewed photo and a stamped page perfectly, so we skipped clean-up. Production still checks inputs. create_claim protects one estimate row; uploading the same file twice makes two rows and two claims (00-start-here/apex-faq.md).
+        - Separation of duties: Initiator Can Complete is off by default. We turned it on only because the presenter both uploads and approves (docs &quot;Creating a Task Definition&quot;, APEX 26.2).
+        - Sequence: create_claim uses MAX + 1 so the demo continues CLM-26-0011 onwards, which Week 3 callers quote. Use a sequence in production.
+        - Data terms: APEX_AI.GENERATE sends the prompt and the image to the provider behind the claude service (Anthropic). Our estimates are synthetic.
+        - More production topics (logging, cost, keys, Autonomous Database) come in the Week 3 production block.
+        UNVERIFIED (say only if asked): that an AI failure mid-submit rolls back the new estimate row in every case; not yet tested.
+        TRANSITION: &quot;Your questions.&quot;
+    </aside>
 </section>

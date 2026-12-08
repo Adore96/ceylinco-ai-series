@@ -37,7 +37,8 @@
 --   IS JSON condition, JSON data type, JSON_VALUE, Oracle AI Database 26ai
 --   JSON Developer's Guide.
 -- =====================================================================
-create or replace procedure extract_estimate ( p_estimate_id in number )
+create
+or replace procedure extract_estimate ( p_estimate_id in number )
 is
     c_prompt constant varchar2(4000) :=
         'You read documents sent to an insurance company. Look at the attached image. '
@@ -55,18 +56,23 @@ is
      || 'confidence = how sure you are that every field is read correctly. '
      || 'If the document is not a vehicle repair estimate, set document_type to "OTHER".';
 
-    l_image     blob;
-    l_mime      varchar2(100);
-    l_file      varchar2(255);
-    l_reply     clob;
-    l_ok        number;
+    l_image
+blob;
+    l_mime
+varchar2(100);
+    l_file
+varchar2(255);
+    l_reply
+clob;
+    l_ok
+number;
 begin
-    select image, mime_type, file_name
-      into l_image, l_mime, l_file
-      from estimates
-     where estimate_id = p_estimate_id;
+select image, mime_type, file_name
+into l_image, l_mime, l_file
+from estimates
+where estimate_id = p_estimate_id;
 
-    for attempt in 1 .. 2 loop
+for attempt in 1 .. 2 loop
         l_reply := apex_ai.generate (
             p_service_static_id => 'claude',
             p_prompt            => c_prompt,
@@ -78,27 +84,32 @@ begin
 
         -- WHY trim to the outer braces: a polite model may still wrap the
         -- JSON in a sentence or a code fence. The check below still decides.
-        l_reply := regexp_substr( l_reply, '\{.*\}', 1, 1, 'n' );
+        l_reply
+:= regexp_substr( l_reply, '\{.*\}', 1, 1, 'n' );
 
-        select case when l_reply is json then 1 else 0 end into l_ok from dual;
-        exit when l_ok = 1;
-    end loop;
+select case when l_reply is json then 1 else 0 end
+into l_ok
+from dual;
+exit
+when l_ok = 1;
+end loop;
 
-    if l_ok = 1 then
-        update estimates
-           set extracted_json = l_reply,
-               model_score    = least( greatest( nvl( json_value( l_reply, '$.confidence' returning number ), 0 ), 0 ), 1 ),
-               garage_name    = substr( json_value( l_reply, '$.garage_name' ), 1, 100 ),
-               check_results  = null,
-               review_status  = null
-         where estimate_id = p_estimate_id;
-    else
-        update estimates
-           set extracted_json = null,
-               model_score    = 0,
-               check_results  = json_object( 'error' value 'The model reply was not JSON after 2 tries' ),
-               review_status  = 'NEEDS_REVIEW'
-         where estimate_id = p_estimate_id;
-    end if;
+    if
+l_ok = 1 then
+update estimates
+set extracted_json = l_reply,
+    model_score    = least(greatest(nvl(json_value(l_reply, '$.confidence' returning number), 0), 0), 1),
+    garage_name    = substr(json_value(l_reply, '$.garage_name'), 1, 100),
+    check_results  = null,
+    review_status  = null
+where estimate_id = p_estimate_id;
+else
+update estimates
+set extracted_json = null,
+    model_score    = 0,
+    check_results  = json_object('error' value 'The model reply was not JSON after 2 tries'),
+    review_status  = 'NEEDS_REVIEW'
+where estimate_id = p_estimate_id;
+end if;
 end extract_estimate;
 /

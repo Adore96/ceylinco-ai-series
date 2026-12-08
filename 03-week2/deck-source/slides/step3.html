@@ -1,42 +1,62 @@
-<section id="step3"><div class="head"><p class="eyebrow">Step 3 · Live · 20 minutes</p><h2>One wizard, seven pages, no code</h2></div>
-<div class="row" style="gap:36px">
-<div class="col" style="flex:1.1">
-<table style="font-size:24px">
-<tr><th style="width:52%">Page</th><th>Type</th></tr>
-<tr><td>Customers</td><td>Interactive Report + form</td></tr>
-<tr><td>Policies, Vehicles, Claims, Estimates</td><td>Interactive Report</td></tr>
-<tr><td>Customer 360</td><td>Master Detail, Side by Side</td></tr>
-</table>
-<p class="anchor" style="font-size:34px">Each page is a SQL query on our tables.</p>
-</div>
-<div class="col" style="flex:1">
-<div class="clicks"><h3>Clicks</h3><ol>
-<li>App Builder › Create › Use Create App Wizard</li>
-<li>Name: Lanka Shield Claims</li>
-<li>Add Page, six times (wait 10 to 20 s)</li>
-<li>Create Application (30 to 40 s)</li>
-</ol></div>
-<div class="expect"><h3>Expect</h3><p>Pages 1 to 10, Customer 360 is page 8</p></div>
-</div></div>
-<p class="foot">Noob Dev for Ceylinco · Week 2 · Core app · Build reference p. 7</p>
-<aside>TIME: 19.5 min (live). Checkpoint 0:30.5 -&gt; 0:50. Build guide step 3.
-CLICKS (full):
-1. App Builder &gt; Create. A quick Name box appears first. Click Use Create App Wizard.
-2. Name: Lanka Shield Claims.
-3. Click Add Page. The dialog can take 10 to 20 seconds to show the page types. Wait for it.
-4. Interactive Report. Page Name Customers. Table or View: list icon, pick CUSTOMERS. Tick Include Form. Add Page.
-5. Add Page &gt; Interactive Report. Policies, table POLICIES. Include Form off. Add Page. (From the second report on, the dialog also offers Drill Down Link. Leave it closed.)
-6. Interactive Report: Vehicles, table VEHICLES. (Type the table name in the list&#x27;s search box if it is not visible.)
-7. Interactive Report: Claims, table CLAIMS.
-8. Interactive Report: Estimates, table ESTIMATES. Why: we look at what the AI read on this report.
-9. Add Page &gt; Master Detail. Choose Side by Side. Page Name Customer 360. Table CUSTOMERS. Primary Display Column FULL_NAME. Secondary Display Column NIC. Detail Table POLICIES. Add Page. (Only Side by Side and Stacked are offered. The Detail Table list shows only tables with a foreign key to the master: CALLS, POLICIES. Up to four detail tables.)
-10. Create Application. About 30 to 40 seconds.
-SAY:
-- &quot;One wizard, seven pages, no code. Each page is a SQL query on our tables.&quot;
-- &quot;Interactive Report: the user can filter, sort and download without us writing anything.&quot;
-- &quot;Look at the Claims report: the wizard already shows the policy number and the reg number instead of the internal IDs. It read our foreign keys.&quot;
-EXPECT (rehearsal): pages 1 Home, 2 Customers, 3 Customer, 4 Policies, 5 Vehicles, 6 Claims, 7 Estimates, 8 Customer 360, 9 Customer, 10 Policy, 9999 Login Page.
-FALLBACK: import stage-1 (00-start-here/checkpoints.md).
-SOURCE: rehearsal 30 Nov; docs &quot;Understanding Page Types, Features, and Settings&quot; (APEX 26.2).
-TRANSITION: &quot;Customer 360 shows policies. A claims officer also wants vehicles and claims.&quot;</aside>
+<section id="step3">
+    <div class="head"><p class="eyebrow">Step 3 · Live · 20 minutes</p>
+        <h2>One wizard, seven pages, no code</h2></div>
+    <div class="row" style="gap:36px">
+        <div class="col" style="flex:1.1">
+            <table style="font-size:24px">
+                <tr>
+                    <th style="width:52%">Page</th>
+                    <th>Type</th>
+                </tr>
+                <tr>
+                    <td>Customers</td>
+                    <td>Interactive Report + form</td>
+                </tr>
+                <tr>
+                    <td>Policies, Vehicles, Claims, Estimates</td>
+                    <td>Interactive Report</td>
+                </tr>
+                <tr>
+                    <td>Customer 360</td>
+                    <td>Master Detail, Side by Side</td>
+                </tr>
+            </table>
+            <p class="anchor" style="font-size:34px">Each page is a SQL query on our tables.</p>
+        </div>
+        <div class="col" style="flex:1">
+            <div class="clicks"><h3>Clicks</h3>
+                <ol>
+                    <li>App Builder › Create › Use Create App Wizard</li>
+                    <li>Name: Lanka Shield Claims</li>
+                    <li>Add Page, six times (wait 10 to 20 s)</li>
+                    <li>Create Application (30 to 40 s)</li>
+                </ol>
+            </div>
+            <div class="expect"><h3>Expect</h3>
+                <p>Pages 1 to 10, Customer 360 is page 8</p></div>
+        </div>
+    </div>
+    <p class="foot">Noob Dev for Ceylinco · Week 2 · Core app · Build reference p. 7</p>
+    <aside>TIME: 19.5 min (live). Checkpoint 0:30.5 -&gt; 0:50. Build guide step 3.
+        CLICKS (full):
+        1. App Builder &gt; Create. A quick Name box appears first. Click Use Create App Wizard.
+        2. Name: Lanka Shield Claims.
+        3. Click Add Page. The dialog can take 10 to 20 seconds to show the page types. Wait for it.
+        4. Interactive Report. Page Name Customers. Table or View: list icon, pick CUSTOMERS. Tick Include Form. Add Page.
+        5. Add Page &gt; Interactive Report. Policies, table POLICIES. Include Form off. Add Page. (From the second report on, the dialog also offers Drill Down Link. Leave it closed.)
+        6. Interactive Report: Vehicles, table VEHICLES. (Type the table name in the list&#x27;s search box if it is not visible.)
+        7. Interactive Report: Claims, table CLAIMS.
+        8. Interactive Report: Estimates, table ESTIMATES. Why: we look at what the AI read on this report.
+        9. Add Page &gt; Master Detail. Choose Side by Side. Page Name Customer 360. Table CUSTOMERS. Primary Display Column FULL_NAME. Secondary Display Column NIC. Detail Table POLICIES. Add Page. (Only Side by Side and Stacked are offered. The Detail Table list shows only tables with a foreign
+        key to the master: CALLS, POLICIES. Up to four detail tables.)
+        10. Create Application. About 30 to 40 seconds.
+        SAY:
+        - &quot;One wizard, seven pages, no code. Each page is a SQL query on our tables.&quot;
+        - &quot;Interactive Report: the user can filter, sort and download without us writing anything.&quot;
+        - &quot;Look at the Claims report: the wizard already shows the policy number and the reg number instead of the internal IDs. It read our foreign keys.&quot;
+        EXPECT (rehearsal): pages 1 Home, 2 Customers, 3 Customer, 4 Policies, 5 Vehicles, 6 Claims, 7 Estimates, 8 Customer 360, 9 Customer, 10 Policy, 9999 Login Page.
+        FALLBACK: import stage-1 (00-start-here/checkpoints.md).
+        SOURCE: rehearsal 30 Nov; docs &quot;Understanding Page Types, Features, and Settings&quot; (APEX 26.2).
+        TRANSITION: &quot;Customer 360 shows policies. A claims officer also wants vehicles and claims.&quot;
+    </aside>
 </section>

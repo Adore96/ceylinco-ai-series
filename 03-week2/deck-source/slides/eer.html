@@ -1,16 +1,23 @@
-<section id="eer"><div class="head"><p class="eyebrow">01-shared/sql/00_schema.sql · Week 2 tables lit</p><h2>Three tables lit, on the shared core</h2></div>
-<div class="row" style="align-items:flex-start;gap:40px">
-<img src="../../99-presenter/diagrams/eer-week2.png" alt="Entity relationship diagram with the Week 2 tables highlighted: customers, policies, vehicles, estimates, claims" style="width:1290px;height:620px;flex:none">
-<div class="col" style="gap:20px;flex:none;width:334px">
-<div class="card" style="padding:20px 24px;gap:6px"><h3 style="font-size:28px">Core</h3><p class="txt" style="font-size:24px">Customers, policies, vehicles.</p></div>
-<div class="card" style="padding:20px 24px;gap:6px;border-color:#C2410C;background:#FCE7DA"><h3 style="font-size:28px">Case 1</h3><p class="txt" style="font-size:24px">Estimates in, claims out.</p></div>
-<div class="card" style="padding:20px 24px;gap:6px"><h3 style="font-size:28px">1 to 1</h3><p class="txt" style="font-size:24px">A claim keeps its estimate. The estimate knows its claim.</p></div>
-</div></div>
-<p class="foot">Noob Dev for Ceylinco · Week 2 · Data model</p>
-<aside>TIME: 4 min. Checkpoint 0:22 -&gt; 0:26.
-- Read it like any ER diagram: 1 and N mark the ends of each foreign key.
-- VEHICLES hangs off POLICIES, not CUSTOMERS. Remember this: it is why the Customer 360 wizard cannot add vehicles by itself (step 4).
-- CLAIMS and ESTIMATES point at each other: CLAIMS.estimate_id and ESTIMATES.claim_id.
-- The JSON columns on ESTIMATES are where the AI output lands, so normal SQL can check it.
-TRANSITION: &quot;Let&#x27;s look at ESTIMATES in the database itself.&quot;</aside>
+<section id="eer">
+    <div class="head"><p class="eyebrow">01-shared/sql/00_schema.sql · Week 2 tables lit</p>
+        <h2>Three tables lit, on the shared core</h2></div>
+    <div class="row" style="align-items:flex-start;gap:40px">
+        <img alt="Entity relationship diagram with the Week 2 tables highlighted: customers, policies, vehicles, estimates, claims" src="../../99-presenter/diagrams/eer-week2.png" style="width:1290px;height:620px;flex:none">
+        <div class="col" style="gap:20px;flex:none;width:334px">
+            <div class="card" style="padding:20px 24px;gap:6px"><h3 style="font-size:28px">Core</h3>
+                <p class="txt" style="font-size:24px">Customers, policies, vehicles.</p></div>
+            <div class="card" style="padding:20px 24px;gap:6px;border-color:#C2410C;background:#FCE7DA"><h3 style="font-size:28px">Case 1</h3>
+                <p class="txt" style="font-size:24px">Estimates in, claims out.</p></div>
+            <div class="card" style="padding:20px 24px;gap:6px"><h3 style="font-size:28px">1 to 1</h3>
+                <p class="txt" style="font-size:24px">A claim keeps its estimate. The estimate knows its claim.</p></div>
+        </div>
+    </div>
+    <p class="foot">Noob Dev for Ceylinco · Week 2 · Data model</p>
+    <aside>TIME: 4 min. Checkpoint 0:22 -&gt; 0:26.
+        - Read it like any ER diagram: 1 and N mark the ends of each foreign key.
+        - VEHICLES hangs off POLICIES, not CUSTOMERS. Remember this: it is why the Customer 360 wizard cannot add vehicles by itself (step 4).
+        - CLAIMS and ESTIMATES point at each other: CLAIMS.estimate_id and ESTIMATES.claim_id.
+        - The JSON columns on ESTIMATES are where the AI output lands, so normal SQL can check it.
+        TRANSITION: &quot;Let&#x27;s look at ESTIMATES in the database itself.&quot;
+    </aside>
 </section>

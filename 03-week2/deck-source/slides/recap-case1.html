@@ -1,9 +1,41 @@
-<section id="recap-case1"><div class="head"><p class="eyebrow">Week 1 recap · Case 1</p><h2>From an estimate photo to a claim</h2></div>
-<div class="cards4"><div class="step"><p class="num">1</p><p class="what">Upload the estimate</p><p class="tag">File Upload item</p><p class="wk">Steps 6, 7</p></div><div class="step"><p class="num">2</p><p class="what">AI reads it into JSON</p><p class="tag">APEX_AI.GENERATE + image</p><p class="wk">Steps 5, 8</p></div><div class="step"><p class="num">3</p><p class="what">Good enough?</p><p class="tag">Four SQL checks</p><p class="wk">Steps 9 to 11</p></div><div class="step"><p class="num">4</p><p class="what">Person reviews if not</p><p class="tag">Task Definition + task list</p><p class="wk">Steps 12 to 14</p></div><div class="step"><p class="num">5</p><p class="what">Save as a claim</p><p class="tag">PL/SQL inserts into CLAIMS</p><p class="wk">Steps 9 to 12</p></div><div class="step"><p class="num">6</p><p class="what">See the whole customer</p><p class="tag">Customer 360</p><p class="wk">Steps 3, 4</p></div><div class="step dim"><p class="num">–</p><p class="what">Clean up the image</p><p class="tag">Not needed on stage</p><p class="wk">Production slide</p></div></div>
-<p class="foot">Noob Dev for Ceylinco · Week 2 · Recap</p>
-<aside>TIME: 2.5 min. Checkpoint 0:06.5 -&gt; 0:09.
-- Last week this was a plan. Today every box becomes a working feature.
-- The &quot;Steps&quot; numbers match the build guide and the build reference PDF.
-- Image clean-up: our tests read a skewed phone photo (E10) and a stamped page (E11) perfectly (03-week2/week2-extraction-results.md). Production still adds image checks; see the production slide at the end.
-TRANSITION: &quot;What you take home today.&quot;</aside>
+<section id="recap-case1">
+    <div class="head"><p class="eyebrow">Week 1 recap · Case 1</p>
+        <h2>From an estimate photo to a claim</h2></div>
+    <div class="cards4">
+        <div class="step"><p class="num">1</p>
+            <p class="what">Upload the estimate</p>
+            <p class="tag">File Upload item</p>
+            <p class="wk">Steps 6, 7</p></div>
+        <div class="step"><p class="num">2</p>
+            <p class="what">AI reads it into JSON</p>
+            <p class="tag">APEX_AI.GENERATE + image</p>
+            <p class="wk">Steps 5, 8</p></div>
+        <div class="step"><p class="num">3</p>
+            <p class="what">Good enough?</p>
+            <p class="tag">Four SQL checks</p>
+            <p class="wk">Steps 9 to 11</p></div>
+        <div class="step"><p class="num">4</p>
+            <p class="what">Person reviews if not</p>
+            <p class="tag">Task Definition + task list</p>
+            <p class="wk">Steps 12 to 14</p></div>
+        <div class="step"><p class="num">5</p>
+            <p class="what">Save as a claim</p>
+            <p class="tag">PL/SQL inserts into CLAIMS</p>
+            <p class="wk">Steps 9 to 12</p></div>
+        <div class="step"><p class="num">6</p>
+            <p class="what">See the whole customer</p>
+            <p class="tag">Customer 360</p>
+            <p class="wk">Steps 3, 4</p></div>
+        <div class="step dim"><p class="num">–</p>
+            <p class="what">Clean up the image</p>
+            <p class="tag">Not needed on stage</p>
+            <p class="wk">Production slide</p></div>
+    </div>
+    <p class="foot">Noob Dev for Ceylinco · Week 2 · Recap</p>
+    <aside>TIME: 2.5 min. Checkpoint 0:06.5 -&gt; 0:09.
+        - Last week this was a plan. Today every box becomes a working feature.
+        - The &quot;Steps&quot; numbers match the build guide and the build reference PDF.
+        - Image clean-up: our tests read a skewed phone photo (E10) and a stamped page (E11) perfectly (03-week2/week2-extraction-results.md). Production still adds image checks; see the production slide at the end.
+        TRANSITION: &quot;What you take home today.&quot;
+    </aside>
 </section>

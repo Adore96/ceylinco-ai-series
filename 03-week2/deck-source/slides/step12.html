@@ -1,34 +1,45 @@
-<section id="step12"><div class="head"><p class="eyebrow">Step 12 · Live · 12 minutes</p><h2>An approval, built into APEX</h2></div>
-<div class="cards3">
-<div class="card"><h3>Who approves</h3><p class="txt">Potential Owner and Business Admin: your APEX user. Initiator Can Complete: On, for the stage only.</p></div>
-<div class="card"><h3>What they see</h3><p class="txt">Actions Source: table ESTIMATES. A Task Details page (page 12).</p></div>
-<div class="card hot"><h3>What happens</h3><p class="txt">Approved: set APPROVED, then create_claim. Rejected: set REJECTED.</p></div>
-</div>
-<div class="row" style="gap:36px">
-<div class="clicks" style="flex:1.3"><h3>Clicks</h3><ol>
-<li>Shared Components › Task Definitions › Create</li>
-<li>Estimate Review · Approval Task · subject, owners</li>
-<li>Actions Source: Table ESTIMATES · Create Task Details Page</li>
-<li>Add Action: Approved, then Rejected (On Event: Complete)</li>
-</ol></div>
-<div class="expect" style="flex:1"><h3>Expect</h3><p>Actions: Approved (10), Rejected (20)</p><p>Static ID estimate-review</p></div>
-</div>
-<p class="foot">Noob Dev for Ceylinco · Week 2 · Case 1b · Build reference p. 37</p>
-<aside>TIME: 12 min (live). Checkpoint 2:28 -&gt; 2:40. Build guide step 12.
-WHY FIRST: create it before &quot;Send to review&quot;. A Human Task - Create process needs a Task Definition to exist (docs).
-CLICKS (full):
-1. App home &gt; Shared Components &gt; Workflows and Automations &gt; Task Definitions &gt; Create.
-2. Name Estimate Review. Type Approval Task. Subject: Review estimate &amp;FILE_NAME. from &amp;GARAGE_NAME. Priority 3-Medium. Potential Owner and Business Admin: your APEX user name (top right of the app, in capitals). Create.
-3. Edit page: Initiator Can Complete On (on stage you upload and you approve; in production turn it off). Actions Source: Table. Table Name ESTIMATES. Actions Table Primary Key Column ESTIMATE_ID. Apply Changes.
-4. Open Estimate Review again. Create Task Details Page. A box asks to use the next free page number: OK (it became page 12).
-5. Open Estimate Review again. Actions &gt; Add Action: Name Approved. Type Execute Code. On Event Complete. Outcome Approved. Code: update estimates set review_status = &#x27;APPROVED&#x27;, reviewer = v(&#x27;APP_USER&#x27;) where estimate_id = :ESTIMATE_ID; then l_claim := create_claim( :ESTIMATE_ID ); (full block in the build guide). Create.
-6. Add Action: Name Rejected. On Event Complete. Outcome Rejected. Code: update estimates set review_status = &#x27;REJECTED&#x27;, reviewer = v(&#x27;APP_USER&#x27;) where estimate_id = :ESTIMATE_ID; Create.
-SAY:
-- &quot;A Task Definition is an approval built into APEX: who may approve, what they see, and what happens on Approve or Reject.&quot;
-- &quot;:ESTIMATE_ID is a column of the Actions Source table, used as a bind variable.&quot;
-- Why the update comes before create_claim: create_claim accepts only AUTO_OK or APPROVED.
-EXPECT (rehearsal): Actions grid &quot;On Event: Complete&quot;: Approved (seq 10), Rejected (seq 20). Static ID estimate-review (locked). Participants: Potential Owner and Business Administrator.
-FALLBACK: import stage-6, then skip to step 14 (demo).
-SOURCE: rehearsal; docs &quot;Creating a Task Definition&quot;, APEX App Builder User&#x27;s Guide 26.2.
-TRANSITION: &quot;Now the page must create a task when a check fails.&quot;</aside>
+<section id="step12">
+    <div class="head"><p class="eyebrow">Step 12 · Live · 12 minutes</p>
+        <h2>An approval, built into APEX</h2></div>
+    <div class="cards3">
+        <div class="card"><h3>Who approves</h3>
+            <p class="txt">Potential Owner and Business Admin: your APEX user. Initiator Can Complete: On, for the stage only.</p></div>
+        <div class="card"><h3>What they see</h3>
+            <p class="txt">Actions Source: table ESTIMATES. A Task Details page (page 12).</p></div>
+        <div class="card hot"><h3>What happens</h3>
+            <p class="txt">Approved: set APPROVED, then create_claim. Rejected: set REJECTED.</p></div>
+    </div>
+    <div class="row" style="gap:36px">
+        <div class="clicks" style="flex:1.3"><h3>Clicks</h3>
+            <ol>
+                <li>Shared Components › Task Definitions › Create</li>
+                <li>Estimate Review · Approval Task · subject, owners</li>
+                <li>Actions Source: Table ESTIMATES · Create Task Details Page</li>
+                <li>Add Action: Approved, then Rejected (On Event: Complete)</li>
+            </ol>
+        </div>
+        <div class="expect" style="flex:1"><h3>Expect</h3>
+            <p>Actions: Approved (10), Rejected (20)</p>
+            <p>Static ID estimate-review</p></div>
+    </div>
+    <p class="foot">Noob Dev for Ceylinco · Week 2 · Case 1b · Build reference p. 37</p>
+    <aside>TIME: 12 min (live). Checkpoint 2:28 -&gt; 2:40. Build guide step 12.
+        WHY FIRST: create it before &quot;Send to review&quot;. A Human Task - Create process needs a Task Definition to exist (docs).
+        CLICKS (full):
+        1. App home &gt; Shared Components &gt; Workflows and Automations &gt; Task Definitions &gt; Create.
+        2. Name Estimate Review. Type Approval Task. Subject: Review estimate &amp;FILE_NAME. from &amp;GARAGE_NAME. Priority 3-Medium. Potential Owner and Business Admin: your APEX user name (top right of the app, in capitals). Create.
+        3. Edit page: Initiator Can Complete On (on stage you upload and you approve; in production turn it off). Actions Source: Table. Table Name ESTIMATES. Actions Table Primary Key Column ESTIMATE_ID. Apply Changes.
+        4. Open Estimate Review again. Create Task Details Page. A box asks to use the next free page number: OK (it became page 12).
+        5. Open Estimate Review again. Actions &gt; Add Action: Name Approved. Type Execute Code. On Event Complete. Outcome Approved. Code: update estimates set review_status = &#x27;APPROVED&#x27;, reviewer = v(&#x27;APP_USER&#x27;) where estimate_id = :ESTIMATE_ID; then l_claim := create_claim(
+        :ESTIMATE_ID ); (full block in the build guide). Create.
+        6. Add Action: Name Rejected. On Event Complete. Outcome Rejected. Code: update estimates set review_status = &#x27;REJECTED&#x27;, reviewer = v(&#x27;APP_USER&#x27;) where estimate_id = :ESTIMATE_ID; Create.
+        SAY:
+        - &quot;A Task Definition is an approval built into APEX: who may approve, what they see, and what happens on Approve or Reject.&quot;
+        - &quot;:ESTIMATE_ID is a column of the Actions Source table, used as a bind variable.&quot;
+        - Why the update comes before create_claim: create_claim accepts only AUTO_OK or APPROVED.
+        EXPECT (rehearsal): Actions grid &quot;On Event: Complete&quot;: Approved (seq 10), Rejected (seq 20). Static ID estimate-review (locked). Participants: Potential Owner and Business Administrator.
+        FALLBACK: import stage-6, then skip to step 14 (demo).
+        SOURCE: rehearsal; docs &quot;Creating a Task Definition&quot;, APEX App Builder User&#x27;s Guide 26.2.
+        TRANSITION: &quot;Now the page must create a task when a check fails.&quot;
+    </aside>
 </section>
