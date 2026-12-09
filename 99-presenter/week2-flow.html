@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 2 Flow</title>
+<style>
+:root {
+    --bg: #ffffff; --ink: #24262b; --muted: #62666e; --line: #e3e4e8; --soft: #f6f6f8;
+    --accent: #ef6a1b; --accent-soft: #fff0e6;
+    --ai: #534ab7; --ai-soft: #eeedfe;
+    --sql: #0f6e56; --sql-soft: #e1f5ee;
+    --person: #854f0b; --person-soft: #faeeda;
+    --ok: #3b6d11; --ok-soft: #eaf3de;
+    --bad: #a32d2d; --bad-soft: #fcebeb;
+    --gray: #5f5e5a; --gray-soft: #f1efe8;
+    color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #17181b; --ink: #ececef; --muted: #a3a6ae; --line: #2f3137; --soft: #1f2024;
+        --accent: #ff8a3d; --accent-soft: #3a2416;
+        --ai: #cecbf6; --ai-soft: #2a2650;
+        --sql: #9fe1cb; --sql-soft: #0d3a2f;
+        --person: #fac775; --person-soft: #3d2a0c;
+        --ok: #c0dd97; --ok-soft: #23360f;
+        --bad: #f7c1c1; --bad-soft: #4a1b1b;
+        --gray: #d3d1c7; --gray-soft: #2c2c2a;
+        color-scheme: dark;
+    }
+}
+:root[data-theme="dark"] {
+    --bg: #17181b; --ink: #ececef; --muted: #a3a6ae; --line: #2f3137; --soft: #1f2024;
+    --accent: #ff8a3d; --accent-soft: #3a2416;
+    --ai: #cecbf6; --ai-soft: #2a2650;
+    --sql: #9fe1cb; --sql-soft: #0d3a2f;
+    --person: #fac775; --person-soft: #3d2a0c;
+    --ok: #c0dd97; --ok-soft: #23360f;
+    --bad: #f7c1c1; --bad-soft: #4a1b1b;
+    --gray: #d3d1c7; --gray-soft: #2c2c2a;
+    color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+       font: 400 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 40px 16px 80px; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.1; margin: 0 0 8px; letter-spacing: -.02em; }
+h2 { font-size: 1.3rem; margin: 56px 0 6px; padding-top: 14px; border-top: 2px solid var(--ink); }
+.sub { color: var(--muted); margin: 0 0 18px; }
+.brand { color: var(--muted); font-weight: 500; margin-bottom: 18px; }
+.brand b { color: var(--accent); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em;
+       background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+
+.anchor { margin: 22px 0 0; padding: 18px 20px; border-left: 6px solid var(--accent);
+          background: var(--accent-soft); font-size: clamp(1.1rem, 3vw, 1.4rem); font-weight: 600; }
+.anchor span { display: block; font-size: .8rem; font-weight: 500; color: var(--muted); margin-top: 4px; }
+.say { margin: 14px 0 0; font-weight: 600; }
+.say::before { content: "Say: "; color: var(--accent); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 14px 0 0; font-size: .85rem; color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* flow */
+.flow { display: grid; gap: 0; margin-top: 18px; }
+.step { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: var(--soft); }
+.step .tag { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.step h3 { margin: 2px 0 4px; font-size: 1.05rem; }
+.step p { margin: 0; color: var(--muted); font-size: .92rem; }
+.ai { background: var(--ai-soft); border-color: var(--ai); } .ai .tag { color: var(--ai); }
+.sql { background: var(--sql-soft); border-color: var(--sql); } .sql .tag { color: var(--sql); }
+.person { background: var(--person-soft); border-color: var(--person); } .person .tag { color: var(--person); }
+.neutral .tag { color: var(--gray); }
+.down { height: 28px; display: flex; justify-content: center; }
+.down::before { content: ""; width: 2px; background: var(--muted); height: 100%; }
+.down.arrow { position: relative; }
+.down.arrow::after { content: ""; position: absolute; bottom: 0; border: 6px solid transparent;
+                     border-top-color: var(--muted); transform: translateY(6px); }
+.process { border: 2px dashed var(--line); border-radius: 14px; padding: 14px; }
+.process > .label { font-size: .8rem; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+.inner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: stretch; }
+.inner .step { position: relative; }
+@media (min-width: 700px) {
+    .inner .step:not(:last-child)::after { content: "→"; position: absolute; right: -11px; top: 50%;
+        transform: translateY(-50%); color: var(--muted); font-weight: 700; }
+}
+.branch { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 0; }
+.col { display: flex; flex-direction: column; }
+.pill { display: inline-block; font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.rev { background: var(--person-soft); color: var(--person); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+.pill.gray { background: var(--gray-soft); color: var(--gray); }
+.claim { margin-top: 0; border: 2px solid var(--sql); background: var(--sql-soft); border-radius: 10px;
+         padding: 14px 16px; text-align: center; }
+.claim h3 { margin: 0; font-size: 1.1rem; }
+.claim p { margin: 2px 0 0; color: var(--muted); font-size: .9rem; }
+.decide { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.decide .step { text-align: center; }
+.stop { border-style: dashed; }
+
+/* checks */
+.checks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+.check { border: 1px solid var(--sql); border-top-width: 5px; border-radius: 10px; padding: 14px; background: var(--sql-soft); }
+.check .n { font-size: 1.8rem; font-weight: 800; color: var(--sql); line-height: 1; }
+.check code { display: inline-block; margin: 8px 0 6px; }
+.check p { margin: 0; font-size: .92rem; }
+.note { margin-top: 12px; color: var(--muted); font-size: .92rem; }
+
+/* estimates */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.card .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.card .id { font-size: 1.5rem; font-weight: 800; }
+.card .why { font-size: .92rem; }
+.card .fails { font-size: .82rem; color: var(--muted); }
+.card .act { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line); font-weight: 700; font-size: .92rem; }
+.card.good .act { color: var(--ok); }
+.card.approve { border-color: var(--person); border-width: 2px; }
+.card.approve .act { color: var(--person); }
+.card.reject .act { color: var(--bad); }
+.score { margin-top: 16px; padding: 14px 16px; border-radius: 10px; background: var(--ai-soft); border: 1px solid var(--ai); }
+.bar { position: relative; height: 26px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); margin: 10px 0 4px; overflow: hidden; }
+.bar .band { position: absolute; top: 0; bottom: 0; left: 93%; width: 4%; background: var(--ai); }
+.bar .cut { position: absolute; top: 0; bottom: 0; left: 80%; width: 2px; background: var(--accent); }
+.ticks { display: flex; justify-content: space-between; font-size: .75rem; color: var(--muted); }
+
+/* order */
+.order { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 12px; }
+.order li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; }
+.order .num { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+              font-weight: 800; background: var(--accent); color: #fff; }
+.order .body { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.order .body b { display: block; margin-bottom: 4px; }
+.seq { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+.seq .chip { font-weight: 700; border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; background: var(--soft); }
+.seq .to { color: var(--muted); }
+.warn { border-color: var(--bad) !important; background: var(--bad-soft); }
+.small { font-size: .88rem; color: var(--muted); margin: 6px 0 0; }
+.unv { font-size: .82rem; color: var(--muted); margin-top: 6px; }
+.unv b { color: var(--bad); display: inline; }
+footer { margin-top: 48px; color: var(--muted); font-size: .85rem; }
+
+@media (max-width: 760px) {
+    .inner, .checks, .cards { grid-template-columns: 1fr; }
+    .checks { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+    .branch, .checks { grid-template-columns: 1fr; }
+}
+@media print {
+    h2 { break-before: auto; }
+    .card, .check, .step, .order li { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<div class="brand"><b>Noob Dev</b> · Week 2 · Case 1 · presenter page</div>
+<h1>What happens after you upload an estimate</h1>
+<p class="sub">Keep this open during Case 1. Full clicks are in <code>03-week2/week2-build-guide.md</code>.</p>
+
+<div class="anchor">The AI reads. SQL decides. A person signs off when SQL says no.<span>The one line for the whole case</span></div>
+
+<!-- ============ FLOW ============ -->
+<h2>One click on "Upload and read" (page 20)</h2>
+<p class="sub">Three processes run in order on the <code>UPLOAD</code> button. Nothing else to click until a review is needed.</p>
+<div class="legend">
+    <span><i style="background:var(--ai)"></i>AI</span>
+    <span><i style="background:var(--sql)"></i>SQL in the database</span>
+    <span><i style="background:var(--person)"></i>A person</span>
+    <span><i style="background:var(--gray)"></i>APEX page</span>
+</div>
+
+<div class="flow">
+    <div class="step neutral">
+        <div class="tag">Process 1 · Save estimate</div>
+        <h3>The image becomes a row</h3>
+        <p>Copied from <code>APEX_APPLICATION_TEMP_FILES</code> into a new <code>ESTIMATES</code> row.</p>
+    </div>
+    <div class="down arrow"></div>
+
+    <div class="process">
+        <p class="label">Process 2 · Read, check and claim</p>
+        <div class="inner">
+            <div class="step ai">
+                <div class="tag">AI reads</div>
+                <h3><code>extract_estimate</code></h3>
+                <p>Image to JSON: garage, reg no, line items, total. Plus <code>model_score</code>.</p>
+            </div>
+            <div class="step sql">
+                <div class="tag">SQL decides</div>
+                <h3><code>check_estimate</code></h3>
+                <p>Four checks write <code>check_results</code> and set <code>review_status</code>.</p>
+            </div>
+            <div class="step sql">
+                <div class="tag">Only if AUTO_OK</div>
+                <h3><code>create_claim</code></h3>
+                <p>The claim is made at once. No person needed.</p>
+            </div>
+        </div>
+    </div>
+    <div class="down"></div>
+
+    <div class="branch">
+        <div class="col">
+            <div class="step sql" style="text-align:center">
+                <span class="pill ok">AUTO_OK</span>
+                <h3>All four checks pass</h3>
+                <p>E01, E02. The claim already exists.</p>
+            </div>
+            <div class="down arrow" style="flex:1"></div>
+        </div>
+        <div class="col">
+            <div class="step person" style="text-align:center">
+                <span class="pill rev">NEEDS_REVIEW</span>
+                <h3>Process 3 · Send to review</h3>
+                <p>Any check fails. An "Estimate Review" task is created.</p>
+            </div>
+            <div class="down arrow"></div>
+            <div class="step person" style="text-align:center">
+                <div class="tag">Page 30 · My Reviews</div>
+                <h3>A person opens the task</h3>
+            </div>
+            <div class="down arrow"></div>
+            <div class="decide">
+                <div class="step person">
+                    <span class="pill rev">APPROVED</span>
+                    <h3>Approve</h3>
+                    <p>Claim uses the written total.</p>
+                </div>
+                <div class="step neutral stop">
+                    <span class="pill bad">REJECTED</span>
+                    <h3>Reject</h3>
+                    <p>No claim. Stops here.</p>
+                </div>
+            </div>
+            <div class="decide"><div class="down arrow"></div><div></div></div>
+        </div>
+    </div>
+
+    <div class="claim">
+        <h3>Claim CLM-26-0011 onward</h3>
+        <p>Seen in Claims, Customer 360, and by Week 3 callers</p>
+    </div>
+</div>
+<p class="say">"Read, check, and only then claim. In that order, every time."</p>
+
+<!-- ============ CHECKS ============ -->
+<h2>The four checks</h2>
+<p class="sub">Any one false sends the estimate to a person. Each is a query you could write without AI.</p>
+<div class="checks">
+    <div class="check"><div class="n">1</div><code>required_fields</code>
+        <p>Is it a garage estimate with reg no, garage, total and at least one line?</p></div>
+    <div class="check"><div class="n">2</div><code>items_add_up</code>
+        <p>Does the <b>SUM</b> of line amounts equal the written total?</p></div>
+    <div class="check"><div class="n">3</div><code>active_motor_policy</code>
+        <p>Is the reg no on an <b>ACTIVE</b> motor policy in our tables?</p></div>
+    <div class="check"><div class="n">4</div><code>model_confident</code>
+        <p>Is the model's own score at least <b>0.80</b>? Only one vote of four.</p></div>
+</div>
+<p class="say">"Trust the checks, not the model's opinion of itself."</p>
+
+<!-- ============ ESTIMATES ============ -->
+<h2>Which estimate shows what</h2>
+<p class="sub">All images are in <code>03-week2/estimates/</code>. Results from <code>03-week2/week2-extraction-results.md</code> (12 of 12 as expected).</p>
+<div class="cards">
+    <div class="card good">
+        <div class="top"><span class="id">E01</span><span class="pill ok">AUTO_OK</span></div>
+        <div class="why">Clean estimate</div>
+        <div class="fails">No check fails</div>
+        <div class="act">Claim CLM-26-0011</div>
+    </div>
+    <div class="card good">
+        <div class="top"><span class="id">E02</span><span class="pill ok">AUTO_OK</span></div>
+        <div class="why">Clean estimate</div>
+        <div class="fails">No check fails</div>
+        <div class="act">Claim CLM-26-0012</div>
+    </div>
+    <div class="card approve">
+        <div class="top"><span class="id">E03</span><span class="pill rev">NEEDS_REVIEW</span></div>
+        <div class="why">Handwritten total 145,000. Lines add up to 118,500.</div>
+        <div class="fails">Fails: <code>items_add_up</code></div>
+        <div class="act">Approve → CLM-26-0013</div>
+    </div>
+    <div class="card reject">
+        <div class="top"><span class="id">E08</span><span class="pill rev">NEEDS_REVIEW</span></div>
+        <div class="why">The vehicle's policy is LAPSED.</div>
+        <div class="fails">Fails: <code>active_motor_policy</code></div>
+        <div class="act">Reject</div>
+    </div>
+    <div class="card reject">
+        <div class="top"><span class="id">E09</span><span class="pill rev">NEEDS_REVIEW</span></div>
+        <div class="why">The vehicle is not insured with us.</div>
+        <div class="fails">Fails: <code>active_motor_policy</code></div>
+        <div class="act">Reject</div>
+    </div>
+    <div class="card reject">
+        <div class="top"><span class="id">E12</span><span class="pill rev">NEEDS_REVIEW</span></div>
+        <div class="why">A fuel bill, not an estimate. No reg no.</div>
+        <div class="fails">Fails: <code>required_fields</code>, <code>active_motor_policy</code></div>
+        <div class="act">Reject</div>
+    </div>
+</div>
+
+<div class="score">
+    <b>The model was sure about all of them.</b>
+    <div class="bar" role="img" aria-label="Model scores from 0.93 to 0.97, above the 0.80 cut-off">
+        <div class="cut"></div><div class="band"></div>
+    </div>
+    <div class="ticks"><span>0</span><span style="margin-left:auto;margin-right:12%;color:var(--accent)">0.80 cut-off</span><span>1.0</span></div>
+    <p class="small">Every score was 0.93 to 0.97, including E08 and E09. Only SQL against our own tables can see a lapsed policy.</p>
+</div>
+
+<!-- ============ ORDER ============ -->
+<h2>Order on the day</h2>
+<p class="sub">Do not change it. Week 3 callers ask about CLM-26-0011 to 0013 (<code>01-shared/reference-ids.md</code>).</p>
+<ol class="order">
+    <li><span class="num">1</span>
+        <div class="body"><b>The three that Week 3 needs</b>
+            <div class="seq"><span class="chip">E01</span><span class="to">→</span><span class="chip">E02</span><span class="to">→</span><span class="chip">E03</span><span class="to">→</span><span class="pill rev">Approve E03</span></div>
+            <p class="small">Gives CLM-26-0011, 0012, 0013 in that order.</p>
+        </div></li>
+    <li><span class="num">2</span>
+        <div class="body"><b>Extra review demos, only after step 1</b>
+            <div class="seq"><span class="chip">E08</span><span class="chip">E09</span><span class="chip">E12</span><span class="to">→</span><span class="pill bad">Always Reject</span></div>
+            <p class="small"><b style="display:inline">E08:</b> approving makes CLM-26-0014 on a lapsed policy. That is the wrong lesson.</p>
+            <p class="small"><b style="display:inline">E09, E12:</b> <code>create_claim</code> looks up the vehicle by reg no. E09's vehicle is not in our tables; E12 has no reg no. The lookup finds no row, so the Approved action fails.</p>
+            <p class="unv"><b style="display:inline">UNVERIFIED:</b> how the task drawer shows that error. Not rehearsed.</p>
+        </div></li>
+    <li><span class="num">3</span>
+        <div class="body warn"><b>Never upload E01 twice without the data reset</b>
+            <p class="small" style="color:var(--ink)">A second row takes the next claim number and shifts every number after it.</p>
+        </div></li>
+</ol>
+<p class="say">"Only checked data becomes a claim."</p>
+
+<footer>Source: <code>99-presenter/week2-flow.md</code>, <code>03-week2/week2-build-guide.md</code>, <code>03-week2/week2-extraction-results.md</code>. Synthetic data only: Lanka Shield Assurance.</footer>
+</main>
+</body>
+</html>
