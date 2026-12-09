@@ -6,7 +6,7 @@ Deck: `03-week2/week2-deck.pptx` (PowerPoint, editable). Source: `03-week2/deck-
 python 99-presenter/deck-tools/build_deck.py --source 03-week2/deck-source --out 03-week2/week2-deck.pptx --fonts "$env:LOCALAPPDATA\Microsoft\Windows\Fonts"
 ```
 
-Session: Wednesday 2 December 2026, 210 minutes. 43 slides. Full speaker notes (clicks, what to say, expected result, fallback, timing checkpoint, transition) are in each slide's notes.
+Session: Wednesday 9 December 2026, 210 minutes. 43 slides. Full speaker notes (clicks, what to say, expected result, fallback, timing checkpoint, transition) are in each slide's notes.
 
 Sources: `03-week2/week2-build-guide.md` (the rehearsed 16-step script; the deck follows its clock), `00-start-here/plan.html`, `03-week2/week2-extraction-results.md`, `00-start-here/apex-faq.md` (Week 2), `00-start-here/checkpoints.md`, `03-week2/week2-build-reference.pdf`, `03-week2/sql/02` to
 `04`, `01-shared/reference-ids.md`, `01-shared/calls/transcripts.json`. All data synthetic (Lanka Shield Assurance).
