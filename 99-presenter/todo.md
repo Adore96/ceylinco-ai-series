@@ -20,7 +20,7 @@ Week 1 has already run. Tick what was done and move anything left over into Week
 
 ---
 
-## Week 2: 2 December
+## Week 2: 9 December
 
 ### Rehearsal, Mon 30 Nov (full build)
 
@@ -68,7 +68,7 @@ Follow `03-week2/week2-build-guide.md` from step 1 and export after each stage (
 
 ---
 
-## Week 3: 9 December (headline items; details go in a Week 3 build guide)
+## Week 3: 16 December (headline items; details go in a Week 3 build guide)
 
 ### Content to build
 
