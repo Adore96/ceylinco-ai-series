@@ -1,6 +1,6 @@
 # Week 2: core app and garage estimate AI
 
-Wednesday 8 December 2026. We build the Customer 360 app, then read garage estimates with AI.
+Wednesday 9 December 2026. We build the Customer 360 app, then read garage estimates with AI.
 
 > **The AI reads. SQL decides. A person signs off when SQL says no.**
 
