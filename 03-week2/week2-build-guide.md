@@ -1,6 +1,6 @@
 # Week 2 build guide: Case 1, garage estimate document AI
 
-Presenter script for Wednesday 2 December 2026. Use it in rehearsal and on the day.
+Presenter script for Wednesday 9 December 2026. Use it in rehearsal and on the day.
 
 > **The AI reads. SQL decides. A person signs off when SQL says no.**
 
