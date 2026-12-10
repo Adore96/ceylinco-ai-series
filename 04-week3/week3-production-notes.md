@@ -80,7 +80,7 @@ Prices checked on **11 December 2026**:
 
 | Item                              | Price                                 | Source |
 |-----------------------------------|---------------------------------------|--------|
-| Claude Sonnet 5.5 (the model shown on our `claude` service) | USD 2 per million input tokens, USD 10 per million output tokens | Anthropic model pricing table, cached 3 Nov 2026 |
+| Claude Sonnet 5.5 (UNVERIFIED: that our `claude` service uses it; check Workspace Utilities > Generative AI Services > claude. On Claude Opus 5.5, USD 4 / USD 20, the cost per call doubles) | USD 2 per million input tokens, USD 10 per million output tokens | Anthropic model pricing table, cached 3 Nov 2026 |
 | Gemini `gemini-embedding-001`     | USD 0.15 per million input tokens     | Google Developers Blog, Gemini Embedding GA announcement |
 | USD to LKR                        | about 332.9 (CBSL indicative, 10 Dec 2026) | anybanq.lk and lankadispatch.com, quoting CBSL |
 

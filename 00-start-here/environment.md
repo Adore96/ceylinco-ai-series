@@ -130,7 +130,7 @@ APEX is now **26.2.2**. The whole of `03-week2/week2-build-guide.md` (steps 1 to
 
 All twelve scripts in `04-week3/sql/` ran live. Results: `04-week3/week3-results.md`. The pages (40 Calls, 41 Call, 42 Ask the Knowledge Base) and the AI Agent "Call Centre Assistant" were built and saved, but not run: the app needs its own sign-in.
 
-- **No temperature**: the model behind the `claude` service rejects `p_temperature` (HTTP 400 "`temperature` is deprecated for this model"). Leave it out of `APEX_AI.GENERATE` and leave the agent's Temperature field empty. The builder footer shows the service model as `claude-sonnet-5-5`.
+- **No temperature**: the model behind the `claude` service rejects `p_temperature` (HTTP 400 "`temperature` is deprecated for this model"). Leave it out of `APEX_AI.GENERATE` and leave the agent's Temperature field empty. UNVERIFIED: which model the `claude` service uses. The builder footer shows `claude-sonnet-5-5`, but that may be the APEX Assistant's model. Check Workspace Utilities > Generative AI Services > claude.
 - **The AI does not repeat itself**: the same 30 calls, run twice, changed status on 10 calls. Never let a test pass on one run. The SQL rules carry the safety.
 - **SQL Commands runs only the first statement** of what you paste. Files with two or more statements (a package spec and body, two functions) go into SQL Scripts.
 - **SQL Scripts stores an empty line as one space.** Harmless in PL/SQL. Do not rely on blank lines inside string literals.
