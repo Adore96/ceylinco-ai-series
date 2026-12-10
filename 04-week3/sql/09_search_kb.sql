@@ -31,7 +31,7 @@
 --   All 4 rows come from the branch list (0.27 s, tested 11 Dec 2026).
 --   Distances measured on 11 Dec 2026: questions the documents answer
 --   scored 0.17 to 0.28; questions they do not answer (a bank loan, a job
---   advert, travel insurance) scored 0.37 to 0.53. Script 10 uses 0.33 as
+--   advert, travel insurance) scored 0.37 to 0.53. Script 10 uses 0.35 as
 --   the line between the two.
 --
 -- Docs checked (11 Dec 2026), Oracle AI Database 26ai AI Vector Search
