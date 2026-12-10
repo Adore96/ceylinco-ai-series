@@ -10,7 +10,7 @@
 --   the same way it looks up a policy.
 --
 -- WHAT IT DOES: search_kb( question ) embeds the question with
---   "gemini_embed", takes the 4 closest chunks by cosine distance, and
+--   "gemini_embed", takes the 5 closest chunks by cosine distance, and
 --   returns JSON: {"found":true,"best_distance":0.17,"chunks":[...]}.
 --   Only chunks closer than 0.35 are returned. If none is, the answer is
 --   {"found":false,...} and the AI gets nothing to make an answer from.
@@ -24,6 +24,11 @@
 --   embedding model change. A question just under the line still has a
 --   second guard: script 11 tells the model to say "I don't know" when
 --   the clauses do not answer it.
+-- WHY 5 chunks: a two-part question ("Is Kandy open on Saturday? When
+--   does the cash counter close?") found the cash counter clause in 5th
+--   place (11 Dec 2026). With 4, the model correctly said it could not
+--   answer that part. A chunk is one or two short clauses, so 5 costs
+--   little.
 -- WHY the SQL decides and not the model: a distance is a number we can
 --   test and log. "I am not sure" from a model is not.
 --
@@ -44,7 +49,7 @@
 -- =====================================================================
 create or replace function search_kb (
     p_question in varchar2,
-    p_top      in pls_integer default 4 ) return clob
+    p_top      in pls_integer default 5 ) return clob
 is
     -- The line between "the documents answer this" and "they do not".
     c_max_distance constant number := 0.35;
