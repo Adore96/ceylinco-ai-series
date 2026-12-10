@@ -125,3 +125,23 @@ APEX is now **26.2.2**. The whole of `03-week2/week2-build-guide.md` (steps 1 to
 - Human Task - Create settings: Definition, Task ID Item, Details Primary Key Item, Due Date Item, Overrides (Subject, Priority, Initiator Can Complete). The process type list also has "Generate Text With AI".
 - Exports: Standard SQL exports name the workspace ID, app ID, schema and developer user. The final export also holds the `claude` credential definition without the secret (`p_prompt_on_install=>true`).
 - Not done: E13 render (no Caveat font on this laptop), import round trip, clock timing.
+
+## Week 3 build (11 Dec 2026), SQL PASS, pages built but not run
+
+All twelve scripts in `04-week3/sql/` ran live. Results: `04-week3/week3-results.md`. The pages (40 Calls, 41 Call, 42 Ask the Knowledge Base) and the AI Agent "Call Centre Assistant" were built and saved, but not run: the app needs its own sign-in.
+
+- **No temperature**: the model behind the `claude` service rejects `p_temperature` (HTTP 400 "`temperature` is deprecated for this model"). Leave it out of `APEX_AI.GENERATE` and leave the agent's Temperature field empty. The builder footer shows the service model as `claude-sonnet-5-5`.
+- **The AI does not repeat itself**: the same 30 calls, run twice, changed status on 10 calls. Never let a test pass on one run. The SQL rules carry the safety.
+- **SQL Commands runs only the first statement** of what you paste. Files with two or more statements (a package spec and body, two functions) go into SQL Scripts.
+- **SQL Scripts stores an empty line as one space.** Harmless in PL/SQL. Do not rely on blank lines inside string literals.
+- **JSON_SERIALIZE is SQL only**: in a PL/SQL expression it raises PLS-00306. Pass the CLOB as it is, or use it inside a SELECT.
+- **COUNT does not take a VECTOR** (ORA-22849). Count with `count( case when embedding is not null then 1 end )`.
+- **UTL_TO_CHUNKS**: `by words` counts "8.30" and "a.m." as several words and cut clauses in two. `by characters`, `max 400`, `split blankline` keeps every clause whole. `split` says where a cut may happen, `max` says how much goes in one chunk.
+- **Embedding 44 chunks** with `gemini_embed` took 9.4 s (one web call per chunk). The search itself takes about 0.3 s.
+- **Cosine distances** on our knowledge base: in-scope questions 0.17 to 0.31, off-topic 0.37 to 0.53. The search cut-off is 0.35.
+- **ORDS media source** (`ords.source_type_media`): the first column is the MIME type, the second the body. Our functions already return JSON, so the JSON arrives as it is.
+- **Tool callbacks in a package** (`callback_procedure => 'call_reply.tool_policy'`) work. Not stated in the docs (UNVERIFIED there).
+- **SQL Commands time limit**: a loop over 10 reply calls took 13 to 70 s and finished. Run the 30 calls in batches of 10. The exact limit is UNVERIFIED.
+- **AI Agent builder** (Shared Components > Generative AI > AI Agents): the Static ID is pre-filled from the name with hyphens (`call-centre-assistant`). Typing adds to it; clear the field first. Tool parameters are an editable grid: Add Parameter, then double-click a cell.
+- **Show AI Assistant** dynamic action: the true action has Agent, Items to Submit, Display As (Dialog), Title, Initial Prompt and Use Response. Picking an Agent hides the System Prompt and Welcome Message fields (the agent holds them).
+- Not done: run pages 40 to 42 and the chat; export the Week 3 stages.
