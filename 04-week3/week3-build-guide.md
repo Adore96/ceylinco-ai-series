@@ -43,21 +43,15 @@ New pages in the Week 2 app: **40 Calls** (Interactive Report), **41 Call** (for
    ```
 
    Expect CLM-26-0001 to CLM-26-0013 at least. The 11 Dec workspace also has 0014 and 0015 from rehearsals. They do no harm. Leave them.
-2. **Reset the call results** so the room sees empty columns fill up:
-
-   ```sql
-   update calls
-      set ai_complaint_flag = null, ai_intent = null,
-          ai_reply = null, reply_status = null, ai_summary = null;
-   commit;
-   ```
-
-   These are the five AI columns of CALLS in `01-shared/sql/00_schema.sql`. If CALLS is empty, step 1 loads it.
-3. **Keep** the Generative AI Service `claude` and the Vector Provider `gemini_embed`. They are workspace settings.
-4. **Dates.** The reply prompt uses today's date. On 16 Dec, policy LSM-20007 is past its end date, so CALL-003 goes NEEDS_HUMAN with "Motor policy past its end date". That is expected (`week3-results.md`).
-5. **Sign in** to the app once in Chrome (its own login page opens in a new tab).
-6. **Check the outage notices** on the workspace home page.
-7. **Open these files** ready to copy: `04-week3/sql/01` to `12`, and this guide.
+2. **Clear the rehearsal build out of the app.** On 11 Dec, pages 40, 41 and 42 and the AI Agent "Call Centre Assistant" were built in the Week 2 app. The live build creates them again, so they must not exist:
+    1. First **export the app** (Export / Import > Export, Format SQL) and save it as `apex/week3/w3-stage-4.sql`. It is the finished Week 3 app, your fallback.
+    2. Then delete pages 40, 41 and 42 (Page Designer > Utilities > Delete Page) and the agent (Shared Components > AI Agents > Call Centre Assistant > Delete). Or build live in a fresh import of Week 2 stage-6.
+3. **Call results**: step 1 reloads CALLS (`01_load_calls.sql` deletes the CALL-% rows first), so the AI columns start empty. Nothing to reset by hand.
+4. **Keep** the Generative AI Service `claude` and the Vector Provider `gemini_embed`. They are workspace settings.
+5. **Dates.** The reply prompt uses today's date. On 16 Dec, policy LSM-20007 is past its end date, so CALL-003 goes NEEDS_HUMAN with "Motor policy past its end date". That is expected (`week3-results.md`).
+6. **Sign in** to the app once in Chrome (its own login page opens in a new tab).
+7. **Check the outage notices** on the workspace home page.
+8. **Open these files** ready to copy: `04-week3/sql/01` to `12`, and this guide.
 
 ---
 
@@ -230,22 +224,23 @@ https://oracleapex.com/ords/<alias>/callcentre/policies/LSL-10021
 
 **Set**
 
-| Where           | Property        | Value                          |
-|-----------------|-----------------|--------------------------------|
-| Identification  | Name            | `Call Centre Assistant`        |
-| Identification  | Static ID       | `call_centre_assistant` (APEX fills `call-centre-assistant`; clear it first, then type) |
-| Generative AI   | AI Service      | Application Default (`claude`) |
-| Generative AI   | Temperature     | leave empty (our model rejects it) |
-| Response Format | Response Format | Text                           |
+| Where           | Property         | Value                          |
+|-----------------|------------------|--------------------------------|
+| Identification  | Name             | `Call Centre Assistant`        |
+| Generative AI   | Service          | Application Default (`claude`) |
+| Response Format | Type             | Text                           |
+| Advanced        | Reasoning Effort | Default                        |
+| Advanced        | Temperature      | leave empty (our model rejects it) |
+| Advanced        | Static ID        | `call_centre_assistant` (APEX pre-fills `call-centre-assistant`; clear the field first, then type) |
 
 System Prompt:
 
 ```text
-You help Lanka Shield call centre staff answer callers.
-Use the tools for every fact: get_policy_status, get_claim_status and search_kb. Never guess.
-If the tools cannot answer, say exactly "I don't know".
-Cite the documents as (document title, clause n.n).
-Plain text, short.
+You help Lanka Shield Assurance call centre staff answer callers.
+Use the tools for every fact: get_policy_status for a caller's policy, get_claim_status for a caller's claims, search_kb for products, branches, opening hours, payments and claim or policy rules.
+Never guess a date, amount, status or rule. If the tools cannot answer, say exactly "I don't know".
+After each fact from search_kb, name its source in brackets as (document title, clause n.n).
+Plain text only, no Markdown. Keep answers short.
 ```
 
 Welcome Message:
@@ -263,7 +258,7 @@ Click **Create**. Then open the **Tools** tab > **Add Tool**, once per tool.
 | Identification | Name             | `get_policy_status`                       |
 | Identification | Type             | Retrieve Data                             |
 | Identification | Execution Point  | On Demand                                 |
-| Identification | Description      | the description you typed in the builder (see `t16e`): what the tool returns, and that `found` is false if there is no match |
+| Identification | Description      | `Returns the caller's policies as JSON: status, product, sum assured, yearly premium, next premium due date, renewal_overdue, vehicles. found is false if no match.` |
 | Parameters     | Add Parameter: Parameter Name | `REF`                        |
 | Parameters     | Description      | `A policy number (LSL-10021), an NIC (671234567V) or a vehicle number (WP CAB-4521)` |
 | Parameters     | Data Type        | VARCHAR2                                  |
@@ -552,4 +547,4 @@ Not done yet: the Week 3 stages are not exported (an export is a file download, 
 - RUN_AI on page 41: do the AI columns stay after the form process?
 - Export the four stages, and one import round trip.
 - Time the batch loop on the day: 13 to 70 seconds per 10 calls on 11 Dec.
-- The pre-flight reset statement: run it once, then step 1 to 3 on the empty columns.
+- The pre-flight app clean-up: export, delete pages 40 to 42 and the agent, then build step 4 again.
