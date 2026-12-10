@@ -27,10 +27,13 @@ CALLS_JSON = ROOT / "01-shared" / "calls" / "transcripts.json"
 KB_DIR = ROOT / "04-week3" / "kb"
 OUT_DIR = ROOT / "04-week3" / "sql"
 
-# The chunk size 07_chunk_kb.sql uses. UTL_TO_CHUNKS packs whole clauses up
-# to this many words (tested 11 Dec 2026), so no clause may be longer, or a
-# clause is cut in two and its number is lost from the second half.
-CHUNK_MAX_WORDS = 60
+# The chunk size 07_chunk_kb.sql uses, in characters. UTL_TO_CHUNKS packs
+# whole clauses up to this size and cuts a longer clause in the middle, so
+# no clause may be longer, or its number is lost from the second half.
+# WHY characters, not words: UTL_TO_CHUNKS counts "8.30" and "a.m." as more
+# than one word, so a 50-word clause overflowed "max 60 words" (tested
+# 11 Dec 2026). Characters count the same way everywhere.
+CHUNK_MAX_CHARS = 400
 
 
 def q(text):
@@ -165,9 +168,8 @@ def check_kb(docs):
         if d["doc_type"] not in ("PRODUCT", "BRANCH", "PROCESS", "FAQ"):
             problems.append(f"{d['file']}: bad doc_type {d['doc_type']}")
         for c in d["clauses"]:
-            words = len(c.split())
-            if words > CHUNK_MAX_WORDS:
-                problems.append(f"{d['file']}: clause {c.split()[0]} has {words} words (max {CHUNK_MAX_WORDS})")
+            if len(c) > CHUNK_MAX_CHARS:
+                problems.append(f"{d['file']}: clause {c.split()[0]} has {len(c)} characters (max {CHUNK_MAX_CHARS})")
     return problems
 
 
@@ -209,6 +211,9 @@ def kb_sql(docs):
     return header + "\n".join(lines) + "\n", n
 
 
+# WHY newline="\n": on Windows, write_text turns every "\n" into "\r\n".
+# UTL_TO_CHUNKS split "blankline" then finds no blank line, and cuts
+# clauses in the middle (found 11 Dec 2026).
 def main():
     problems, _ = spec.check_spec()
     assert not problems, problems
@@ -221,14 +226,14 @@ def main():
         sys.exit(1)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     text, n = calls_sql()
-    (OUT_DIR / "01_load_calls.sql").write_text(text, encoding="utf-8")
+    (OUT_DIR / "01_load_calls.sql").write_text(text, encoding="utf-8", newline="\n")
     print(f"wrote 04-week3/sql/01_load_calls.sql: {n} statements")
     text, n = kb_sql(docs)
-    (OUT_DIR / "02_load_kb.sql").write_text(text, encoding="utf-8")
+    (OUT_DIR / "02_load_kb.sql").write_text(text, encoding="utf-8", newline="\n")
     print(f"wrote 04-week3/sql/02_load_kb.sql: {n} statements")
     for d in docs:
-        longest = max(len(c.split()) for c in d["clauses"])
-        print(f"  {d['file']}: {d['doc_type']}, {len(d['clauses'])} clauses, longest {longest} words")
+        longest = max(len(c) for c in d["clauses"])
+        print(f"  {d['file']}: {d['doc_type']}, {len(d['clauses'])} clauses, longest {longest} characters")
 
 
 if __name__ == "__main__":
