@@ -1,21 +1,33 @@
-<section id="step2"><div class="head"><p class="eyebrow">Step 2 · Live · 4 minutes</p><h2>One row per estimate, three jobs</h2></div>
-<div class="cards3">
-<div class="card"><h3>image</h3><p class="txt">BLOB. The photo the garage sent.</p></div>
-<div class="card hot"><h3>extracted_json</h3><p class="txt">Native JSON type. What the AI read.</p></div>
-<div class="card"><h3>check_results</h3><p class="txt">JSON. What SQL decided.</p></div>
-</div>
-<div class="row" style="gap:36px">
-<div class="card dim" style="flex:1.2"><h3>Why DEFAULT ON NULL</h3><p class="txt">An APEX form sends an explicit NULL for an empty item. A plain DEFAULT does not fire for an explicit NULL.</p></div>
-<div class="clicks" style="flex:1"><h3>Clicks</h3><ol><li>SQL Workshop › Object Browser</li><li>Tables › ESTIMATES › Columns</li></ol></div>
-</div>
-<p class="foot">Noob Dev for Ceylinco · Week 2 · Data model · Build reference p. 6</p>
-<aside>TIME: 4 min (live). Checkpoint 0:26 -&gt; 0:30. END OF BLOCK at 0:30. Build guide step 2.
-CLICKS: SQL Workshop &gt; Object Browser &gt; Tables &gt; ESTIMATES. The Columns tab shows the columns.
-Optional if time: SQL Workshop &gt; Utilities &gt; Quick SQL. Paste 01-shared/quick-sql.txt below its dashed line. Click Generate SQL.
-SAY:
-- &quot;image is a BLOB. extracted_json is the native JSON type: that is where the AI&#x27;s answer goes. check_results is where SQL writes its verdict.&quot;
-- &quot;created_on is DEFAULT ON NULL. An APEX form sends an explicit NULL for an empty item, and a plain DEFAULT does not fire for an explicit NULL.&quot;
-EXPECT (rehearsal): ESTIMATE_ID (identity BY DEFAULT), FILE_NAME, MIME_TYPE, IMAGE (BLOB), EXTRACTED_JSON (JSON), CHECK_RESULTS (JSON), and the other columns.
-FALLBACK: use the EER slide.
-TRANSITION: &quot;Tables done. Now the app, with no code.&quot;</aside>
+<section id="step2">
+    <div class="head"><p class="eyebrow">Step 2 · Live · 4 minutes</p>
+        <h2>One row per estimate, three jobs</h2></div>
+    <div class="cards3">
+        <div class="card"><h3>image</h3>
+            <p class="txt">BLOB. The photo the garage sent.</p></div>
+        <div class="card hot"><h3>extracted_json</h3>
+            <p class="txt">Native JSON type. What the AI read.</p></div>
+        <div class="card"><h3>check_results</h3>
+            <p class="txt">JSON. What SQL decided.</p></div>
+    </div>
+    <div class="row" style="gap:36px">
+        <div class="card dim" style="flex:1.2"><h3>Why DEFAULT ON NULL</h3>
+            <p class="txt">An APEX form sends an explicit NULL for an empty item. A plain DEFAULT does not fire for an explicit NULL.</p></div>
+        <div class="clicks" style="flex:1"><h3>Clicks</h3>
+            <ol>
+                <li>SQL Workshop › Object Browser</li>
+                <li>Tables › ESTIMATES › Columns</li>
+            </ol>
+        </div>
+    </div>
+    <p class="foot">Noob Dev for Ceylinco · Week 2 · Data model · Build reference p. 6</p>
+    <aside>TIME: 4 min (live). Checkpoint 0:26 -&gt; 0:30. END OF BLOCK at 0:30. Build guide step 2.
+        CLICKS: SQL Workshop &gt; Object Browser &gt; Tables &gt; ESTIMATES. The Columns tab shows the columns.
+        Optional if time: SQL Workshop &gt; Utilities &gt; Quick SQL. Paste 01-shared/quick-sql.txt below its dashed line. Click Generate SQL.
+        SAY:
+        - &quot;image is a BLOB. extracted_json is the native JSON type: that is where the AI&#x27;s answer goes. check_results is where SQL writes its verdict.&quot;
+        - &quot;created_on is DEFAULT ON NULL. An APEX form sends an explicit NULL for an empty item, and a plain DEFAULT does not fire for an explicit NULL.&quot;
+        EXPECT (rehearsal): ESTIMATE_ID (identity BY DEFAULT), FILE_NAME, MIME_TYPE, IMAGE (BLOB), EXTRACTED_JSON (JSON), CHECK_RESULTS (JSON), and the other columns.
+        FALLBACK: use the EER slide.
+        TRANSITION: &quot;Tables done. Now the app, with no code.&quot;
+    </aside>
 </section>

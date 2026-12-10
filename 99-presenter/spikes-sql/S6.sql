@@ -31,9 +31,9 @@
 --   VECTOR_DIMENSION_COUNT and VECTOR_SERIALIZE, Oracle AI Database 26ai
 --   AI Vector Search User's Guide.
 -- =====================================================================
-select vector_dimension_count( v )                         as dimensions,
-       substr( vector_serialize( v returning clob ), 1, 60 ) as first_values
-  from ( select apex_ai.get_vector_embeddings (
-                    p_value             => 'Where is the nearest Lanka Shield branch in Kandy?',
-                    p_service_static_id => 'gemini_embed' ) as v
-           from dual );
+select vector_dimension_count(v)                         as dimensions,
+       substr(vector_serialize(v returning clob), 1, 60) as first_values
+from (select apex_ai.get_vector_embeddings(
+                     p_value = > 'Where is the nearest Lanka Shield branch in Kandy?',
+                     p_service_static_id = > 'gemini_embed') as v
+      from dual);

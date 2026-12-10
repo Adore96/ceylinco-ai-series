@@ -1,24 +1,26 @@
 # Week 1 deck: companion notes
 
-Deck: `02-week1/week1-deck.pptx` (PowerPoint, editable). Source: `02-week1/deck-source/` (one HTML file per slide, speaker notes in `<aside>`). Rebuild: `python 99-presenter/deck-tools/build_deck.py --source 02-week1/deck-source --out 02-week1/week1-deck.pptx --fonts <font folder>` (see the script header).
+Deck: `02-week1/week1-deck.pptx` (PowerPoint, editable). Source: `02-week1/deck-source/` (one HTML file per slide, speaker notes in `<aside>`). Rebuild: `python 99-presenter/deck-tools/build_deck.py --source 02-week1/deck-source --out 02-week1/week1-deck.pptx --fonts <font folder>` (see the script
+header).
 Source artifact (older version, not updated): https://claude.ai/artifact/1G8wqUz8YUFn93rP7fPwoz
 Session: Wednesday 25 November 2026, 210 minutes. 58 slides (slide 2 is the repository QR code). Full speaker notes (what to say, timing checkpoint, transition, likely questions) are in each slide's notes.
 
-Sources: 00-start-here/plan.html (running order), files/ceylinco-build-scripts.md Script 2 (v2) with the v3 changes in files/ceylinco-build-scripts-v3.md, 00-start-here/environment.md, 00-start-here/apex-faq.md, 02-week1/week1-component-map.md, 99-presenter/spikes.md, 02-week1/sql/, 01-shared/calls/. All data synthetic (Lanka Shield Assurance). The client's workflow images in images/ were not opened or used; both case flows are redrawn from week1-component-map.md.
+Sources: 00-start-here/plan.html (running order), files/ceylinco-build-scripts.md Script 2 (v2) with the v3 changes in files/ceylinco-build-scripts-v3.md, 00-start-here/environment.md, 00-start-here/apex-faq.md, 02-week1/week1-component-map.md, 99-presenter/spikes.md, 02-week1/sql/,
+01-shared/calls/. All data synthetic (Lanka Shield Assurance). The client's workflow images in images/ were not opened or used; both case flows are redrawn from week1-component-map.md.
 
 ## Block timings (sum 210)
 
-| Block | Minutes | Ends at | Anchor |
-|---|---|---|---|
-| 1 · Bridge (includes 4 opening slides) | 15 | 0:15 | Right tool, right job. |
-| 2 · APEX tour | 20 | 0:35 | APEX is SQL with a screen. |
-| 3 · Oracle AI Database updates | 30 | 1:05 | A vector is a list of numbers. Close numbers mean close meaning. (Chunking: Cut the document before you search it.) |
-| Break | 15 | 1:20 | |
-| 4 · Components and their AI | 85 | 2:45 | Normal first, then AI. Never the other way round. |
-| Break | 10 | 2:55 | |
-| 5 · The two cases, mapped to APEX | 25 | 3:20 | Every box in the diagram is a feature you already have. (Case 1: Trust the checks, not the model's opinion of itself. Case 2: RAG is a search query before the answer.) |
-| 6 · Q&A (+ closing slide) | 10 | 3:30 | |
-| **Total** | **210** | | |
+| Block                                  | Minutes | Ends at | Anchor                                                                                                                                                                  |
+|----------------------------------------|---------|---------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 1 · Bridge (includes 4 opening slides) | 15      | 0:15    | Right tool, right job.                                                                                                                                                  |
+| 2 · APEX tour                          | 20      | 0:35    | APEX is SQL with a screen.                                                                                                                                              |
+| 3 · Oracle AI Database updates         | 30      | 1:05    | A vector is a list of numbers. Close numbers mean close meaning. (Chunking: Cut the document before you search it.)                                                     |
+| Break                                  | 15      | 1:20    |                                                                                                                                                                         |
+| 4 · Components and their AI            | 85      | 2:45    | Normal first, then AI. Never the other way round.                                                                                                                       |
+| Break                                  | 10      | 2:55    |                                                                                                                                                                         |
+| 5 · The two cases, mapped to APEX      | 25      | 3:20    | Every box in the diagram is a feature you already have. (Case 1: Trust the checks, not the model's opinion of itself. Case 2: RAG is a search query before the answer.) |
+| 6 · Q&A (+ closing slide)              | 10      | 3:30    |                                                                                                                                                                         |
+| **Total**                              | **210** |         |                                                                                                                                                                         |
 
 ## Slide list (time per slide and clock checkpoint)
 
@@ -108,17 +110,17 @@ Sources: 00-start-here/plan.html (running order), files/ceylinco-build-scripts.m
 
 ## Demo cues
 
-| When | Slide | What to run | Expected result | Fallback |
-|---|---|---|---|---|
-| 0:29.5 | 13 Walk the workspace | Clicks only: Workspace home > SQL Workshop > SQL Commands > App Builder > a page in Page Designer > Shared Components (Generative AI entries, Task Definitions, Workflows) | Room predicts where a saved page goes: answer, into the database as metadata | Talk over the architecture slide |
-| 0:39 | 16 Predict | Show of hands: which question ranks first for "accident repair"? | Most pick "Car hit at a junction" | |
-| 0:43.5 | 18 Run demo 1 | SQL Workshop > SQL Commands, paste `02-week1/sql/01_vector_similarity.sql`, Run | 6 rows; top `.0038 Windscreen cracked on the highway`, then `.0082 Car hit at a junction` | Show slide 19 (expected result) |
-| 0:52.5 | 22 Predict + demo 2 | Predict chunk count; paste `02-week1/sql/02_chunking.sql`, Run; change `"max": "40"` to `"20"`, Run again | 3 or 4 rows ending at full stops; then more, smaller chunks | Explain from slide 21 |
-| 1:25 | 28 Create App Using Generative AI | App Builder > Create > Create App Using Generative AI; suggested prompt in slide notes | A proposed claims-desk app (output varies) | Plain Create App wizard |
-| 1:40 | 30 Natural-language report | Spike app, page Policies; search bar: "Show only ACTIVE MOTOR policies and highlight rows where premium is more than 60000" | Filters Status = ACTIVE and Policy Type = MOTOR, highlight Premium > 60000; LSM-20007 (highlighted) and LSM-20015 | Describe from slide |
-| 1:54 | 34 Classify three calls | SQL Commands: paste `02-week1/sql/03_classify_calls.sql`, Run | 3 rows, MATCH = Y: POLICY, CLAIM, PRODUCT_BRANCH; about 3.5 s in total | Read the expected labels |
-| 2:07 | 37 Connect an AI model | Open Generative AI Service `claude`; show provider, model, credential; then the app's AI Attributes | Fields visible; key never shown | Describe from slide |
-| 2:27 | 41 AI agent | Spike app, page Policies, Ask agent: "Which ACTIVE motor policies have a premium due before 31 January 2027?" | Only LSM-20015, Nuwan Bandara, 20 December 2026 | Route by intent in PL/SQL, explained |
+| When   | Slide                             | What to run                                                                                                                                                                | Expected result                                                                                                   | Fallback                             |
+|--------|-----------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|--------------------------------------|
+| 0:29.5 | 13 Walk the workspace             | Clicks only: Workspace home > SQL Workshop > SQL Commands > App Builder > a page in Page Designer > Shared Components (Generative AI entries, Task Definitions, Workflows) | Room predicts where a saved page goes: answer, into the database as metadata                                      | Talk over the architecture slide     |
+| 0:39   | 16 Predict                        | Show of hands: which question ranks first for "accident repair"?                                                                                                           | Most pick "Car hit at a junction"                                                                                 |                                      |
+| 0:43.5 | 18 Run demo 1                     | SQL Workshop > SQL Commands, paste `02-week1/sql/01_vector_similarity.sql`, Run                                                                                            | 6 rows; top `.0038 Windscreen cracked on the highway`, then `.0082 Car hit at a junction`                         | Show slide 19 (expected result)      |
+| 0:52.5 | 22 Predict + demo 2               | Predict chunk count; paste `02-week1/sql/02_chunking.sql`, Run; change `"max": "40"` to `"20"`, Run again                                                                  | 3 or 4 rows ending at full stops; then more, smaller chunks                                                       | Explain from slide 21                |
+| 1:25   | 28 Create App Using Generative AI | App Builder > Create > Create App Using Generative AI; suggested prompt in slide notes                                                                                     | A proposed claims-desk app (output varies)                                                                        | Plain Create App wizard              |
+| 1:40   | 30 Natural-language report        | Spike app, page Policies; search bar: "Show only ACTIVE MOTOR policies and highlight rows where premium is more than 60000"                                                | Filters Status = ACTIVE and Policy Type = MOTOR, highlight Premium > 60000; LSM-20007 (highlighted) and LSM-20015 | Describe from slide                  |
+| 1:54   | 34 Classify three calls           | SQL Commands: paste `02-week1/sql/03_classify_calls.sql`, Run                                                                                                              | 3 rows, MATCH = Y: POLICY, CLAIM, PRODUCT_BRANCH; about 3.5 s in total                                            | Read the expected labels             |
+| 2:07   | 37 Connect an AI model            | Open Generative AI Service `claude`; show provider, model, credential; then the app's AI Attributes                                                                        | Fields visible; key never shown                                                                                   | Describe from slide                  |
+| 2:27   | 41 AI agent                       | Spike app, page Policies, Ask agent: "Which ACTIVE motor policies have a premium due before 31 January 2027?"                                                              | Only LSM-20015, Nuwan Bandara, 20 December 2026                                                                   | Route by intent in PL/SQL, explained |
 
 Before the session: sign in to the spike app once (running it opens its own login page).
 

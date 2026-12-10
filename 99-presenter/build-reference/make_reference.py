@@ -8,7 +8,10 @@ the clicks, the code and a screenshot of the real screen lets them catch up
 without asking. The screenshots come from the 30 Nov 2026 rehearsal and live in
 99-presenter/build-reference/shots/. The text follows 03-week2/week2-build-guide.md.
 """
-import argparse, html, pathlib, subprocess
+import argparse
+import html
+import pathlib
+import subprocess
 
 HERE = pathlib.Path(__file__).parent
 
@@ -83,7 +86,8 @@ STEPS = [
      ["Processing tab > right-click Processing > Create Process: Save estimate, Execute Code (code below), Success Message Estimate &P20_ESTIMATE_ID. saved., When Button Pressed UPLOAD.",
       "Create Process: Read, check and claim, Execute Code: begin extract_estimate( :P20_ESTIMATE_ID ); end; When Button Pressed UPLOAD.",
       "Rendering: Body > Create Region: Latest estimate, Classic Report, SQL Query (code below). Save."],
-     [("plsql", "declare\n    l_id estimates.estimate_id%type;\nbegin\n    for f in ( select filename, mime_type, blob_content\n                 from apex_application_temp_files\n                where name = :P20_FILE ) loop\n        insert into estimates ( file_name, mime_type, image )\n        values ( f.filename, f.mime_type, f.blob_content )\n        returning estimate_id into l_id;\n    end loop;\n    :P20_ESTIMATE_ID := l_id;\nend;"),
+     [("plsql",
+       "declare\n    l_id estimates.estimate_id%type;\nbegin\n    for f in ( select filename, mime_type, blob_content\n                 from apex_application_temp_files\n                where name = :P20_FILE ) loop\n        insert into estimates ( file_name, mime_type, image )\n        values ( f.filename, f.mime_type, f.blob_content )\n        returning estimate_id into l_id;\n    end loop;\n    :P20_ESTIMATE_ID := l_id;\nend;"),
       ("sql", "select estimate_id, file_name, garage_name, model_score, review_status,\n       json_serialize( check_results ) as checks,\n       ( select claim_no from claims c where c.claim_id = e.claim_id ) as claim_no\n  from estimates e\n where e.estimate_id = :P20_ESTIMATE_ID")],
      "Processes: Save estimate, then Read, check and claim.",
      [("s07a-save-estimate-process.jpg", "The Save estimate code."),
@@ -113,7 +117,8 @@ STEPS = [
     ("11", "Let the page check and claim",
      "Read, check, and only then claim.",
      ["Page 20 > Processing > Read, check and claim > code editor: replace with the code below. Validate, OK, Save."],
-     [("plsql", "declare\n    l_status estimates.review_status%type;\n    l_claim  claims.claim_no%type;\nbegin\n    extract_estimate( :P20_ESTIMATE_ID );\n    check_estimate( :P20_ESTIMATE_ID );\n    select review_status into l_status\n      from estimates where estimate_id = :P20_ESTIMATE_ID;\n    if l_status = 'AUTO_OK' then\n        l_claim := create_claim( :P20_ESTIMATE_ID );\n    end if;\nend;")],
+     [("plsql",
+       "declare\n    l_status estimates.review_status%type;\n    l_claim  claims.claim_no%type;\nbegin\n    extract_estimate( :P20_ESTIMATE_ID );\n    check_estimate( :P20_ESTIMATE_ID );\n    select review_status into l_status\n      from estimates where estimate_id = :P20_ESTIMATE_ID;\n    if l_status = 'AUTO_OK' then\n        l_claim := create_claim( :P20_ESTIMATE_ID );\n    end if;\nend;")],
      "Validation successful.",
      [("s11a-read-check-claim-code.jpg", "The full process code, validated.")]),
     ("12", "Create the Task Definition Estimate Review",

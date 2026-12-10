@@ -1,21 +1,30 @@
-<section id="step9"><div class="head"><p class="eyebrow">Step 9 · Live · 3.5 minutes · 03_check_estimate.sql, 04_create_claim.sql</p><h2>Four checks. One failure sends it to a person.</h2></div>
-<div class="row" style="gap:36px">
-<div class="col" style="flex:1.35">
-<div class="code sm"><p><span class="c">-- Check 2: line items add up to the written total</span><br><span class="k">select case when</span> abs( nvl( <span class="k">sum</span>( li.amount_lkr ), -1 )<br>&#160;&#160;&#160;&#160;- <span class="k">max</span>( <span class="k">json_value</span>( e.extracted_json,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;'$.total_lkr' <span class="k">returning number</span> ) ) ) &lt; 1<br>&#160;&#160;&#160;&#160;<span class="k">then</span> 1 <span class="k">else</span> 0 <span class="k">end</span><br>&#160;&#160;<span class="k">from</span> estimates e,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="k">json_table</span>( e.extracted_json, '$.line_items[*]'<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="k">columns</span> ( amount_lkr <span class="k">number</span><br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="k">path</span> '$.amount_lkr' ) ) li</p></div>
-</div>
-<div class="col" style="flex:1">
-<div class="card"><h3>The four checks</h3><p class="txt">1. Required fields present<br>2. Line items add up<br>3. Vehicle on an ACTIVE motor policy<br>4. Model score at least 0.80</p></div>
-<div class="card hot"><h3>The claim gate</h3><p class="txt">create_claim accepts only AUTO_OK or APPROVED. Anything else raises an error.</p></div>
-</div></div>
-<p class="foot">Noob Dev for Ceylinco · Week 2 · Case 1b · Build reference p. 31</p>
-<aside>TIME: 3.5 min (live). Checkpoint 2:15.5 -&gt; 2:19. Build guide step 9.
-CLICKS: SQL Commands. Paste 03-week2/sql/03_check_estimate.sql. Run. Paste 03-week2/sql/04_create_claim.sql. Run.
-SAY:
-- &quot;Trust the checks, not the model&#x27;s opinion of itself.&quot;
-- The four checks: required fields; line items add up (JSON_TABLE + SUM, to the rupee); vehicle on an ACTIVE motor policy (reg compared without spaces or hyphens); model score at least 0.80. &quot;Any one failure sends it to a person.&quot;
-- For this room: each check is a query you could write today.
-- 04: &quot;Only AUTO_OK or APPROVED estimates become claims. Anything else raises an error. No page can skip the review.&quot; It also locks the estimate row (SELECT ... FOR UPDATE), so a double click cannot make two claims.
-EXPECT: &quot;Procedure created.&quot; then &quot;Function created.&quot; (rehearsal).
-SOURCE: code excerpt copied from 03_check_estimate.sql (the into clause and where clause are left out). JSON_TABLE, JSON_VALUE: Oracle AI Database 26ai JSON Developer&#x27;s Guide.
-TRANSITION: &quot;Let&#x27;s run them on E01, with no screen at all.&quot;</aside>
+<section id="step9">
+    <div class="head"><p class="eyebrow">Step 9 · Live · 3.5 minutes · 03_check_estimate.sql, 04_create_claim.sql</p>
+        <h2>Four checks. One failure sends it to a person.</h2></div>
+    <div class="row" style="gap:36px">
+        <div class="col" style="flex:1.35">
+            <div class="code sm"><p><span class="c">-- Check 2: line items add up to the written total</span><br><span class="k">select case when</span> abs( nvl( <span class="k">sum</span>( li.amount_lkr ), -1 )<br>&#160;&#160;&#160;&#160;- <span class="k">max</span>( <span
+                    class="k">json_value</span>( e.extracted_json,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;'$.total_lkr' <span class="k">returning number</span> ) ) ) &lt; 1<br>&#160;&#160;&#160;&#160;<span class="k">then</span> 1 <span class="k">else</span> 0 <span
+                    class="k">end</span><br>&#160;&#160;<span class="k">from</span> estimates e,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="k">json_table</span>( e.extracted_json, '$.line_items[*]'<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="k">columns</span>
+                ( amount_lkr <span class="k">number</span><br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="k">path</span> '$.amount_lkr' ) ) li</p></div>
+        </div>
+        <div class="col" style="flex:1">
+            <div class="card"><h3>The four checks</h3>
+                <p class="txt">1. Required fields present<br>2. Line items add up<br>3. Vehicle on an ACTIVE motor policy<br>4. Model score at least 0.80</p></div>
+            <div class="card hot"><h3>The claim gate</h3>
+                <p class="txt">create_claim accepts only AUTO_OK or APPROVED. Anything else raises an error.</p></div>
+        </div>
+    </div>
+    <p class="foot">Noob Dev for Ceylinco · Week 2 · Case 1b · Build reference p. 31</p>
+    <aside>TIME: 3.5 min (live). Checkpoint 2:15.5 -&gt; 2:19. Build guide step 9.
+        CLICKS: SQL Commands. Paste 03-week2/sql/03_check_estimate.sql. Run. Paste 03-week2/sql/04_create_claim.sql. Run.
+        SAY:
+        - &quot;Trust the checks, not the model&#x27;s opinion of itself.&quot;
+        - The four checks: required fields; line items add up (JSON_TABLE + SUM, to the rupee); vehicle on an ACTIVE motor policy (reg compared without spaces or hyphens); model score at least 0.80. &quot;Any one failure sends it to a person.&quot;
+        - For this room: each check is a query you could write today.
+        - 04: &quot;Only AUTO_OK or APPROVED estimates become claims. Anything else raises an error. No page can skip the review.&quot; It also locks the estimate row (SELECT ... FOR UPDATE), so a double click cannot make two claims.
+        EXPECT: &quot;Procedure created.&quot; then &quot;Function created.&quot; (rehearsal).
+        SOURCE: code excerpt copied from 03_check_estimate.sql (the into clause and where clause are left out). JSON_TABLE, JSON_VALUE: Oracle AI Database 26ai JSON Developer&#x27;s Guide.
+        TRANSITION: &quot;Let&#x27;s run them on E01, with no screen at all.&quot;
+    </aside>
 </section>

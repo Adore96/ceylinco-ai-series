@@ -14,7 +14,13 @@ Kinds:
   stamped            rubber stamp printed over part of the text
   fuel_bill          not an estimate at all (the extraction should say OTHER)
 """
-import argparse, json, pathlib, random, subprocess, sys, tempfile
+import argparse
+import json
+import pathlib
+import random
+import subprocess
+import sys
+import tempfile
 
 from PIL import Image, ImageEnhance, ImageFilter
 
@@ -97,7 +103,7 @@ def render(html, edge, out_png):
 def photo_effect(img, seed):
     """Make a scan look like a phone photo: rotate, perspective, light falloff, noise."""
     rnd = random.Random(seed)
-    bg = Image.new("RGB", (W + 240, H + 240), (96, 84, 70))       # wooden desk
+    bg = Image.new("RGB", (W + 240, H + 240), (96, 84, 70))  # wooden desk
     bg.paste(img, (120, 120))
     bg = bg.rotate(rnd.uniform(5, 8), resample=Image.BICUBIC, fillcolor=(96, 84, 70))
     w, h = bg.size

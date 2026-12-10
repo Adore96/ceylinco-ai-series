@@ -11,20 +11,20 @@ Code: `03-week2/sql/02_extract_estimate.sql` (AI reads) and `03-week2/sql/03_che
 "Fields" = document type, garage, town, estimate number, date, reg number, vehicle, total (8).
 "Lines" = line items where description, qty, unit price and amount all match.
 
-| Image | Kind | Score | Fields | Lines | Status (got) | Status (expected) | Why |
-|---|---|---|---|---|---|---|---|
-| E01 | clean | 0.97 | 8 of 8 | 6 of 6 | AUTO_OK | AUTO_OK | all checks pass; becomes CLM-26-0011 |
-| E02 | clean | 0.97 | 8 of 8 | 6 of 6 | AUTO_OK | AUTO_OK | becomes CLM-26-0012 |
-| E03 | handwritten total | 0.93 | 8 of 8 | 6 of 6 | NEEDS_REVIEW | NEEDS_REVIEW | written total 145,000; lines add up to 118,500 |
-| E04 | clean | 0.97 | 8 of 8 | 4 of 4 | AUTO_OK | AUTO_OK | |
-| E05 | clean | 0.97 | 8 of 8 | 5 of 5 | AUTO_OK | AUTO_OK | |
-| E06 | clean | 0.97 | 8 of 8 | 5 of 5 | AUTO_OK | AUTO_OK | |
-| E07 | clean | 0.97 | 8 of 8 | 4 of 4 | AUTO_OK | AUTO_OK | |
-| E08 | clean | 0.97 | 8 of 8 | 4 of 4 | NEEDS_REVIEW | NEEDS_REVIEW | vehicle is on a LAPSED policy |
-| E09 | clean | 0.97 | 8 of 8 | 4 of 4 | NEEDS_REVIEW | NEEDS_REVIEW | vehicle not insured with us |
-| E10 | phone photo (skewed) | 0.95 | 8 of 8 | 3 of 3 | AUTO_OK | AUTO_OK | |
-| E11 | rubber stamp over text | 0.93 | 8 of 8 | 4 of 4 | AUTO_OK | AUTO_OK | |
-| E12 | fuel bill | 0.97 | 4 of 8 | 0 of 1 | NEEDS_REVIEW | NEEDS_REVIEW | document_type OTHER |
+| Image | Kind                   | Score | Fields | Lines  | Status (got) | Status (expected) | Why                                            |
+|-------|------------------------|-------|--------|--------|--------------|-------------------|------------------------------------------------|
+| E01   | clean                  | 0.97  | 8 of 8 | 6 of 6 | AUTO_OK      | AUTO_OK           | all checks pass; becomes CLM-26-0011           |
+| E02   | clean                  | 0.97  | 8 of 8 | 6 of 6 | AUTO_OK      | AUTO_OK           | becomes CLM-26-0012                            |
+| E03   | handwritten total      | 0.93  | 8 of 8 | 6 of 6 | NEEDS_REVIEW | NEEDS_REVIEW      | written total 145,000; lines add up to 118,500 |
+| E04   | clean                  | 0.97  | 8 of 8 | 4 of 4 | AUTO_OK      | AUTO_OK           |                                                |
+| E05   | clean                  | 0.97  | 8 of 8 | 5 of 5 | AUTO_OK      | AUTO_OK           |                                                |
+| E06   | clean                  | 0.97  | 8 of 8 | 5 of 5 | AUTO_OK      | AUTO_OK           |                                                |
+| E07   | clean                  | 0.97  | 8 of 8 | 4 of 4 | AUTO_OK      | AUTO_OK           |                                                |
+| E08   | clean                  | 0.97  | 8 of 8 | 4 of 4 | NEEDS_REVIEW | NEEDS_REVIEW      | vehicle is on a LAPSED policy                  |
+| E09   | clean                  | 0.97  | 8 of 8 | 4 of 4 | NEEDS_REVIEW | NEEDS_REVIEW      | vehicle not insured with us                    |
+| E10   | phone photo (skewed)   | 0.95  | 8 of 8 | 3 of 3 | AUTO_OK      | AUTO_OK           |                                                |
+| E11   | rubber stamp over text | 0.93  | 8 of 8 | 4 of 4 | AUTO_OK      | AUTO_OK           |                                                |
+| E12   | fuel bill              | 0.97  | 4 of 8 | 0 of 1 | NEEDS_REVIEW | NEEDS_REVIEW      | document_type OTHER                            |
 
 - **Review status: 12 of 12 as expected.**
 - **Garage estimates: 11 of 11 with every field and every line item exact.**

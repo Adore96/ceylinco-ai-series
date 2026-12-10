@@ -1,35 +1,47 @@
-<section id="step6"><div class="head"><p class="eyebrow">Step 6 · Live · 15 minutes</p><h2>The file waits in a temporary table</h2></div>
-<div class="cards3">
-<div class="step"><p class="num">1</p><p class="what">File Upload item P20_FILE</p><p class="tag">Value Required: no file, no AI call</p></div>
-<div class="step"><p class="num">2</p><p class="what">APEX_APPLICATION_TEMP_FILES</p><p class="tag">where name = :P20_FILE</p></div>
-<div class="step"><p class="num">3</p><p class="what">Our process copies it into ESTIMATES</p><p class="tag">Purged at End of Request</p></div>
-</div>
-<div class="row" style="gap:36px">
-<div class="clicks" style="flex:1.2"><h3>Clicks</h3><ol>
-<li>Create Page › Blank Page › number 20, Upload Estimate</li>
-<li>Body › Create Region: Upload</li>
-<li>Items: P20_FILE (File Upload), P20_ESTIMATE_ID (Hidden)</li>
-<li>Button UPLOAD: “Upload and read” › Save</li>
-</ol></div>
-<div class="expect" style="flex:1"><h3>Expect</h3><p>Upload › Region Body › P20_FILE, P20_ESTIMATE_ID, UPLOAD</p></div>
-</div>
-<p class="foot">Noob Dev for Ceylinco · Week 2 · Case 1a · Build reference p. 20</p>
-<aside>TIME: 15 min (live). Checkpoint 1:34 -&gt; 1:49. Build guide step 6.
-WHY NOT THE GENERATED FORM: it failed to fill MIME_TYPE and FILE_NAME on insert (ORA-01400). Setting MIME Type Column and Filename Column did not help. We use the documented temporary-file pattern instead (00-start-here/apex-faq.md).
-CLICKS (full):
-1. App Builder &gt; the app &gt; Create Page &gt; Component tab &gt; Blank Page &gt; Next.
-2. Page Number 20 (10 is already the Policy form). Name Upload Estimate. Leave Use Navigation on. Create Page.
-3. Rendering tree: right-click Body &gt; Create Region. Name Upload.
-4. Right-click Upload &gt; Create Page Item: Name P20_FILE. Type File Upload. Label Estimate image. Storage &gt; Type: Table APEX_APPLICATION_TEMP_FILES (already the default). Storage &gt; Purge File at: End of Request. File Types: image/*. Validation &gt; Value Required: On.
-5. Right-click Upload &gt; Create Page Item. Name P20_ESTIMATE_ID. Type Hidden.
-6. Right-click Upload &gt; Create Button. Button Name UPLOAD. Label Upload and read.
-7. Save.
-SAY:
-- &quot;A File Upload item puts the file in a temporary table, APEX_APPLICATION_TEMP_FILES. The item&#x27;s value is the key of that row. Our process copies the row into our own table.&quot;
-- &quot;End of Request: APEX deletes the temporary file when this page submit ends. We have copied it by then.&quot;
-- &quot;Value Required: no file, no AI call.&quot;
-EXPECT (rehearsal): Rendering tree shows Upload &gt; Region Body &gt; P20_FILE, P20_ESTIMATE_ID, UPLOAD.
-FALLBACK: import stage-3.
-SOURCE: rehearsal; docs &quot;About Item Types&quot;, File Upload section, APEX App Builder User&#x27;s Guide 26.2.
-TRANSITION: &quot;The page has a button. Now the code behind it.&quot;</aside>
+<section id="step6">
+    <div class="head"><p class="eyebrow">Step 6 · Live · 15 minutes</p>
+        <h2>The file waits in a temporary table</h2></div>
+    <div class="cards3">
+        <div class="step"><p class="num">1</p>
+            <p class="what">File Upload item P20_FILE</p>
+            <p class="tag">Value Required: no file, no AI call</p></div>
+        <div class="step"><p class="num">2</p>
+            <p class="what">APEX_APPLICATION_TEMP_FILES</p>
+            <p class="tag">where name = :P20_FILE</p></div>
+        <div class="step"><p class="num">3</p>
+            <p class="what">Our process copies it into ESTIMATES</p>
+            <p class="tag">Purged at End of Request</p></div>
+    </div>
+    <div class="row" style="gap:36px">
+        <div class="clicks" style="flex:1.2"><h3>Clicks</h3>
+            <ol>
+                <li>Create Page › Blank Page › number 20, Upload Estimate</li>
+                <li>Body › Create Region: Upload</li>
+                <li>Items: P20_FILE (File Upload), P20_ESTIMATE_ID (Hidden)</li>
+                <li>Button UPLOAD: “Upload and read” › Save</li>
+            </ol>
+        </div>
+        <div class="expect" style="flex:1"><h3>Expect</h3>
+            <p>Upload › Region Body › P20_FILE, P20_ESTIMATE_ID, UPLOAD</p></div>
+    </div>
+    <p class="foot">Noob Dev for Ceylinco · Week 2 · Case 1a · Build reference p. 20</p>
+    <aside>TIME: 15 min (live). Checkpoint 1:34 -&gt; 1:49. Build guide step 6.
+        WHY NOT THE GENERATED FORM: it failed to fill MIME_TYPE and FILE_NAME on insert (ORA-01400). Setting MIME Type Column and Filename Column did not help. We use the documented temporary-file pattern instead (00-start-here/apex-faq.md).
+        CLICKS (full):
+        1. App Builder &gt; the app &gt; Create Page &gt; Component tab &gt; Blank Page &gt; Next.
+        2. Page Number 20 (10 is already the Policy form). Name Upload Estimate. Leave Use Navigation on. Create Page.
+        3. Rendering tree: right-click Body &gt; Create Region. Name Upload.
+        4. Right-click Upload &gt; Create Page Item: Name P20_FILE. Type File Upload. Label Estimate image. Storage &gt; Type: Table APEX_APPLICATION_TEMP_FILES (already the default). Storage &gt; Purge File at: End of Request. File Types: image/*. Validation &gt; Value Required: On.
+        5. Right-click Upload &gt; Create Page Item. Name P20_ESTIMATE_ID. Type Hidden.
+        6. Right-click Upload &gt; Create Button. Button Name UPLOAD. Label Upload and read.
+        7. Save.
+        SAY:
+        - &quot;A File Upload item puts the file in a temporary table, APEX_APPLICATION_TEMP_FILES. The item&#x27;s value is the key of that row. Our process copies the row into our own table.&quot;
+        - &quot;End of Request: APEX deletes the temporary file when this page submit ends. We have copied it by then.&quot;
+        - &quot;Value Required: no file, no AI call.&quot;
+        EXPECT (rehearsal): Rendering tree shows Upload &gt; Region Body &gt; P20_FILE, P20_ESTIMATE_ID, UPLOAD.
+        FALLBACK: import stage-3.
+        SOURCE: rehearsal; docs &quot;About Item Types&quot;, File Upload section, APEX App Builder User&#x27;s Guide 26.2.
+        TRANSITION: &quot;The page has a button. Now the code behind it.&quot;
+    </aside>
 </section>

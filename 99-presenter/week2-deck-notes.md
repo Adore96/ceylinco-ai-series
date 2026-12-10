@@ -6,25 +6,27 @@ Deck: `03-week2/week2-deck.pptx` (PowerPoint, editable). Source: `03-week2/deck-
 python 99-presenter/deck-tools/build_deck.py --source 03-week2/deck-source --out 03-week2/week2-deck.pptx --fonts "$env:LOCALAPPDATA\Microsoft\Windows\Fonts"
 ```
 
-Session: Wednesday 2 December 2026, 210 minutes. 43 slides. Full speaker notes (clicks, what to say, expected result, fallback, timing checkpoint, transition) are in each slide's notes.
+Session: Wednesday 9 December 2026, 210 minutes. 43 slides. Full speaker notes (clicks, what to say, expected result, fallback, timing checkpoint, transition) are in each slide's notes.
 
-Sources: `03-week2/week2-build-guide.md` (the rehearsed 16-step script; the deck follows its clock), `00-start-here/plan.html`, `03-week2/week2-extraction-results.md`, `00-start-here/apex-faq.md` (Week 2), `00-start-here/checkpoints.md`, `03-week2/week2-build-reference.pdf`, `03-week2/sql/02` to `04`, `01-shared/reference-ids.md`, `01-shared/calls/transcripts.json`. All data synthetic (Lanka Shield Assurance).
+Sources: `03-week2/week2-build-guide.md` (the rehearsed 16-step script; the deck follows its clock), `00-start-here/plan.html`, `03-week2/week2-extraction-results.md`, `00-start-here/apex-faq.md` (Week 2), `00-start-here/checkpoints.md`, `03-week2/week2-build-reference.pdf`, `03-week2/sql/02` to
+`04`, `01-shared/reference-ids.md`, `01-shared/calls/transcripts.json`. All data synthetic (Lanka Shield Assurance).
 
-**Design choice:** the deck teaches, the PDF carries the clicks. Each build step has one slide with the reason, 3 to 5 short clicks and the expected result. Its footer names the page in the build reference PDF, so anyone who loses track can catch up. Only four moments get a screenshot or rehearsal result slide.
+**Design choice:** the deck teaches, the PDF carries the clicks. Each build step has one slide with the reason, 3 to 5 short clicks and the expected result. Its footer names the page in the build reference PDF, so anyone who loses track can catch up. Only four moments get a screenshot or rehearsal
+result slide.
 
 ## Block timings (sum 210)
 
-| Block | Minutes | Ends at | Build guide steps | Anchor |
-|---|---|---|---|---|
-| Recap of Week 1 (with opening) | 10 | 0:10 | slides only | The AI reads. SQL decides. |
-| Data model | 20 | 0:30 | 1, 2 | APEX is SQL with a screen. |
-| Core app | 45 | 1:15 | 3, 4 | One wizard, seven pages, no code. |
-| Break | 15 | 1:30 | | |
-| Case 1a · Upload and AI extract | 35 | 2:05 | 5 to 8 | The AI reads. |
-| Break | 10 | 2:15 | | |
-| Case 1b · Checks, approval, claim | 50 | 3:05 | 9 to 15 | Trust the checks, not the model's opinion of itself. Only checked data becomes a claim. |
-| Q&A (with challenge and closing) | 25 | 3:30 | 16 | |
-| **Total** | **210** | | | |
+| Block                             | Minutes | Ends at | Build guide steps | Anchor                                                                                  |
+|-----------------------------------|---------|---------|-------------------|-----------------------------------------------------------------------------------------|
+| Recap of Week 1 (with opening)    | 10      | 0:10    | slides only       | The AI reads. SQL decides.                                                              |
+| Data model                        | 20      | 0:30    | 1, 2              | APEX is SQL with a screen.                                                              |
+| Core app                          | 45      | 1:15    | 3, 4              | One wizard, seven pages, no code.                                                       |
+| Break                             | 15      | 1:30    |                   |                                                                                         |
+| Case 1a · Upload and AI extract   | 35      | 2:05    | 5 to 8            | The AI reads.                                                                           |
+| Break                             | 10      | 2:15    |                   |                                                                                         |
+| Case 1b · Checks, approval, claim | 50      | 3:05    | 9 to 15           | Trust the checks, not the model's opinion of itself. Only checked data becomes a claim. |
+| Q&A (with challenge and closing)  | 25      | 3:30    | 16                |                                                                                         |
+| **Total**                         | **210** |         |                   |                                                                                         |
 
 ## Slide list (time per slide and clock checkpoint)
 
@@ -97,28 +99,29 @@ Sources: `03-week2/week2-build-guide.md` (the rehearsed 16-step script; the deck
 
 ## Live cues and expected results
 
-| Clock | Slide | Step | Expected (rehearsal 30 Nov) | Fallback |
-|---|---|---|---|---|
-| 0:10.5 | 8 | Run 00_schema, 01_seed_data | 16 and 136 statements, 0 errors | 99_drop_schema, run both again |
-| 0:30.5 | 13 | Create App wizard | Pages 1 to 10, Customer 360 = page 8 | Import stage-1 |
-| 0:50 | 14 | Vehicles and Claims regions | Kasun Ranasinghe: LSL-10160, LSM-20007, WP CAB-4521 | Import stage-2 |
-| 1:30.5 | 19 | Compile extract_estimate | Procedure created | Paste again |
-| 1:34 | 20 | Page 20 Upload Estimate | P20_FILE, P20_ESTIMATE_ID, UPLOAD | Import stage-3 |
-| 1:49 | 21 | Save and read processes | Two processes in order | Import stage-4 |
-| 1:57 | 22 | Upload E01 once | DULANJANA AUTO WORKS, .97 | Data reset; truth-file update if the AI is down |
-| 2:15.5 | 26 | Compile checks and claim gate | Procedure created, Function created | |
-| 2:19 | 27 | Check E01 from SQL | CLM-26-0011, AUTO_OK | Data reset, upload E01 again |
-| 2:24 | 28 | Page calls read, check, claim | Validation successful | Import stage-5 |
-| 2:28 | 29 | Task Definition Estimate Review | Approved (10), Rejected (20) | Import stage-6, skip to step 14 |
-| 2:40 | 30 | Send to review | Three processes in order | Import stage-6 |
-| 2:47 | 32 | Page 30, upload E02, E03, approve | CLM-26-0012; E03 NEEDS_REVIEW; approve gives CLM-26-0013 | See slide 32 notes |
-| 3:15 | 41 | Render and upload E13 | Depends on the room's change | Upload E08 or E09 |
+| Clock  | Slide | Step                              | Expected (rehearsal 30 Nov)                              | Fallback                                        |
+|--------|-------|-----------------------------------|----------------------------------------------------------|-------------------------------------------------|
+| 0:10.5 | 8     | Run 00_schema, 01_seed_data       | 16 and 136 statements, 0 errors                          | 99_drop_schema, run both again                  |
+| 0:30.5 | 13    | Create App wizard                 | Pages 1 to 10, Customer 360 = page 8                     | Import stage-1                                  |
+| 0:50   | 14    | Vehicles and Claims regions       | Kasun Ranasinghe: LSL-10160, LSM-20007, WP CAB-4521      | Import stage-2                                  |
+| 1:30.5 | 19    | Compile extract_estimate          | Procedure created                                        | Paste again                                     |
+| 1:34   | 20    | Page 20 Upload Estimate           | P20_FILE, P20_ESTIMATE_ID, UPLOAD                        | Import stage-3                                  |
+| 1:49   | 21    | Save and read processes           | Two processes in order                                   | Import stage-4                                  |
+| 1:57   | 22    | Upload E01 once                   | DULANJANA AUTO WORKS, .97                                | Data reset; truth-file update if the AI is down |
+| 2:15.5 | 26    | Compile checks and claim gate     | Procedure created, Function created                      |                                                 |
+| 2:19   | 27    | Check E01 from SQL                | CLM-26-0011, AUTO_OK                                     | Data reset, upload E01 again                    |
+| 2:24   | 28    | Page calls read, check, claim     | Validation successful                                    | Import stage-5                                  |
+| 2:28   | 29    | Task Definition Estimate Review   | Approved (10), Rejected (20)                             | Import stage-6, skip to step 14                 |
+| 2:40   | 30    | Send to review                    | Three processes in order                                 | Import stage-6                                  |
+| 2:47   | 32    | Page 30, upload E02, E03, approve | CLM-26-0012; E03 NEEDS_REVIEW; approve gives CLM-26-0013 | See slide 32 notes                              |
+| 3:15   | 41    | Render and upload E13             | Depends on the room's change                             | Upload E08 or E09                               |
 
 Never upload E01 a second time without the data reset (`00-start-here/checkpoints.md`): the claim numbers must be CLM-26-0011, 0012, 0013 for Week 3.
 
 ## Screenshots
 
-The four screenshot slides use cropped copies in `03-week2/deck-source/img/`, made from `99-presenter/build-reference/shots/` (s04c, s14c, s15b). The crops leave out the account email, schema name and App ID. The rehearsal-screenshot exception in `CLAUDE.md` covers `99-presenter/build-reference/` only, so the deck does not carry those details. Slide 23 shows the E01 JSON as text, copied from shot s08c, because the screenshot text is too small to read.
+The four screenshot slides use cropped copies in `03-week2/deck-source/img/`, made from `99-presenter/build-reference/shots/` (s04c, s14c, s15b). The crops leave out the account email, schema name and App ID. The rehearsal-screenshot exception in `CLAUDE.md` covers `99-presenter/build-reference/`
+only, so the deck does not carry those details. Slide 23 shows the E01 JSON as text, copied from shot s08c, because the screenshot text is too small to read.
 
 ## Open items
 

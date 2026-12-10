@@ -4,15 +4,15 @@ Seven short tests on the free APEX 26.2 workspace. Each one answers one question
 
 Results go into `00-start-here/environment.md` once all seven are run.
 
-| # | Question | File | If it fails |
-|---|---|---|---|
-| S1 | Can `APEX_AI.GENERATE` send an image to "claude"? | `99-presenter/spikes-sql/S1.sql` | Call the Anthropic API with `APEX_WEB_SERVICE` + base64 image |
-| S2 | Does "claude" follow a JSON schema every time? | `99-presenter/spikes-sql/S2.sql` | JSON asked for in the prompt, checked with `IS JSON`, one retry |
-| S3 | Can the model call a PL/SQL tool? | `99-presenter/spikes-sql/S3.sql` | AI Agents shared component only; else route by intent in PL/SQL |
-| S4 | Can we create and approve a Task Definition task? | clicks below; `99-presenter/spikes-sql/S4.sql` checks the result | Status column + review page |
-| S5 | Can we publish a GET endpoint and open it in a browser? | `99-presenter/spikes-sql/S5.sql` | Slide only |
-| S6 | Can a Gemini Vector Provider embed a sentence? | clicks below + `99-presenter/spikes-sql/S6.sql` | Embeddings computed outside, loaded as data |
-| S7 | Do natural-language Interactive Reports and an AI Agent run work? | clicks below + `99-presenter/spikes-sql/S7.sql` | Leave them out of live demos |
+| #  | Question                                                          | File                                                             | If it fails                                                     |
+|----|-------------------------------------------------------------------|------------------------------------------------------------------|-----------------------------------------------------------------|
+| S1 | Can `APEX_AI.GENERATE` send an image to "claude"?                 | `99-presenter/spikes-sql/S1.sql`                                 | Call the Anthropic API with `APEX_WEB_SERVICE` + base64 image   |
+| S2 | Does "claude" follow a JSON schema every time?                    | `99-presenter/spikes-sql/S2.sql`                                 | JSON asked for in the prompt, checked with `IS JSON`, one retry |
+| S3 | Can the model call a PL/SQL tool?                                 | `99-presenter/spikes-sql/S3.sql`                                 | AI Agents shared component only; else route by intent in PL/SQL |
+| S4 | Can we create and approve a Task Definition task?                 | clicks below; `99-presenter/spikes-sql/S4.sql` checks the result | Status column + review page                                     |
+| S5 | Can we publish a GET endpoint and open it in a browser?           | `99-presenter/spikes-sql/S5.sql`                                 | Slide only                                                      |
+| S6 | Can a Gemini Vector Provider embed a sentence?                    | clicks below + `99-presenter/spikes-sql/S6.sql`                  | Embeddings computed outside, loaded as data                     |
+| S7 | Do natural-language Interactive Reports and an AI Agent run work? | clicks below + `99-presenter/spikes-sql/S7.sql`                  | Leave them out of live demos                                    |
 
 Every spike object is named `SPIKE_...` and is removed by `99-presenter/spikes-sql/S9_cleanup.sql`.
 
@@ -34,6 +34,7 @@ About 60 to 75 minutes in total. S6 needs a Gemini key first (5 minutes).
 **A. Create the spike table.** SQL Workshop > SQL Scripts > Create. Paste **STEP 1 of `99-presenter/spikes-sql/S7.sql`** only. Run. Expect 8 statements, 0 errors.
 
 **B. Create the spike app.**
+
 1. App Builder > Create.
 2. Choose the plain **Create App** wizard (not "Create App Using Generative AI").
 3. Name: `Noob Dev Spikes`.
@@ -43,8 +44,7 @@ About 60 to 75 minutes in total. S6 needs a Gemini key first (5 minutes).
 
 UNVERIFIED: the exact wizard labels in 26.2. If they differ, any wizard path that ends with an Interactive Report page on `SPIKE_POLICIES` is fine.
 
-**C. Point the app at the "claude" service.** App > Shared Components > Generative AI > **AI Attributes**. Generative AI Service: `claude`. Apply Changes.
-(Docs: "Adding Natural Language Support to Interactive Reports", APEX 26.1 App Builder Guide: the service must be selected in AI Attributes.)
+**C. Point the app at the "claude" service.** App > Shared Components > Generative AI > **AI Attributes**. Generative AI Service: `claude`. Apply Changes. (Docs: "Adding Natural Language Support to Interactive Reports", APEX 26.1 App Builder Guide: the service must be selected in AI Attributes.)
 
 **D. Never open an APEX session from SQL Workshop.** `apex_session.create_session` / `delete_session` there replace your builder session and sign you out. Anything that needs the app's session (tasks, agents) is tested by running an app page.
 
@@ -61,19 +61,23 @@ Run the files in order. Each file's header lists the expected output and the PAS
 **Do not test task APIs from SQL Workshop.** `APEX_HUMAN_TASK.CREATE_TASK` fails there with "Task definition not found", and `apex_session.create_session` / `delete_session` in SQL Workshop sign you out of APEX. The test runs inside the app instead, which is also how Week 2 uses approvals.
 
 **Task Definition:**
+
 1. App `Noob Dev Spikes` > Shared Components > Workflows and Automations > **Task Definitions** > Create.
 2. Name: `Spike Review`. Type: **Approval Task**. Subject: `Spike review`. Priority: 3. APEX 26.2 fills in the Static ID from the name as `spike-review` (Advanced section, locked).
-3. Create. Then, under **Participants**, click **Add Participant** twice: one row with Participant Type **Potential Owner**, one with **Business Administrator**. Both: Identity Type User, Value Type Static, Static Value = your APEX username. (Seen on 26.2: the create wizard can finish with no participants, so check the list shows 2 rows.)
+3. Create. Then, under **Participants**, click **Add Participant** twice: one row with Participant Type **Potential Owner**, one with **Business Administrator**. Both: Identity Type User, Value Type Static, Static Value = your APEX username. (Seen on 26.2: the create wizard can finish with no
+   participants, so check the list shows 2 rows.)
 4. **Initiator Can Complete** = On. If it asks for a Task Details Page, click **Create Task Details Page**. Apply Changes.
 
 Why "Initiator Can Complete": by default the person who starts an approval cannot approve it. In this solo test you are both.
 
 **Inbox page and a button that creates a task:**
+
 5. App > Create Page > Component > **Unified Task List**. Name: `My Tasks`. Report Context: My Tasks. Create Page.
 6. In Page Designer (page My Tasks), right-click the **Breadcrumb** region > **Create Button**. Button Name: `CREATE_SPIKE_TASK`. Label: `Create spike task`. Action: Submit Page (default).
 7. Processing tab > right-click **Processing** > **Create Process**. Name: `Create spike task`. Type: **Human Task - Create**. Definition: **Spike Review**. Server-side Condition > When Button Pressed: `CREATE_SPIKE_TASK`. Save.
 
 **Run it:**
+
 8. Run the page (log in to the app with your APEX login). Click **Create spike task**. A "Spike Review" row appears, state **Assigned**.
 9. Click **Approve** on that row. Expect the message "Task approved".
 10. Check in SQL Commands with `99-presenter/spikes-sql/S4.sql`. PASS: `COMPLETED` / `APPROVED`.
@@ -93,6 +97,7 @@ Setup A must be done first (the endpoint reads `SPIKE_POLICIES`).
 ## S6: Gemini key, Vector Provider, then SQL
 
 **Get a key (5 minutes):**
+
 1. Open `https://aistudio.google.com` and sign in with a Google account.
 2. Click **Get API key** > **Create API key**. Copy the key.
 3. Paste it **only** into the APEX form below. Never into chat, a file, or the repo.
@@ -100,6 +105,7 @@ Setup A must be done first (the endpoint reads `SPIKE_POLICIES`).
 Free-tier note: Google's pricing page says free-tier prompts may be used to improve Google products. Our data is synthetic, so that is acceptable. Never send real customer data on the free tier.
 
 **Create the Vector Provider:**
+
 1. App Builder > **Workspace Utilities** > **Vector Providers** > Create.
 2. Provider Type: **Generative AI Service**. AI Provider: **Google Gemini**. Name: `Gemini Embeddings`.
 3. Credential: create a new one, paste the API key.
@@ -120,6 +126,7 @@ UNVERIFIED: which Gemini model names the APEX 26.2 form accepts, and whether the
 ## S7: Natural-language Interactive Report, then AI Agent
 
 **S7a, Interactive Report (clicks only):**
+
 1. App `Noob Dev Spikes` > page `Policies` > Page Designer.
 2. Select the Interactive Report region > Attributes tab.
 3. Generative AI > **Natural Language Support**: On. Default Search Mode: **Search with AI**.
@@ -132,6 +139,7 @@ UNVERIFIED: which Gemini model names the APEX 26.2 form accepts, and whether the
 Docs: "Adding Natural Language Support to Interactive Reports", APEX 26.1 App Builder Guide. It applies filters, highlights, sorts, breaks and charts. It does not answer open questions like "why".
 
 **S7b, AI Agent (clicks only):**
+
 1. App > Shared Components > Generative AI > **AI Agents** > Create.
 2. Name: `Spike Agent`. Service: `claude`. Response Format: **Text**.
 3. System Prompt: `You answer questions about insurance policies. Use the get_policies tool. Only use data the tool returns. If the data does not answer the question, say so.`

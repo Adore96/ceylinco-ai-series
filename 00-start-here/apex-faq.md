@@ -32,13 +32,14 @@ Source: "Understanding Generative AI Support in APEX", APEX App Builder User's G
 
 ### When we call the AI, does our data leave the database?
 
-Yes. The prompt, and any attachment or rows you put in it, are sent to the AI provider. Design for it: send only what the task needs, and check your provider's data terms. (On Google's free Gemini tier, Google's pricing page says prompts may be used to improve its products. Our demos use synthetic data only.)
+Yes. The prompt, and any attachment or rows you put in it, are sent to the AI provider. Design for it: send only what the task needs, and check your provider's data terms. (On Google's free Gemini tier, Google's pricing page says prompts may be used to improve its products. Our demos use synthetic
+data only.)
 
 ### What is the difference between `APEX_AI` and Select AI?
 
 - **`APEX_AI`** (PL/SQL package in APEX): you write the prompt and call the model, for example `APEX_AI.GENERATE`. Works on our free workspace. Requires an APEX session.
 - **Select AI** (`DBMS_CLOUD_AI`, `SELECT AI ...`): the database turns a plain-language question into SQL using your schema's metadata, and can run it, show it, or explain it. It needs `DBMS_CLOUD_AI`, which our free workspace does not have, so Week 1 explains it but does not demo it.
-Source: "About Select AI", Oracle Select AI documentation; `APEX_AI` package, APEX 26.2 API Reference.
+  Source: "About Select AI", Oracle Select AI documentation; `APEX_AI` package, APEX 26.2 API Reference.
 
 ### The natural-language Interactive Report: does the AI write and run SQL against my tables?
 
@@ -60,7 +61,8 @@ Source: APEX 26.2 new features (oracle.com) and the APEX blog's 26.2 update post
 
 ### How do we put APEX apps under version control?
 
-Export the application and commit the files. APEX 26.2 offers two export formats, SQL and APEXlang (a .zip), and the export types Standard, Runtime, Full and Custom. In this series every build stage is exported so a failed live step can be replaced by importing the stage (`00-start-here/checkpoints.md`). We keep those exports out of this repo because they hold our app and workspace details.
+Export the application and commit the files. APEX 26.2 offers two export formats, SQL and APEXlang (a .zip), and the export types Standard, Runtime, Full and Custom. In this series every build stage is exported so a failed live step can be replaced by importing the stage
+(`00-start-here/checkpoints.md`). We keep those exports out of this repo because they hold our app and workspace details.
 Source: "Exporting an Application", APEX App Builder User's Guide 26.2. Importing APEXlang needs ORDS 26.3.0 or later (same guide, "Importing Export Files").
 
 ### Is it secure to build pages from SQL?
@@ -75,12 +77,14 @@ Anchor: **"The AI reads. SQL decides. A person signs off when SQL says no."**
 
 ### Where does the uploaded image live before it reaches our table?
 
-In `APEX_APPLICATION_TEMP_FILES`. A File Upload item with Storage Type "Table APEX_APPLICATION_TEMP_FILES" stores the file there. The item's value is the key of that row (`where name = :P20_FILE`). Our page process copies the file name, MIME type and BLOB into ESTIMATES. "Purge File at: End of Request" deletes the temporary row when the page submit ends.
+In `APEX_APPLICATION_TEMP_FILES`. A File Upload item with Storage Type "Table APEX_APPLICATION_TEMP_FILES" stores the file there. The item's value is the key of that row (`where name = :P20_FILE`). Our page process copies the file name, MIME type and BLOB into ESTIMATES. "Purge File at: End of
+Request" deletes the temporary row when the page submit ends.
 Source: "About Item Types", File Upload section, APEX App Builder User's Guide 26.2. Tested on our workspace on 22 Nov (`00-start-here/environment.md`).
 
 ### Why not let the generated form save the BLOB directly?
 
-The generated form did not fill the NOT NULL columns `mime_type` and `file_name` on insert, so the insert failed with ORA-01400. Setting "MIME Type Column" and "Filename Column" did not help. The temporary-file pattern fills them from `APEX_APPLICATION_TEMP_FILES` and worked first time (`00-start-here/environment.md`).
+The generated form did not fill the NOT NULL columns `mime_type` and `file_name` on insert, so the insert failed with ORA-01400. Setting "MIME Type Column" and "Filename Column" did not help. The temporary-file pattern fills them from `APEX_APPLICATION_TEMP_FILES` and worked first time
+(`00-start-here/environment.md`).
 UNVERIFIED: why the form's BLOB settings did not fill those columns on 26.2.
 
 ### Does the image leave the database?
@@ -94,7 +98,8 @@ UNVERIFIED: why schema mode fails with the Anthropic provider.
 
 ### Why not trust the model's confidence score?
 
-On our 12 test images the score was 0.93 to 0.97 every time. That includes E08 (lapsed policy) and E09 (not insured), which must never become claims. The model cannot know our policy data. The score is one check of four; the other three are plain SQL. E03 went to review because one `SUM` disagreed with the written total, while the model was 93% sure.
+On our 12 test images the score was 0.93 to 0.97 every time. That includes E08 (lapsed policy) and E09 (not insured), which must never become claims. The model cannot know our policy data. The score is one check of four; the other three are plain SQL. E03 went to review because one `SUM` disagreed
+with the written total, while the model was 93% sure.
 Source: `03-week2/week2-extraction-results.md`.
 
 ### Why does the model copy a wrong total instead of fixing it?
@@ -160,7 +165,8 @@ UNVERIFIED: APEX has background page processing (execution chains) and Automatio
 
 ### How do we move this app to test and production?
 
-Export the app (SQL or APEXlang) and import it with App Builder > Import, or script the import with `APEX_APPLICATION_INSTALL` (set the application ID, workspace and schema, then run the export file). Tables and procedures move with your normal schema scripts. Web Credential secrets are not exported: our final export carries the `claude` credential without its key and marks it "prompt on install", so the import asks for the key. Set it in each environment.
+Export the app (SQL or APEXlang) and import it with App Builder > Import, or script the import with `APEX_APPLICATION_INSTALL` (set the application ID, workspace and schema, then run the export file). Tables and procedures move with your normal schema scripts. Web Credential secrets are not
+exported: our final export carries the `claude` credential without its key and marks it "prompt on install", so the import asks for the key. Set it in each environment.
 Source: "Exporting an Application" and "Importing Export Files", APEX App Builder User's Guide 26.2; "Import Script Examples", APEX API Reference 26.2.
 
 ### Can we limit what users upload?

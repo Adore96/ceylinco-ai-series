@@ -30,21 +30,31 @@
 -- Docs checked (19 Nov 2026), Oracle AI Database 26ai, AI Vector Search
 --   User's Guide: TO_VECTOR, VECTOR_DISTANCE (metric COSINE).
 -- =====================================================================
-with questions ( question, v ) as (
+with questions (question, v) as (
     -- [motor, life, branch]
-    select 'Car hit at a junction, how do I claim?', to_vector('[0.90, 0.10, 0.00]') from dual union all
-    select 'When is my life premium due?',           to_vector('[0.10, 0.90, 0.00]') from dual union all
-    select 'Kandy branch opening hours',             to_vector('[0.00, 0.10, 0.90]') from dual union all
-    select 'Windscreen cracked on the highway',      to_vector('[0.95, 0.00, 0.05]') from dual union all
-    select 'Hospital cover on my life policy',       to_vector('[0.05, 0.95, 0.00]') from dual union all
-    select 'Is there a branch near Galle?',          to_vector('[0.05, 0.00, 0.95]') from dual
-),
-search ( v ) as (
-    -- The search phrase "accident repair", as a hand-made vector.
-    select to_vector('[0.85, 0.05, 0.10]') from dual
-)
-select round( vector_distance( q.v, s.v, cosine ), 4 ) as distance,
+    select 'Car hit at a junction, how do I claim?', to_vector('[0.90, 0.10, 0.00]')
+    from dual
+    union all
+    select 'When is my life premium due?', to_vector('[0.10, 0.90, 0.00]')
+    from dual
+    union all
+    select 'Kandy branch opening hours', to_vector('[0.00, 0.10, 0.90]')
+    from dual
+    union all
+    select 'Windscreen cracked on the highway', to_vector('[0.95, 0.00, 0.05]')
+    from dual
+    union all
+    select 'Hospital cover on my life policy', to_vector('[0.05, 0.95, 0.00]')
+    from dual
+    union all
+    select 'Is there a branch near Galle?', to_vector('[0.05, 0.00, 0.95]')
+    from dual),
+     search (v) as (
+         -- The search phrase "accident repair", as a hand-made vector.
+         select to_vector('[0.85, 0.05, 0.10]')
+         from dual)
+select round(vector_distance(q.v, s.v, cosine), 4) as distance,
        q.question
-  from questions q
- cross join search s
- order by distance;
+from questions q
+         cross join search s
+order by distance;

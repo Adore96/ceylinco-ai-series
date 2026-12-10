@@ -18,7 +18,13 @@ Fonts are not in the repo (licence and size); pass the folder that holds
 Syne-400/700.ttf, DMSans-400/500/700.ttf and JetBrainsMono-400/700.ttf
 from Google Fonts.
 """
-import argparse, html, json, pathlib, re, subprocess, tempfile
+import argparse
+import html
+import json
+import pathlib
+import re
+import subprocess
+import tempfile
 
 TOOLS = pathlib.Path(__file__).parent
 

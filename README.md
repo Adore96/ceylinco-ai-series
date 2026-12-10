@@ -35,7 +35,7 @@ Full plan: `00-start-here/plan.html`.
 01-shared/       8-table schema SQL, reference IDs, call transcripts (used by several weeks)
 02-week1/        Week 1 deck, demo SQL, component map
 03-week2/        Week 2 deck, build reference PDF, build guide, SQL, garage estimates
-04-week3/        Week 3 (added before 9 December)
+04-week3/        Week 3 (added before 16 December)
 99-presenter/    presenter notes and build tools; attendees can skip it
 ```
 

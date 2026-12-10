@@ -30,21 +30,28 @@
 --   one at a time.)
 -- Expected: "Statements processed: 8, successful: 8, with errors: 0".
 -- ---------------------------------------------------------------------
-create table spike_policies (
-    policy_no       varchar2(20)  primary key,
-    holder_name     varchar2(100) not null,
-    policy_type     varchar2(10)  not null check ( policy_type in ('LIFE','MOTOR') ),
-    status          varchar2(10)  not null check ( status in ('ACTIVE','LAPSED','CANCELLED') ),
-    premium_lkr     number(12,2)  not null,
-    next_due_date   date
+create table spike_policies
+(
+    policy_no     varchar2(20)  primary key,
+    holder_name   varchar2(100) not null,
+    policy_type   varchar2(10)  not null check ( policy_type in ('LIFE','MOTOR') ),
+    status        varchar2(10)  not null check ( status in ('ACTIVE','LAPSED','CANCELLED') ),
+    premium_lkr   number(12,2)  not null,
+    next_due_date date
 );
 
-insert into spike_policies values ('LSL-10021','Sunil Jayawardena',     'LIFE', 'ACTIVE', 18500, date '2026-12-01');
-insert into spike_policies values ('LSL-10034','Chamari Fernando',      'LIFE', 'LAPSED', 12000, null);
-insert into spike_policies values ('LSL-10045','Tharushi Wickramasinghe','LIFE','ACTIVE', 22750, date '2027-01-15');
-insert into spike_policies values ('LSM-20007','Kasun Ranasinghe',      'MOTOR','ACTIVE', 64200, date '2027-03-10');
-insert into spike_policies values ('LSM-20015','Nuwan Bandara',         'MOTOR','ACTIVE', 58900, date '2026-12-20');
-insert into spike_policies values ('LSM-20022','Dhammika Pathirana',    'MOTOR','CANCELLED', 47300, null);
+insert into spike_policies
+values ('LSL-10021', 'Sunil Jayawardena', 'LIFE', 'ACTIVE', 18500, date '2026-12-01');
+insert into spike_policies
+values ('LSL-10034', 'Chamari Fernando', 'LIFE', 'LAPSED', 12000, null);
+insert into spike_policies
+values ('LSL-10045', 'Tharushi Wickramasinghe', 'LIFE', 'ACTIVE', 22750, date '2027-01-15');
+insert into spike_policies
+values ('LSM-20007', 'Kasun Ranasinghe', 'MOTOR', 'ACTIVE', 64200, date '2027-03-10');
+insert into spike_policies
+values ('LSM-20015', 'Nuwan Bandara', 'MOTOR', 'ACTIVE', 58900, date '2026-12-20');
+insert into spike_policies
+values ('LSM-20022', 'Dhammika Pathirana', 'MOTOR', 'CANCELLED', 47300, null);
 commit;
 
 

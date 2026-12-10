@@ -34,8 +34,8 @@ def main():
     cust = {c[0]: c for c in spec.CUSTOMERS}
     lines = []
     for i, (key, name, nic, city, branch) in enumerate(spec.CUSTOMERS):
-        phone = f"070 000 {i + 1:04d}"   # 070 000 xxxx: obviously not a real number
-        email = name.lower().replace(" ", ".") + "@example.com"   # reserved domain, never delivers
+        phone = f"070 000 {i + 1:04d}"  # 070 000 xxxx: obviously not a real number
+        email = name.lower().replace(" ", ".") + "@example.com"  # reserved domain, never delivers
         lines.append(f"insert into customers (nic, full_name, phone, email, city, branch) values "
                      f"({q(nic)}, {q(name)}, {q(phone)}, {q(email)}, {q(city)}, {q(branch)});")
     for no, key, product, sa, prem, start, end, status in spec.POLICIES:
