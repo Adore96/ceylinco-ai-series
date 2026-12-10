@@ -4,7 +4,7 @@ One checklist for the presenter. Tick items as you go and commit the ticks.
 
 > **Rehearse on the real workspace, not in your head.**
 
-Free time: from 30 November. Sessions: Wed 25 Nov (Week 1), Wed 2 Dec (Week 2), Wed 9 Dec (Week 3).
+Free time: from 30 November. Sessions: Wed 25 Nov (Week 1), Wed 9 Dec (Week 2), Wed 16 Dec (Week 3).
 
 ---
 
@@ -72,18 +72,20 @@ Follow `03-week2/week2-build-guide.md` from step 1 and export after each stage (
 
 ### Content to build
 
-- [ ] Week 3 build guide (`04-week3/week3-build-guide.md`), same format as Week 2.
-- [ ] `04-week3/sql/` scripts: triage, intent classification on `01-shared/calls/`, PL/SQL tools for policy and claim status, ORDS endpoints with `ORDS.DEFINE_SERVICE`, RAG (chunk, embed with `gemini_embed`, search).
-- [ ] Knowledge-base documents (products, branches) as synthetic text for RAG.
-- [ ] AI Agent with the policy and claim tools; a caller asks about CLM-26-0011 to 0013 from Week 2.
-- [ ] Reply step: answer written for the caller, uncertain answers to a person.
-- [ ] Production slide content: voice, logging, cost, keys, ORDS privileges and OAuth (the S5 endpoint has no auth), Autonomous Database.
+- [x] Week 3 build guide (`04-week3/week3-build-guide.md`), same format as Week 2.
+- [x] `04-week3/sql/` scripts: triage, intent classification on `01-shared/calls/`, PL/SQL tools for policy and claim status, ORDS endpoints with `ORDS.DEFINE_SERVICE`, RAG (chunk, embed with `gemini_embed`, search).
+- [x] Knowledge-base documents (products, branches) as synthetic text for RAG.
+- [x] AI Agent with the policy and claim tools; a caller asks about CLM-26-0011 to 0013 from Week 2.
+- [x] Reply step: answer written for the caller, uncertain answers to a person.
+- [x] Production slide content: voice, logging, cost, keys, ORDS privileges and OAuth (the S5 endpoint has no auth), Autonomous Database.
 - [ ] Week 3 deck.
 - [ ] Week 3 FAQ in `00-start-here/apex-faq.md`.
 
 ### Rehearsal (dates to set after Week 2)
 
-- [ ] Full build on the real workspace, with stage exports.
+- [x] Full build on the real workspace (11 Dec): SQL 01 to 12 ran live, pages 40 to 42 and the agent built.
+- [ ] Run pages 40, 41, 42 and the chat in the app (needs the app sign-in). Check RUN_AI keeps the AI values after the form process.
+- [ ] Export the four Week 3 stages to `apex/week3/` (see the build guide).
 - [ ] Week 3 depends on Week 2 data: the three claims must exist. Keep the Week 2 app and data, or import stage-6 and redo E01 to E03.
 - [ ] Clock run and pre-flight.
 - [ ] After the series: run `99-presenter/spikes-sql/S9_cleanup.sql` and delete the spike app.
