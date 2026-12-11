@@ -16,7 +16,7 @@ Sources: `04-week3/week3-build-guide.md` (the 14-step script; the deck follows i
 
 ## Check before Wednesday
 
-- **Meme slide 17 (`meme-026`) is a sample.** Approve it, change it or delete it from `deck.json`. It uses the real CALL-026 result from 11 Dec.
+- Meme slide 17 (`meme-026`): approved by the presenter on 11 Dec. It uses the real CALL-026 result.
 - Step 4, 12 and 14 slides say "UNVERIFIED: built, not run" in the notes. Rehearse them and remove the line.
 - The cost slide's Claude price is from a pricing table cached 3 Nov 2026, and the model behind the `claude` service is UNVERIFIED. Confirm both before quoting.
 - The challenge slide's four cases are untested. The notes say so; predict with the room, then run.
