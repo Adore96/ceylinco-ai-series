@@ -1,0 +1,16 @@
+<section id="rules">
+    <div class="head"><p class="eyebrow">PL/SQL, not the model · any one sends the call to a person</p>
+        <h2>Seven rules decide</h2></div>
+    <table style="font-size:28px">
+        <tr><th style="width:6%;text-align:right">#</th><th style="width:47%">NEEDS_HUMAN when</th><th>Why</th></tr>
+        <tr><td style="text-align:right">1</td><td>AI flag is Y</td><td>A specialist calls back</td></tr><tr><td style="text-align:right">2</td><td>Intent is OTHER</td><td>Not an insurance question</td></tr><tr><td style="text-align:right">3</td><td>Motor policy past its end date</td><td>A person calls about renewal</td></tr><tr><td style="text-align:right">4</td><td>A lookup found nothing</td><td>Wrong or unknown number</td></tr><tr><td style="text-align:right">5</td><td>Policy or claim, no lookup made</td><td>The reply is not grounded</td></tr><tr><td style="text-align:right">6</td><td>Reply says “I don’t know”</td><td>A question is still open</td></tr><tr><td style="text-align:right">7</td><td>Reply is empty</td><td>The AI call failed</td></tr>
+    </table>
+    <p class="body">None true: <b>AUTO_SENT</b>, “All checks passed.”</p>
+    <p class="foot">Noob Dev for Ceylinco · Week 3 · Reply</p>
+    <aside>TIME: 2.5 min. Checkpoint 2:40.5 -&gt; 2:43.
+        - Rules 1 and 2 run before the AI: no reply is even written.
+        - Rules 3 to 5 use what the tools returned, counted in PL/SQL package variables. Not the model's opinion.
+        - Rule 6 is the honest one: the model is told to say exactly &quot;I don't know&quot; for anything the tools cannot answer.
+        - Rule 3 goes live on 16 Dec: LSM-20007 ended on the 15th.
+        TRANSITION: &quot;Predict one.&quot;</aside>
+</section>

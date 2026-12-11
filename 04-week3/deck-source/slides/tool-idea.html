@@ -1,0 +1,19 @@
+<section id="tool-idea">
+    <div class="head"><p class="eyebrow">How a tool works</p>
+        <h2>The model asks. Our code answers.</h2></div>
+    <div class="cards5"><div class="step"><p class="num">1</p><p class="what">Caller asks</p><p class="tag">“Is my claim for WP CAB-4521 done?”</p></div><div class="step"><p class="num">2</p><p class="what">Model picks a tool</p><p class="tag">get_claim_status( REF = 'WP CAB-4521' )</p></div><div class="step"><p class="num">3</p><p class="what">APEX runs our function</p><p class="tag">PL/SQL, a SELECT we wrote</p></div><div class="step"><p class="num">4</p><p class="what">JSON goes back</p><p class="tag">found: true, CLM-26-0011, status…</p></div><div class="step"><p class="num">5</p><p class="what">Model writes</p><p class="tag">the answer, from that JSON only</p></div></div>
+    <div class="cards">
+        <div class="card"><h3>The model sees</h3>
+            <p class="txt">A name, a description, one parameter. Never a table, never SQL.</p></div>
+        <div class="card hot"><h3>We decide</h3>
+            <p class="txt">Which rows a tool can read, and what it returns. The same rules as any API.</p></div>
+    </div>
+    <p class="foot">Noob Dev for Ceylinco · Week 3 · Tools</p>
+    <aside>TIME: 3.5 min. Checkpoint 1:05.5 -&gt; 1:09.
+        - Walk the five boxes left to right.
+        - Box 2: the model does not run anything. It asks for a tool by name, with an argument.
+        - Box 3: APEX runs our function in the database, with our privileges and our WHERE clause.
+        - Box 5: the model only sees the JSON we returned.
+        - For a SQL audience: a tool is a stored function with a description the model can read.
+        TRANSITION: &quot;Write the two functions.&quot;</aside>
+</section>

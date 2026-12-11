@@ -1,0 +1,24 @@
+<section id="step13">
+    <div class="head"><p class="eyebrow">Step 13 · Live · 7 minutes</p>
+        <h2>One draft per call, then the rules</h2></div>
+    <div class="row" style="gap:36px">
+        <div class="col" style="flex:1">
+            <div class="clicks"><h3>Clicks</h3>
+                <ol><li>SQL Scripts › paste 12_reply.sql › Run, Run</li><li>SQL Commands: reply_call( 'CALL-013' )</li><li>Then all 30, in batches of 10</li></ol>
+            </div>
+            
+        </div>
+        <div class="col" style="flex:1">
+            <div class="expect"><h3>Expect</h3><p>CALL-013: get_claim_status(CP PH-3310)=true</p><p>NEEDS_HUMAN: says “I don’t know”</p><p>All 30: about 13 sent, 17 to a person</p></div>
+            <div class="card dim"><h3>Batches of 10</h3>
+                <p class="txt">SQL Commands has a time limit. 10 calls took 13 to 70 seconds.</p></div>
+        </div>
+    </div>
+    <p class="foot">Noob Dev for Ceylinco · Week 3 · Reply · Build reference p. 31</p>
+    <aside>TIME: 7 min (live). Checkpoint 2:44 -&gt; 2:51. Build guide step 13.
+        CODE: begin call_reply.reply_call( 'CALL-013' ); end;
+        Then: begin for c in ( select call_id from calls where call_id between 'CALL-001' and 'CALL-010' order by call_id ) loop call_reply.reply_call( c.call_id ); end loop; end;  (then 011-020, 021-030).
+        Short on time: run one batch live, show the rest from the results slide.
+        SAY: the numbers will not match 11 Dec exactly. The same calls get different wording each run; 10 of 30 flipped between our two runs. That is why the rules decide.
+        TRANSITION: &quot;Two real replies.&quot;</aside>
+</section>

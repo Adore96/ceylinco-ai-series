@@ -1,0 +1,23 @@
+<section id="step9">
+    <div class="head"><p class="eyebrow">Step 9 · Live · 5 minutes</p>
+        <h2>Meaning becomes numbers you can sort by</h2></div>
+    <div class="row" style="gap:36px">
+        <div class="col" style="flex:1">
+            <div class="clicks"><h3>Clicks</h3>
+                <ol><li>SQL Commands › paste 08_embed_kb.sql › Run</li><li>Check: 44, 44, 3072</li></ol>
+            </div>
+            
+        </div>
+        <div class="col" style="flex:1">
+            <div class="expect"><h3>Expect</h3><p>“Embedded 44 chunks.” in about 10 s</p><p>Ignore “1 row(s) updated.”</p></div>
+            <div class="card dim"><h3>An embedding is a column</h3>
+                <p class="txt">A VECTOR. Same provider for documents and questions, or the numbers cannot be compared.</p></div>
+        </div>
+    </div>
+    <p class="foot">Noob Dev for Ceylinco · Week 3 · RAG · Build reference p. 21</p>
+    <aside>TIME: 5 min (live). Checkpoint 1:54 -&gt; 1:59. Build guide step 9.
+        CHECK: select count(*) chunks, count( case when embedding is not null then 1 end ) embedded, min( vector_dimension_count( embedding ) ) dims from kb_chunks;
+        Do not write count( embedding ): COUNT does not take a VECTOR (ORA-22849). A good live moment if it happens.
+        WHY a loop with a commit per row: one network error must not undo the batch. Run it again and it carries on.
+        TRANSITION: &quot;Now search.&quot;</aside>
+</section>

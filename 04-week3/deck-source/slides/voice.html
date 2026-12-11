@@ -1,0 +1,16 @@
+<section id="voice">
+    <div class="head"><p class="eyebrow">Production · voice</p>
+        <h2>The database only ever sees text</h2></div>
+    <div class="cards5"><div class="step"><p class="num">1</p><p class="what">Phone</p><p class="tag">SIP trunk, contact-centre platform</p></div><div class="step"><p class="num">2</p><p class="what">Speech to text</p><p class="tag">Sinhala, Tamil, English mixed</p></div><div class="step"><p class="num">3</p><p class="what">Into CALLS</p><p class="tag">ORDS POST, one row</p></div><div class="step"><p class="num">4</p><p class="what">Our PL/SQL</p><p class="tag">flag, intent, reply, rules</p></div><div class="step"><p class="num">5</p><p class="what">Back out</p><p class="tag">SMS or text-to-speech; or an agent's screen</p></div></div>
+    <div class="cards">
+        <div class="card"><h3>3 to 10 seconds per reply</h3><p class="txt">Fine for a callback or a message. For a live answer, play a holding message.</p></div>
+        <div class="card hot"><h3>Test speech-to-text first</h3><p class="txt">Mixed-language calls are the hard part. Try real recordings before you choose a product.</p></div>
+    </div>
+    <p class="foot">Noob Dev for Ceylinco · Week 3 · Production</p>
+    <aside>TIME: 4 min. Checkpoint 3:00.5 -&gt; 3:04.5.
+        - APEX does no telephony. The existing PBX or a cloud contact-centre platform answers and transcribes.
+        - Step 3 is script 06 in reverse: an ORDS POST handler that inserts a row.
+        - Many teams start with an SMS or WhatsApp answer, not a voice answer: cheaper, and the customer has it in writing.
+        - UNVERIFIED: which speech-to-text products handle Sinhala-English code-switching well. Do not recommend one.
+        TRANSITION: &quot;Logs and limits.&quot;</aside>
+</section>

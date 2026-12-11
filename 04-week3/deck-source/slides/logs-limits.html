@@ -1,0 +1,17 @@
+<section id="logs-limits">
+    <div class="head"><p class="eyebrow">Production · logs, limits, keys</p>
+        <h2>Log every decision. Cap every loop.</h2></div>
+    <div class="cards">
+        <div class="card"><h3>One log row per AI call</h3><p class="txt">Prompt version, tools called, reply, status, reason, tokens, error. Autonomous transaction.</p></div>
+        <div class="card"><h3>Ceilings</h3><p class="txt">4 tool round trips. Short replies. A scheduler job with fixed batches. Retries that stop.</p></div>
+        <div class="card"><h3>Keys and endpoints</h3><p class="txt">Keys in Web Credentials. ORDS privileges and OAuth2 for every endpoint.</p></div>
+        <div class="card hot"><h3>Match the caller first</h3><p class="txt">Our tools answer for any number. Production checks the caller owns it.</p></div>
+    </div>
+    <p class="foot">Noob Dev for Ceylinco · Week 3 · Production</p>
+    <aside>TIME: 3.5 min. Checkpoint 3:04.5 -&gt; 3:08.
+        - Logging: if it is not logged, it did not happen. Mask NIC numbers; set a retention period.
+        - Limits: the same call can differ between runs, so never assume run 2 equals run 1.
+        - The hot card is a real gap in the demo, said honestly: get_claim_status answers for any vehicle number. A real system matches the caller (phone number, NIC check) first, then calls the tools for that customer only.
+        - Prompt injection: a caller can say &quot;ignore your rules&quot;. The tools return data; SQL rules still decide.
+        TRANSITION: &quot;And the bill.&quot;</aside>
+</section>

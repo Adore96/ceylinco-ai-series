@@ -1,0 +1,26 @@
+<section id="step3">
+    <div class="head"><p class="eyebrow">Step 3 · Live · 9.5 minutes</p>
+        <h2>Four labels, one CHECK constraint</h2></div>
+    <div class="row" style="gap:36px">
+        <div class="col" style="flex:1">
+            <div class="clicks"><h3>Clicks</h3>
+                <ol><li>SQL Commands › paste 04_intent.sql › Run</li><li>Test: classify_call( 'CALL-029' )</li><li>Run the loop over all 30 (about 30 s)</li><li>Group by ai_intent</li></ol>
+            </div>
+            
+        </div>
+        <div class="col" style="flex:1">
+            <div class="expect"><h3>Expect</h3><p>CALL-029 intent=POLICY</p><p>POLICY 11 · CLAIM 11</p><p>PRODUCT_BRANCH 6 · OTHER 2</p></div>
+            <div class="card dim"><h3>Why a CHECK constraint</h3>
+                <p class="txt">If the model invents a fifth label, the insert fails. The database, not the prompt, owns the list.</p></div>
+        </div>
+    </div>
+    <p class="foot">Noob Dev for Ceylinco · Week 3 · Intent · Build reference p. 6</p>
+    <aside>TIME: 9.5 min (live). Checkpoint 0:25.5 -&gt; 0:35. Build guide step 3.
+        CODE:
+        begin for c in ( select call_id from calls order by call_id ) loop classify_call( c.call_id ); end loop; end;
+        select ai_intent, count(*) from calls group by ai_intent;
+        RESULT on 11 Dec: 30 of 30 match the expected labels in 01-shared/calls/transcripts.json.
+        SAY: OTHER is CALL-028 and CALL-030: a wrong number and a stranger. No AI reply will be written for them.
+        ASK: &quot;What would you add as a fifth label?&quot; Then: you would change the CHECK constraint first.
+        TRANSITION: &quot;Now a screen for the calls.&quot;</aside>
+</section>

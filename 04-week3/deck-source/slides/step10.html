@@ -1,0 +1,22 @@
+<section id="step10">
+    <div class="head"><p class="eyebrow">Step 10 · Live · 8 minutes</p>
+        <h2>Similarity search is ORDER BY distance</h2></div>
+    <div class="row" style="gap:36px">
+        <div class="col" style="flex:1">
+            <div class="clicks"><h3>Clicks</h3>
+                <ol><li>SQL Commands › paste 09_search_kb.sql › Run</li><li>Change the question: “Do you sell travel insurance?”</li><li>Run again</li></ol>
+            </div>
+            
+        </div>
+        <div class="col" style="flex:1">
+            <div class="expect"><h3>Expect</h3><p>Kandy question: Branches 1.1, 1.2 · 0.17</p><p>Travel insurance: best 0.45, nothing close</p></div>
+            <div class="card dim"><h3>Smaller is closer</h3>
+                <p class="txt">Cosine distance. 0 is the same meaning. Our documents never get near travel insurance.</p></div>
+        </div>
+    </div>
+    <p class="foot">Noob Dev for Ceylinco · Week 3 · RAG · Build reference p. 22</p>
+    <aside>TIME: 8 min (live). Checkpoint 1:59 -&gt; 2:07. Build guide step 10.
+        SAY: the question is embedded once, then sorted against 44 chunks. 0.3 seconds.
+        ASK the room for a question about branches or products. Run it. Note the distance.
+        TRANSITION: &quot;So where is the line?&quot;</aside>
+</section>

@@ -1,0 +1,24 @@
+<section id="cost">
+    <div class="head"><p class="eyebrow">Production · cost · an estimate, December 2026</p>
+        <h2>About five rupees of AI per call</h2></div>
+    <div class="row" style="gap:40px;align-items:flex-start">
+        <table style="font-size:26px;flex:1.3">
+            <tr><th style="width:52%">Per call (estimate)</th><th style="text-align:right">Tokens</th></tr>
+            <tr><td>Flag + intent</td><td style="text-align:right">1,200 in · 60 out</td></tr>
+            <tr><td>Reply, 2 tool round trips</td><td style="text-align:right">4,500 in · 300 out</td></tr>
+            <tr><td>Question embedding</td><td style="text-align:right">20</td></tr>
+            <tr style="background:#F1EEE8"><td><b>About USD 0.015</b></td><td style="text-align:right"><b>≈ LKR 5</b></td></tr>
+        </table>
+        <div class="col" style="flex:1;gap:24px">
+            <div class="card"><h3>10,000 calls a month</h3><p class="txt">About LKR 50,000 in AI fees. Phone and speech services cost more.</p></div>
+            <div class="card hot"><h3>A range, not a quote</h3><p class="txt">LKR 3 to 15 per call. Measure tokens before you tell finance.</p></div>
+        </div>
+    </div>
+    <p class="foot">Noob Dev for Ceylinco · Week 3 · Production · 04-week3/week3-production-notes.md</p>
+    <aside>TIME: 3.5 min. Checkpoint 3:08 -&gt; 3:11.5.
+        - Prices: Claude Sonnet 5.5 USD 2 / USD 10 per million input / output tokens (Anthropic pricing table cached 3 Nov 2026; confirm before quoting); Gemini embedding USD 0.15 per million; USD/LKR about 332.9 (CBSL indicative, 10 Dec 2026).
+        - UNVERIFIED: that our claude service runs Sonnet 5.5. On Opus 5.5 (USD 4 / 20) the cost doubles. Check the service before you quote.
+        - Token counts are estimates; our scripts do not read token usage yet. That is why the log row has a token column.
+        - Flagged and OTHER calls skip the reply step: about LKR 1.
+        TRANSITION: &quot;And what Autonomous Database adds.&quot;</aside>
+</section>

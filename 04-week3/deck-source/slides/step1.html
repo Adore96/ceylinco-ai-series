@@ -1,0 +1,24 @@
+<section id="step1">
+    <div class="head"><p class="eyebrow">Step 1 · Live · 4 minutes</p>
+        <h2>Thirty calls, six documents, two scripts</h2></div>
+    <div class="row" style="gap:36px">
+        <div class="col" style="flex:1">
+            <div class="clicks"><h3>Clicks</h3>
+                <ol><li>SQL Workshop › SQL Scripts › Create</li><li>Paste 04-week3/sql/01_load_calls.sql › Run, Run</li><li>Same for 02_load_kb.sql</li><li>select count(*) from calls;</li></ol>
+            </div>
+            
+        </div>
+        <div class="col" style="flex:1">
+            <div class="expect"><h3>Expect</h3><p>01: 32 statements, 32 successful</p><p>02: 8 statements, 8 successful</p><p>CALLS: 30 rows · KB_DOCUMENTS: 6</p></div>
+            <div class="card dim"><h3>A transcript is just a CLOB</h3>
+                <p class="txt">In production, speech-to-text writes these rows. For the database they are text.</p></div>
+        </div>
+    </div>
+    <p class="foot">Noob Dev for Ceylinco · Week 3 · Triage · Build reference p. 2</p>
+    <aside>TIME: 4 min (live). Checkpoint 0:13 -&gt; 0:17. Build guide step 1.
+        CLICKS (full): SQL Workshop &gt; SQL Scripts &gt; Create. Paste 04-week3/sql/01_load_calls.sql. Name w3_01_load_calls. Run. On the Run Script page, Run again. Same for 02_load_kb.sql, name w3_02_load_kb.
+        WHY SQL Scripts: each file has many statements. SQL Commands runs only the first one.
+        Both scripts are re-runnable: they delete their own rows first.
+        FALLBACK: an error about a missing table means the Week 2 schema is gone. Run 01-shared/sql/00_schema.sql and 03-week2/sql/01_seed_data.sql first.
+        TRANSITION: &quot;Listen to one of these calls.&quot;</aside>
+</section>

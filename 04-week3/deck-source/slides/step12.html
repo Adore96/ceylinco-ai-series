@@ -1,0 +1,24 @@
+<section id="step12">
+    <div class="head"><p class="eyebrow">Step 12 · Live · 10 minutes</p>
+        <h2>A question page and a chat button</h2></div>
+    <div class="row" style="gap:36px">
+        <div class="col" style="flex:1">
+            <div class="clicks"><h3>Clicks</h3>
+                <ol><li>Create Page › Blank Page 42</li><li>P42_QUESTION, ASK, P42_ANSWER, one process</li><li>Agent › Add Tool: search_kb</li><li>Button CHAT › Dynamic Action › Show AI Assistant</li><li>Save › Run 42</li></ol>
+            </div>
+            
+        </div>
+        <div class="col" style="flex:1">
+            <div class="expect"><h3>Expect</h3><p>Ask: the cited Kandy answer</p><p>Chat: “claim for WP CAB-4521?” → CLM-26-0011</p></div>
+            <div class="card dim"><h3>Process code</h3>
+                <p class="txt">:P42_ANSWER := answer_from_kb( :P42_QUESTION );</p></div>
+        </div>
+    </div>
+    <p class="foot">Noob Dev for Ceylinco · Week 3 · RAG · Build reference p. 25</p>
+    <aside>TIME: 10 min (live). Checkpoint 2:20 -&gt; 2:30. END OF RAG at 2:30. Build guide step 12.
+        SETTINGS: see the guide's tables. Key ones: ASK When Button Pressed on the process. search_kb tool parameter QUESTION, body return search_kb( :QUESTION );. CHAT Action Defined by Dynamic Action; true action Show AI Assistant, Agent Call Centre Assistant, Display As Dialog.
+        UNVERIFIED on 11 Dec: page 42 and the chat were built, not run. Rehearse both.
+        DEMO: in the chat, ask a policy question, then a branch question. The agent picks a different tool each time.
+        FALLBACK: import w3-stage-4.
+        TRANSITION: &quot;Break. After it, the reply.&quot;</aside>
+</section>

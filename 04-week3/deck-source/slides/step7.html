@@ -1,0 +1,27 @@
+<section id="step7">
+    <div class="head"><p class="eyebrow">Step 7 · Live · 18 minutes</p>
+        <h2>An agent: a prompt plus tools you approve</h2></div>
+    <div class="row" style="gap:36px">
+        <div class="col" style="flex:1">
+            <div class="clicks"><h3>Clicks</h3>
+                <ol><li>Shared Components › AI Agents › Create</li><li>Name, Service, Type Text, Static ID</li><li>System prompt, welcome message › Create</li><li>Tools › Add Tool: get_policy_status</li><li>Add Tool: get_claim_status</li></ol>
+            </div>
+            
+        </div>
+        <div class="col" style="flex:1">
+            <div class="expect"><h3>Expect</h3><p>Tools tab: two tools under On Demand</p><p>Type Retrieve Data · Server-side</p></div>
+            <div class="card dim"><h3>Static ID: clear it first</h3>
+                <p class="txt">APEX pre-fills call-centre-assistant. Typing adds to it. Clear the field, then type call_centre_assistant.</p></div>
+        </div>
+    </div>
+    <p class="foot">Noob Dev for Ceylinco · Week 3 · Tools · Build reference p. 14</p>
+    <aside>TIME: 18 min (live). Checkpoint 1:25 -&gt; 1:43. Build guide step 7.
+        SETTINGS (Where | Property | Value): Identification | Name | Call Centre Assistant. Generative AI | Service | Application Default. Response Format | Type | Text. Advanced | Temperature | leave empty. Advanced | Static ID | call_centre_assistant.
+        Each tool: Type Retrieve Data, Execution Point On Demand, parameter REF (VARCHAR2, required), Settings Type Function Body, Language PL/SQL, body: return get_policy_status( :REF );  (and get_claim_status).
+        Grid: Add Parameter, then double-click a cell to type.
+        SAY: the description is the most important field. The model chooses the tool from it.
+        Temperature stays empty: our model rejects it (HTTP 400).
+        The third tool, search_kb, comes after the RAG block.
+        FALLBACK: import w3-stage-4; the agent is in it.
+        TRANSITION: &quot;Two ways to give the AI tools.&quot;</aside>
+</section>

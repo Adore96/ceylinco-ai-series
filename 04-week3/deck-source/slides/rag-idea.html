@@ -1,0 +1,13 @@
+<section id="rag-idea">
+    <div class="head"><p class="eyebrow">Retrieval-augmented generation</p>
+        <h2>Find the right rows, then write</h2></div>
+    <div class="cards4"><div class="step"><p class="num">1</p><p class="what">Chunk</p><p class="tag">UTL_TO_CHUNKS: one or two clauses each</p><p class="wk">Step 8</p></div><div class="step"><p class="num">2</p><p class="what">Embed</p><p class="tag">gemini_embed: 3,072 numbers per chunk</p><p class="wk">Step 9</p></div><div class="step"><p class="num">3</p><p class="what">Search</p><p class="tag">ORDER BY VECTOR_DISTANCE</p><p class="wk">Steps 10, 11</p></div><div class="step"><p class="num">4</p><p class="what">Answer</p><p class="tag">The model writes from the top clauses only</p><p class="wk">Step 11</p></div></div>
+    <div class="card hot"><h3>No close rows, no answer</h3>
+        <p class="txt">If nothing is close enough, the database says so and the model is never called. “I don’t know.”</p></div>
+    <p class="foot">Noob Dev for Ceylinco · Week 3 · RAG</p>
+    <aside>TIME: 3.5 min. Checkpoint 1:45.5 -&gt; 1:49.
+        - For a SQL audience: RAG is a WHERE clause by meaning, then a sentence.
+        - Steps 1 to 3 are pure SQL in the database. Only step 2 calls a web service, and step 4 calls the model.
+        - The last card is the anchor of the block: if nothing is close, do not let the AI fill the gap.
+        TRANSITION: &quot;Cut the documents.&quot;</aside>
+</section>
