@@ -79,7 +79,7 @@ Follow `03-week2/week2-build-guide.md` from step 1 and export after each stage (
 - [x] Reply step: answer written for the caller, uncertain answers to a person.
 - [x] Production slide content: voice, logging, cost, keys, ORDS privileges and OAuth (the S5 endpoint has no auth), Autonomous Database.
 - [x] Week 3 deck: `04-week3/week3-deck.pptx`, 50 slides, overview before the build (notes: `99-presenter/week3-deck-notes.md`).
-- [ ] Approve or drop the sample meme slide `meme-026` in the Week 3 deck.
+- [x] Meme slide `meme-026` in the Week 3 deck approved by the presenter (11 Dec).
 - [ ] Week 3 FAQ in `00-start-here/apex-faq.md`.
 
 ### Rehearsal (dates to set after Week 2)
